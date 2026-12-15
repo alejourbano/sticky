@@ -40,6 +40,8 @@ h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0
 .tab .ed{display:grid;place-items:center;width:24px;height:24px;margin-right:-8px;border-radius:50%;background:color-mix(in srgb,currentColor 16%,transparent)}.tab .ed:hover{background:color-mix(in srgb,currentColor 30%,transparent)}
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+body.sinhead #fecha{display:none}
+body.dock.sinhead main{padding-top:28px}
 header:has(.tabs[hidden]){padding-bottom:14px;border-bottom:1px solid var(--line)}
 main{padding-top:18px;padding-bottom:60px}
 .vt{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 12px}
@@ -152,6 +154,7 @@ body.dock .wrap{max-width:none;margin:0;padding:0 28px}
 body.dock header .brand>svg,body.dock header .brand h1{display:none}
 body.dock header .brand .sub{font-size:13px;font-weight:600;color:var(--ink)}
 body.dock .ham{display:none}
+body.dock.sinhead header{display:none}
 body.dock aside .brand{cursor:pointer;border-radius:10px;padding:6px 8px;margin-bottom:10px}body.dock aside .brand:hover{background:var(--soft)}
 body.dock aside,body.dock .drawer{transition:width .2s ease}
 body.dock.mini{padding-left:64px}
@@ -164,7 +167,7 @@ body.dock.mini aside .foot,body.dock.mini aside .tip{display:none}
 }
 .form{display:grid;gap:14px;max-width:560px}
 .cfgw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
-.cfgnav{display:flex;flex-direction:column;gap:2px;position:sticky;top:90px}
+.cfgnav{display:flex;flex-direction:column;gap:2px;position:sticky;top:24px}
 .cfgnav button{border:0;background:none;text-align:left;font:400 13px var(--font);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer}
 .cfgnav button:hover{background:var(--soft)}.cfgnav button[aria-current=true]{background:var(--soft);font-weight:600}
 .cfgp h3{font-size:15px;font-weight:600;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -443,7 +446,7 @@ function render(){
   const ALL=Object.values(items),fv=vista==="hoy"?"":filtro,I=ALL.filter(i=>!fv||i.tituloId===fv),T0=ordT();
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
-  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;$(".nums").hidden=!showTabs;
+  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;$(".nums").hidden=!showTabs;document.body.classList.toggle("sinhead",["perfil","config"].includes(vista));
   $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}${filtro===x.id&&!x._virtual?`<span class="ed" data-edt="${esc(x.id)}" title="${t("editarA")}" aria-label="${t("editarA")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg></span>`:""}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
   $("#tabs").style.setProperty("--tabc",filtro?colT(titulos[filtro]):"var(--ink)");
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
