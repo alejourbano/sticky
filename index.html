@@ -438,8 +438,11 @@ function cargaMes(ALL){const h=today(),y=h.getFullYear(),m=h.getMonth(),n=dim(y,
   <div class="cbars" id="cbars">${dias.map((d,i)=>`<div class="cb ${i+1<h.getDate()?"pas":""} ${i+1===h.getDate()?"hoy":""} ${d.length?"":"vac"}" data-cd="${i}"><div class="st" style="height:${d.length/mx*100}%">${grp(d).map(([id,c])=>`<i style="flex:${c};background:${colT(titulos[id])}"></i>`).join("")}</div></div>`).join("")}</div>
   <div class="cdays">${dias.map((d,i)=>`<span class="${i+1===h.getDate()?"hoy":""}">${marks.has(i+1)?(i+1===h.getDate()?t("hoy"):i+1):""}</span>`).join("")}</div>${(()=>{const L=grp(dias.flat());return L.length>1?`<div class="cleg">${L.map(([id,c])=>`<span><i style="background:${colT(titulos[id])}"></i>${esc(tit(id))} ${c}</span>`).join("")}</div>`:""})()}</div>`}
 let cargaDias=[],cfgSec="general";
+const VISTAS=["hoy","tablero","columnas","calendario","perfil","config"],HASH={hoy:"actividad",tablero:"areas",columnas:"tablero",calendario:"calendario",perfil:"perfil",config:"configuracion"};
+{const[hv,hc]=decodeURIComponent(location.hash.slice(1)).split("/"),v=Object.keys(HASH).find(k=>HASH[k]===hv);if(v){vista=v;if(hc&&v==="config")cfgSec=hc;VISTAS.forEach(x=>$("#v-"+x).hidden=x!==vista)}}
 const grp=its=>{const g={};its.forEach(i=>g[i.tituloId]=(g[i.tituloId]||0)+1);return ordT().map(x=>[x.id,g[x.id]||0]).filter(x=>x[1]).concat(Object.entries(g).filter(([k])=>!titulos[k]))};
 function render(){
+  {const w="#"+HASH[vista]+(vista==="config"&&cfgSec!=="general"?"/"+cfgSec:"");if(location.hash!==w)history.replaceState(null,"",w)}
   aplicarEstilo();
   const h=today(),D=t("DIAS"),M=t("MESES");
   $("#fecha").textContent=ajustes.idioma==="en"?`${D[h.getDay()]}, ${M[h.getMonth()]} ${h.getDate()}, ${h.getFullYear()}`:`${D[h.getDay()][0].toUpperCase()+D[h.getDay()].slice(1)} ${h.getDate()} de ${M[h.getMonth()]} de ${h.getFullYear()}`;
