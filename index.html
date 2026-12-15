@@ -204,7 +204,7 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 #login .lbox{width:min(380px,100%);display:grid;gap:14px;text-align:center}
 #login form{display:grid;gap:12px;text-align:left}
 #login h1{margin:0;font-size:26px;letter-spacing:-.01em}
-#login label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6px}
+#login label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6px;text-align:left}.opc{font-weight:400;opacity:.8}input[aria-invalid=true]{border-color:var(--red)}
 #login .aviso{margin:0}
 .lnk{border:0;background:none;color:var(--acc);font:500 15px var(--font);cursor:pointer;padding:8px 4px;min-height:44px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -253,13 +253,15 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <h1>Sticky</h1>
 <p id="lSub" style="margin:0;color:var(--mute)"></p>
 <form id="fLogin" novalidate>
-<label id="lNom" hidden><span id="lNomT"></span><input name="nombre" autocomplete="name"></label>
+<div class="dos lreg" hidden><label><span data-i="nombre">Nombre</span><input name="rnom" autocomplete="given-name"></label><label><span data-i="apellido">Apellido</span><input name="rape" autocomplete="family-name"></label></div>
 <label id="lEm"><span id="lEmT"></span><input name="email" type="email" autocomplete="email"></label>
+<label class="lreg" hidden><span data-i="tel">Teléfono</span><input name="rtel" type="tel" autocomplete="tel"></label>
+<div class="dos lreg" hidden><label><span><span data-i="puesto">Puesto</span> <small class="opc" data-i="opc">(opcional)</small></span><input name="rpue" autocomplete="organization-title"></label><label><span><span data-i="empresa">Empresa</span> <small class="opc" data-i="opc">(opcional)</small></span><input name="remp" autocomplete="organization"></label></div>
 <label id="lPw"><span id="lPwT"></span><input name="pw" type="password" autocomplete="current-password"></label>
 <button class="btn pri" id="lBtn"></button>
 <div class="aviso" id="lMsg" role="status" hidden></div>
 </form>
-<div><button type="button" class="lnk" id="lModo"></button> · <button type="button" class="lnk" id="lOlv"></button></div>
+<div><button type="button" class="lnk" id="lModo"></button><span id="lSep"> · </span><button type="button" class="lnk" id="lOlv"></button></div>
 </div></div>
 <header><div class="wrap">
 <div class="top">
@@ -303,9 +305,9 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 </section>
 <section id="v-perfil" hidden>
 <form class="form" id="fPerfil">
-<div class="dos"><label><span data-i="nombre">Nombre</span><input name="nombre" autocomplete="given-name"></label><label><span data-i="apellido">Apellido</span><input name="apellido" autocomplete="family-name"></label></div>
-<div class="dos"><label><span data-i="puesto">Puesto</span><input name="puesto"></label><label><span data-i="empresa">Empresa</span><input name="empresa" autocomplete="organization"></label></div>
-<div class="dos"><label><span data-i="email">Email</span><input name="email" type="email" readonly style="opacity:.7"></label><label><span data-i="tel">Teléfono</span><input name="tel" type="tel" autocomplete="tel"></label></div>
+<div class="dos"><label><span data-i="nombre">Nombre</span><input name="nombre" autocomplete="given-name" required></label><label><span data-i="apellido">Apellido</span><input name="apellido" autocomplete="family-name" required></label></div>
+<div class="dos"><label><span><span data-i="puesto">Puesto</span> <small class="opc" data-i="opc">(opcional)</small></span><input name="puesto"></label><label><span><span data-i="empresa">Empresa</span> <small class="opc" data-i="opc">(opcional)</small></span><input name="empresa" autocomplete="organization"></label></div>
+<div class="dos"><label><span data-i="email">Email</span><input name="email" type="email" readonly style="opacity:.7"></label><label><span data-i="tel">Teléfono</span><input name="tel" type="tel" autocomplete="tel" required></label></div>
 <div class="bar"><button class="btn pri" data-i="guardar">Guardar</button><span class="ok" id="okPerfil" hidden data-i="guardado">Guardado</span></div>
 </form>
 <form class="form" id="fPw" style="margin-top:32px">
@@ -370,14 +372,14 @@ unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
 P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nResp:"Para responder",nTareas:"Tareas",nComp:"Compartidas",nHecha:"Marcar como hecha",nDesc:"Descartar",nDescTodo:"Descartar todo",nNinguna:"No hay tareas acá.",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
-lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lCfg:"Falta configurar la conexión (config.js)."},
+lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lFaltaC:"Completá nombre, apellido, email, teléfono y una contraseña de al menos 6 caracteres.",opc:"(opcional)",lCfg:"Falta configurar la conexión (config.js)."},
 en:{atrasadas:"overdue",parahoy:"today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Today",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your areas and tasks to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
 todos:"All",nuevoSub:"New task",editarSub:"Edit task",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Task",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"tasks",editar:"Edit",agregar:"Add",agregarPh:"+ Add a task and press Enter",primerTit:"Create your first area with the + Area button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
 DIAS:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MESES:["January","February","March","April","May","June","July","August","September","October","November","December"],DC:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
 P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That area has tasks: delete or move them first.",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nResp:"To answer",nTareas:"Tasks",nComp:"Shared",nHecha:"Mark as done",nDesc:"Dismiss",nDescTodo:"Dismiss all",nNinguna:"No tasks here.",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
-lEntrar:"Sign in",lCrear:"Create account",lSubE:"Sign in with your email and password.",lSubC:"Create your Sticky account.",lSubO:"We'll email you a link to choose a new password.",lSubN:"Choose your new password.",lModoC:"Create an account",lModoE:"I have an account",lOlv:"Forgot my password",lEnviar:"Send email",lGuardar:"Save password",lNom:"Name",lPw:"Password",lMail:"Done: check your email.",lConf:"Account created. Check your email to confirm it, then sign in.",lErr:"Wrong email or password.",lFalta:"Enter your email and a password of at least 6 characters.",lCfg:"The connection is not configured (config.js)."}};
+lEntrar:"Sign in",lCrear:"Create account",lSubE:"Sign in with your email and password.",lSubC:"Create your Sticky account.",lSubO:"We'll email you a link to choose a new password.",lSubN:"Choose your new password.",lModoC:"Create an account",lModoE:"I have an account",lOlv:"Forgot my password",lEnviar:"Send email",lGuardar:"Save password",lNom:"Name",lPw:"Password",lMail:"Done: check your email.",lConf:"Account created. Check your email to confirm it, then sign in.",lErr:"Wrong email or password.",lFalta:"Enter your email and a password of at least 6 characters.",lFaltaC:"Enter your first and last name, email, phone and a password of at least 6 characters.",opc:"(optional)",lCfg:"The connection is not configured (config.js)."}};
 const PALS={
 apple:{tabs:["#34C759", "#FF3B30", "#AF52DE", "#007AFF", "#FF9500", "#FFCC00", "#5AC8FA", "#FF2D55"],est:["#8E8E93", "#FF9500", "#34C759", "#FF3B30"]},
 terracota:{tabs:["#C96442", "#7A9A6B", "#5B7FA6", "#D4A44C", "#9C6FA8", "#C47A8A", "#4E9A9A", "#8C7B6B"],est:["#9A948C", "#D4A44C", "#7A9A6B", "#C96442"]},
@@ -704,7 +706,8 @@ function programar(tabla){clearTimeout(pend[tabla]);pend[tabla]=setTimeout(()=>c
 async function iniciarDatos(){cargarOk();
   const p=await sb.from("perfiles").select("nombre").eq("id",yo.id).maybeSingle();miNombre=p.data?.nombre||yo.email;
   await cargar("compartidos");await Promise.all(["titulos","items","config"].map(cargar));
-  if(!Object.values(titulos).some(x=>!x._virtual)){const ini=await sb.from("titulos").select("id").limit(1);if(!ini.error&&!ini.data.length)for(const [o,n] of ["Ventas","Compras","Impositiva","Seguros","Personal"].entries()){const x={id:n.toLowerCase(),nombre:n,orden:o,colorIdx:o};titulos[x.id]=x;await put("titulos",x)}render()}
+  // Perfil: la primera vez se completa con lo que la persona cargó al crear la cuenta
+  {const md=yo.user_metadata||{};if(!perfil.nombre&&md.pnombre){perfil={id:"perfil",nombre:md.pnombre,apellido:md.apellido||"",puesto:md.puesto||"",empresa:md.empresa||"",tel:md.tel||"",email:yo.email};put("config",perfil);if(vista==="perfil")llenarPerfil()}}
   if(canal)sb.removeChannel(canal);
   canal=sb.channel("sticky-"+yo.id);["titulos","items","config"].forEach(tb=>canal.on("postgres_changes",{event:"*",schema:"public",table:tb},()=>programar(tb)));
   canal.on("postgres_changes",{event:"*",schema:"public",table:"compartidos"},()=>{clearTimeout(pend.comp);pend.comp=setTimeout(async()=>{await cargar("compartidos");await cargar("items")},250)});canal.subscribe();
@@ -716,23 +719,26 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&yo){progr
 let modo="entrar";
 function pintarLogin(){const FL=$("#fLogin");
   $("#lSub").textContent=t({entrar:"lSubE",crear:"lSubC",olvide:"lSubO",nueva:"lSubN"}[modo]);
-  $("#lNom").hidden=modo!=="crear";$("#lEm").hidden=modo==="nueva";$("#lPw").hidden=modo==="olvide";
-  $("#lNomT").textContent=t("lNom");$("#lEmT").textContent=t("email");$("#lPwT").textContent=modo==="nueva"?t("pwNueva"):t("lPw");
+  document.querySelectorAll("#fLogin .lreg").forEach(x=>x.hidden=modo!=="crear");$("#lEm").hidden=modo==="nueva";$("#lPw").hidden=modo==="olvide";
+  $("#lEmT").textContent=t("email");$("#lPwT").textContent=modo==="nueva"?t("pwNueva"):t("lPw");
   FL.pw.autocomplete=modo==="entrar"?"current-password":"new-password";
   $("#lBtn").textContent=t({entrar:"lEntrar",crear:"lCrear",olvide:"lEnviar",nueva:"lGuardar"}[modo]);
   $("#lModo").textContent=modo==="entrar"?t("lModoC"):t("lModoE");$("#lOlv").textContent=t("lOlv");
-  $("#lOlv").hidden=modo!=="entrar";$("#lModo").parentNode.hidden=modo==="nueva";}
+  $("#lOlv").hidden=$("#lSep").hidden=modo!=="entrar";$("#lModo").parentNode.hidden=modo==="nueva";}
 function msgL(x){const m=$("#lMsg");m.textContent=x||"";m.hidden=!x}
 function verLogin(on){$("#login").hidden=!on;if(on){pintarLogin();setTimeout(()=>$("#fLogin").querySelector("input:not([hidden])")?.focus(),50)}}
 $("#lModo").onclick=()=>{modo=modo==="entrar"?"crear":"entrar";msgL("");pintarLogin()};
 $("#lOlv").onclick=()=>{modo="olvide";msgL("");pintarLogin()};
 $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const FL=e.target,em=FL.email.value.trim(),pw=FL.pw.value,b=$("#lBtn");msgL("");
   if(!sb){msgL(t("lCfg"));return}
+  FL.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+  if(modo==="crear"){const mal=[["rnom",v=>v],["rape",v=>v],["email",v=>/\S+@\S+\.\S+/.test(v)],["rtel",v=>v.replace(/\D/g,"").length>=6],["pw",v=>v.length>=6]].filter(([k,ok])=>!ok(FL[k].value.trim()));
+    if(mal.length){mal.forEach(([k])=>FL[k].setAttribute("aria-invalid","true"));FL[mal[0][0]].focus();msgL(t("lFaltaC"));return}}
   if((modo!=="nueva"&&!em)||(modo!=="olvide"&&pw.length<6)){msgL(t("lFalta"));return}
   b.disabled=true;
   try{let r;const vuelta=location.origin+location.pathname;
     if(modo==="entrar"){r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)msgL(t("lErr"))}
-    else if(modo==="crear"){r=await sb.auth.signUp({email:em,password:pw,options:{data:{nombre:FL.nombre.value.trim()},emailRedirectTo:vuelta}});
+    else if(modo==="crear"){const v=k=>FL[k].value.trim();r=await sb.auth.signUp({email:em,password:pw,options:{data:{nombre:v("rnom")+" "+v("rape"),pnombre:v("rnom"),apellido:v("rape"),tel:v("rtel"),puesto:v("rpue"),empresa:v("remp")},emailRedirectTo:vuelta}});
       if(r.error)msgL(r.error.message);else if(!r.data.session){msgL(t("lConf"));modo="entrar";pintarLogin()}}
     else if(modo==="olvide"){r=await sb.auth.resetPasswordForEmail(em,{redirectTo:vuelta});msgL(r.error?r.error.message:t("lMail"))}
     else if(modo==="nueva"){r=await sb.auth.updateUser({password:pw});if(r.error)msgL(r.error.message);else{modo="entrar";verLogin(false);FL.pw.value=""}}
@@ -741,6 +747,9 @@ $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const FL=e.t
 $("#fPw").addEventListener("submit",async e=>{e.preventDefault();const pw=e.target.pw.value;if(pw.length<6||!sb)return;const r=await sb.auth.updateUser({password:pw});
   if(r.error){aviso(r.error.message);return}e.target.pw.value="";const ok=$("#okPw");ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)});
 $("#salir").onclick=async()=>{if(sb)await sb.auth.signOut()};
+// Al cambiar de usuario no queda nada del anterior (perfil, tareas, invitaciones, notificaciones)
+function limpiarSesion(){titulos={};items={};perfil={};misInv={};compEst={};invitaciones={};invArea={};notiOk=new Set();nombres={};miNombre="";FP.reset();llenarPerfil();
+  vista="hoy";VISTAS.forEach(x=>$("#v-"+x).hidden=x!==vista)}
 
 // ---- copia de seguridad
 $("#exp").onclick=()=>{const T=Object.values(titulos).filter(x=>!x._virtual).map(limpio),I=Object.values(items).filter(x=>!x._ajeno).map(limpio);
@@ -764,8 +773,8 @@ render();
   sb.auth.onAuthStateChange((ev,ses)=>{
     if(ev==="PASSWORD_RECOVERY"){modo="nueva";verLogin(true);return}
     const u=ses?.user||null;
-    if(u&&(!yo||yo.id!==u.id)){yo=u;if(modo!=="nueva")verLogin(false);setTimeout(iniciarDatos,0)}
-    else if(!u){yo=null;titulos={};items={};perfil={};if(canal){sb.removeChannel(canal);canal=null}render();modo="entrar";verLogin(true)}
+    if(u&&(!yo||yo.id!==u.id)){if(yo)limpiarSesion();yo=u;llenarPerfil();if(modo!=="nueva")verLogin(false);setTimeout(iniciarDatos,0)}
+    else if(!u){yo=null;limpiarSesion();if(canal){sb.removeChannel(canal);canal=null}render();modo="entrar";verLogin(true)}
   });
   const {data}=await sb.auth.getSession();if(!data.session)verLogin(true);
 })();
