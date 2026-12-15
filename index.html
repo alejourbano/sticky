@@ -63,7 +63,7 @@ section>h2:first-child{margin-top:4px}
 @media(max-width:1100px){#v-hoy{grid-template-columns:1fr}}
 .hoyrow .pill{min-height:26px;height:26px;border-radius:999px;padding:0 12px;width:auto;font-size:12px}.hoyrow>div:last-child{align-items:center;justify-content:flex-end;padding-right:10px}
 #v-hoy .carga{grid-column:1/-1}#v-hoy .sec h2{margin-top:16px}
-#v-hoy .resu{grid-column:1/-1}
+
 .resu{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0 4px}
 .resu .rh{font-weight:600;margin-bottom:6px}
 .rr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.rr:first-of-type{border-top:0}
@@ -73,6 +73,27 @@ section>h2:first-child{margin-top:4px}
 .rchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 10px;font:400 12px var(--font);cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rchip i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}.rchip.st{cursor:default}.rchip:hover:not(.st){border-color:var(--mute)}
 .rmas{font-size:12px;color:var(--mute);align-self:center}
+.duo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:12px 0 4px;align-items:stretch}.duo .resu{margin:0}
+@media(max-width:1100px){.duo{grid-template-columns:1fr}}
+.asis{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;min-width:0;max-height:560px}
+.asis .ah{display:flex;align-items:center;gap:7px;margin-bottom:6px}.asis .ah b{font-weight:600}.asis .ah small{color:var(--mute);font-size:12px}
+.aico{color:#d97757;font-size:14px;line-height:1}
+.anew{margin-left:auto;border:0;background:none;color:var(--mute);font:400 12px var(--font);cursor:pointer;padding:3px 8px;border-radius:6px;min-height:0}.anew:hover{background:var(--soft);color:var(--ink)}
+.amsgs{flex:1 1 auto;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px 0}
+.am{line-height:1.55;overflow-wrap:anywhere}
+.am.u{align-self:flex-end;background:var(--soft);border-radius:12px;padding:6px 12px;max-width:85%;white-space:pre-wrap}
+.am.a p{margin:0 0 6px}.am.a p:last-child{margin-bottom:0}.am.a ul,.am.a ol{margin:2px 0 6px;padding-left:20px}.am.a li{margin:2px 0}.am.a code{font-size:12px;background:var(--soft);padding:1px 4px;border-radius:4px}
+.am.e{font-size:12px;color:var(--mute);border-left:2px solid var(--red);padding:2px 0 2px 10px}
+.avac{color:var(--mute)}
+.dots{display:inline-flex;gap:4px;padding:6px 0}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dots 1.2s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+.asug{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.asug button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:3px 11px;font:400 12px var(--font);cursor:pointer;min-height:0}.asug button:hover{background:var(--soft)}
+.ain{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line);border-radius:12px;padding:5px 5px 5px 12px;background:var(--bg)}.ain:focus-within{border-color:var(--mute)}
+.ain textarea{flex:1;border:0;outline:0;background:none;color:var(--ink);font:400 13px/1.45 var(--font);resize:none;min-height:0;max-height:120px;padding:5px 0;border-radius:0;width:auto}
+.ain textarea:focus-visible{outline:0}
+@media(max-width:899px){.ain textarea{font-size:16px}}
+.asend{width:28px;height:28px;min-height:0;border-radius:8px;border:0;background:#d97757;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}.asend:disabled{opacity:.35;cursor:default}
 .carga{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:4px 0 6px;position:relative}
 .carga .ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .carga .ct{font-weight:600}.carga .cs{color:var(--mute);font-size:12px}.carga .cs b{color:var(--ink);font-weight:600}
@@ -283,6 +304,9 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <div class="aviso" id="aviso" hidden></div>
 <div class="vtrow"><div class="vt f" id="vt">Actividad</div><button type="button" class="btn pri sm" id="nuevaT" data-nuevo="1">+ <span data-i="tarea">Tarea</span></button></div>
 <section id="v-hoy"></section>
+<div hidden><div id="asis" class="asis" aria-label="Asistente"><div class="ah"><span class="aico" aria-hidden="true">✦</span><b data-i="asTit">Asistente</b><small data-i="asSub">con Claude</small><button type="button" class="anew" id="aNew" hidden data-i="asNueva">Nueva charla</button></div>
+<div class="amsgs" id="aMsgs" aria-live="polite"></div><div class="asug" id="aSug"></div>
+<form class="ain" id="aForm"><textarea id="aTxt" rows="1" autocomplete="off"></textarea><button class="asend" id="aSend" aria-label="Enviar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div></div>
 <section id="v-tablero" hidden><div id="tablero"></div></section>
 <section id="v-columnas" hidden><p style="margin:0 0 12px;color:var(--mute);font-size:14px" data-i="kaninfo">Lo que vence en los próximos 30 días, lo atrasado y lo terminado en la última semana.</p><div class="kan" id="kan"></div></section>
 <section id="v-calendario" hidden>
@@ -352,14 +376,14 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <script>
 {
 const L={
-es:{atrasadas:"atrasadas",parahoy:"para hoy",avisos:"avisos",hoy:"Hoy",actividad:"Actividad",tablero:"Áreas",columnas:"Tablero",calendario:"Calendario",perfil:"Perfil",config:"Configuración",instalar:"Instalar la app",insttip:"Para instalarla, abrí Sticky desde la aplicación de Claude para escritorio.",kaninfo:"Lo que vence en los próximos 30 días, lo atrasado y lo terminado en la última semana.",nombre:"Nombre",apellido:"Apellido",puesto:"Puesto",empresa:"Empresa",email:"Email",tel:"Teléfono",guardar:"Guardar",guardado:"Guardado",usuario:"Usuario y contraseña",userinfo:"Sticky usa tu cuenta de Claude para entrar: no hace falta otro usuario ni contraseña, y solo vos podés ver y cambiar tus datos.",idioma:"Idioma",zona:"Uso horario",paleta:"Paleta de colores",quehacer:"Qué hay que hacer",titulo:"Área",editarA:"Editar o borrar área",tarea:"Tarea",paraHoyS:"Para hoy",rTit:"Para revisar",rTrab:"{n} trabadas: ¿qué las destraba?",rQuietas:"{n} sin movimiento hace 2 semanas o más (la más quieta, {d} días)",rCurso:"{n} \"En curso\" sin cambios hace más de una semana",rViejas:"{n} atrasadas hace más de una semana: ¿siguen vigentes o les cambiás la fecha?",rPico:"Días cargados en las próximas 2 semanas",rSinFecha:"{n} sin fecha",rOk:"Todo en orden: nada trabado, quieto ni muy atrasado.",cfgGen:"General",cfgApa:"Apariencia",backupD:"Descargá todas tus áreas y tareas en un archivo, o cargalas desde uno que hayas guardado.",enUso:"En uso",colArea:"Color de cada área",tema:"Tema",temaA:"Automático",temaC:"Claro",temaO:"Oscuro",cargaT:"Carga del mes",cargaRest:"tareas por delante",cargaPico:"día más cargado",max:"máx.",estado:"Estado",serepite:"Se repite",fecha:"Fecha",dia:"Día",diames:"Día del mes",diaymes:"Día y mes",avisar:"Avisarme antes (días)",notas:"Notas",borrar:"Borrar",cancelar:"Cancelar",colorsol:"Color del área",
+es:{atrasadas:"atrasadas",parahoy:"para hoy",avisos:"avisos",hoy:"Hoy",actividad:"Actividad",tablero:"Áreas",columnas:"Tablero",calendario:"Calendario",perfil:"Perfil",config:"Configuración",instalar:"Instalar la app",insttip:"Para instalarla, abrí Sticky desde la aplicación de Claude para escritorio.",kaninfo:"Lo que vence en los próximos 30 días, lo atrasado y lo terminado en la última semana.",nombre:"Nombre",apellido:"Apellido",puesto:"Puesto",empresa:"Empresa",email:"Email",tel:"Teléfono",guardar:"Guardar",guardado:"Guardado",usuario:"Usuario y contraseña",userinfo:"Sticky usa tu cuenta de Claude para entrar: no hace falta otro usuario ni contraseña, y solo vos podés ver y cambiar tus datos.",idioma:"Idioma",zona:"Uso horario",paleta:"Paleta de colores",quehacer:"Qué hay que hacer",titulo:"Área",editarA:"Editar o borrar área",tarea:"Tarea",paraHoyS:"Para hoy",rTit:"Para revisar",rTrab:"{n} trabadas: ¿qué las destraba?",rQuietas:"{n} sin movimiento hace 2 semanas o más (la más quieta, {d} días)",rCurso:"{n} \"En curso\" sin cambios hace más de una semana",rViejas:"{n} atrasadas hace más de una semana: ¿siguen vigentes o les cambiás la fecha?",rPico:"Días cargados en las próximas 2 semanas",rSinFecha:"{n} sin fecha",rOk:"Todo en orden: nada trabado, quieto ni muy atrasado.",asTit:"Asistente",asSub:"con Claude",asNueva:"Nueva charla",asPh:"Preguntale algo sobre tus tareas…",asVacio:"Pedime un informe, preguntame qué está quieto o qué conviene priorizar. Leo tus áreas y tareas; no cambio nada.",asQ:["Armame un informe de la semana","¿Qué está quieto hace mucho?","¿Ves algo raro en mis tareas?","¿Qué priorizo hoy?"],asE:{noConf:"El asistente todavía no está activado en tu Supabase. Seguí la guía para activarlo.",red:"No pude conectarme con el asistente. Revisá tu conexión o, si todavía no lo activaste en Supabase, seguí la guía.",sin_clave:"Falta cargar la clave de Anthropic (ANTHROPIC_API_KEY) en los secretos de Supabase.",clave_invalida:"La clave de Anthropic no funciona. Revisala en los secretos de Supabase.",saldo:"Tu cuenta de Anthropic no tiene saldo. Cargá crédito en console.anthropic.com.",no_habilitado:"Tu usuario no tiene habilitado el asistente.",sin_sesion:"Tu sesión venció. Volvé a entrar a Sticky.",limite:"Llegaste al límite de uso de tu cuenta de Anthropic. Probá en un rato.",saturado:"Claude está con mucha demanda ahora. Probá de nuevo en un momento.",muchos_datos:"Hay demasiadas tareas para mandarlas de una vez.",refusal:"Claude no pudo responder esa pregunta. Probá preguntarlo de otra forma.",api:"No pude responder. Probá de nuevo."},cfgGen:"General",cfgApa:"Apariencia",backupD:"Descargá todas tus áreas y tareas en un archivo, o cargalas desde uno que hayas guardado.",enUso:"En uso",colArea:"Color de cada área",tema:"Tema",temaA:"Automático",temaC:"Claro",temaO:"Oscuro",cargaT:"Carga del mes",cargaRest:"tareas por delante",cargaPico:"día más cargado",max:"máx.",estado:"Estado",serepite:"Se repite",fecha:"Fecha",dia:"Día",diames:"Día del mes",diaymes:"Día y mes",avisar:"Avisarme antes (días)",notas:"Notas",borrar:"Borrar",cancelar:"Cancelar",colorsol:"Color del área",
 todos:"Todos",nuevoSub:"Nueva tarea",editarSub:"Editar tarea",atrasado:"Atrasado",avisosT:"Avisos",prox7:"Próximos 7 días",nadaHoy:"Nada para hoy.",nadaSem:"Nada en la semana.",subtitulo:"Tarea",repeticion:"Repetición",proxfecha:"Próxima fecha",aviso:"Aviso",subs:"tareas",editar:"Editar",agregar:"Agregar",agregarPh:"+ Agregar tarea y Enter",primerTit:"Creá tu primera área con el botón + Área.",vacio:"Vacío",hechoEl:"Hecho el",mas:"más",
 unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes",anual:"Cada año",cada:"Cada",el:"El",decada:"de cada mes",ultimo:"Último día del mes",ultimoD:"Último día",de:"de",sinFecha:"Sin fecha",terminada:"Terminada",atrasadaD:"Atrasada",manana:"Mañana",en:"en",dAntes:"d antes",
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
 P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
 lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lCfg:"Falta configurar la conexión (config.js)."},
-en:{atrasadas:"overdue",parahoy:"for today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Due today",rTit:"Worth a look",rTrab:"{n} stuck: what would unblock them?",rQuietas:"{n} untouched for 2+ weeks (oldest, {d} days)",rCurso:"{n} \"Working on it\" with no change for over a week",rViejas:"{n} overdue by more than a week: still relevant, or reschedule?",rPico:"Busy days in the next 2 weeks",rSinFecha:"{n} with no date",rOk:"All good: nothing stuck, idle or long overdue.",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your areas and tasks to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
+en:{atrasadas:"overdue",parahoy:"for today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Due today",rTit:"Worth a look",rTrab:"{n} stuck: what would unblock them?",rQuietas:"{n} untouched for 2+ weeks (oldest, {d} days)",rCurso:"{n} \"Working on it\" with no change for over a week",rViejas:"{n} overdue by more than a week: still relevant, or reschedule?",rPico:"Busy days in the next 2 weeks",rSinFecha:"{n} with no date",rOk:"All good: nothing stuck, idle or long overdue.",asTit:"Assistant",asSub:"with Claude",asNueva:"New chat",asPh:"Ask something about your tasks…",asVacio:"Ask me for a report, what's been sitting idle, or what to prioritize. I read your areas and tasks; I don't change anything.",asQ:["Give me a report of the week","What's been idle for a while?","Anything odd in my tasks?","What should I prioritize today?"],asE:{noConf:"The assistant isn't set up in your Supabase yet. Follow the guide to turn it on.",red:"Couldn't reach the assistant. Check your connection or, if you haven't set it up in Supabase yet, follow the guide.",sin_clave:"The Anthropic key (ANTHROPIC_API_KEY) is missing from your Supabase secrets.",clave_invalida:"The Anthropic key doesn't work. Check it in your Supabase secrets.",saldo:"Your Anthropic account has no credit. Add some at console.anthropic.com.",no_habilitado:"The assistant isn't enabled for your user.",sin_sesion:"Your session expired. Sign in to Sticky again.",limite:"You hit your Anthropic usage limit. Try again in a while.",saturado:"Claude is busy right now. Try again in a moment.",muchos_datos:"Too many tasks to send at once.",refusal:"Claude couldn't answer that. Try asking another way.",api:"Couldn't answer. Try again."},cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your areas and tasks to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
 todos:"All",nuevoSub:"New task",editarSub:"Edit task",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Task",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"tasks",editar:"Edit",agregar:"Add",agregarPh:"+ Add a task and press Enter",primerTit:"Create your first area with the + Area button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
@@ -459,6 +483,52 @@ function resumen(ALL){const h=today(),DAY=864e5,act=i=>i._act?new Date(i._act):(
   const sinFecha=vivas.filter(i=>i.frec==="unica"&&!i.fecha);if(sinFecha.length)R.push(["info",t("rSinFecha").replace("{n}",sinFecha.length),chips(sinFecha)]);
   const IC={crit:"!",warn:"!",info:"i",ok:"✓"};
   return`<div class="resu"><div class="rh">${t("rTit")}</div>${R.length?R.map(([k,txt,ch])=>`<div class="rr"><span class="ri ${k}">${IC[k]}</span><div class="rt"><div>${txt}</div><div class="rcs">${ch}</div></div></div>`).join(""):`<div class="rr"><span class="ri ok">${IC.ok}</span><div class="rt">${t("rOk")}</div></div>`}</div>`}
+// ---- asistente (Claude, vía la función sticky-asistente de Supabase)
+function fotoDatos(){const h=today(),DAY=864e5,fin=addD(h,29),carga={},viejo=ymd(addD(h,-90));
+  const ALL=Object.values(items);ALL.filter(i=>!hecho(i)).forEach(i=>ocurrencias(i,h,fin).forEach(o=>{const k=ymd(o);carga[k]=(carga[k]||0)+1}));
+  const area=i=>i._ajeno?t("compartidas")+(i._duenio?" ("+i._duenio+")":""):tit(i.tituloId);
+  return{hoy:ymd(h),dia:t("DIAS")[h.getDay()],zona:ajustes.tz||"America/Argentina/Buenos_Aires",persona:miNombre||"",areas:ordT().filter(x=>!x._virtual).map(x=>x.nombre),
+    tareas:ALL.filter(i=>!(hecho(i)&&i.hechaEl&&i.hechaEl<viejo)).map(i=>{const v=vence(i),o={tarea:i.texto,area:area(i),estado:i.estado||"Pendiente",repite:i.frec==="unica"?"no":repTxt(i)};
+      if(!hecho(i)){if(v){o.proxima=ymd(v);o.diasHasta=Math.round((v-h)/DAY)}else o.sinFecha=true}
+      if(+i.aviso)o.avisarDiasAntes=+i.aviso;if(i.notas)o.notas=String(i.notas).slice(0,500);if(i.creado)o.creada=i.creado;if(i._act)o.ultimoCambio=String(i._act).slice(0,10);
+      if(i.frec!=="unica"&&i.hechaPara)o.ultimaVezHecha=i.hechaPara;if(i.hechaEl)o.hechaEl=i.hechaEl;if(i.hechaPor&&i.hechaPorId!==yo?.id)o.hechaPor=i.hechaPor;
+      if(i._ajeno)o.compartidaPor=i._duenio||"";else if(i.compartido?.length)o.compartidaCon=i.compartido.length;return o}),
+    cargaPorDia:carga}}
+function md(s){const out=[];let ls=null;
+  for(const ln of esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(?=\S)([^*\n]+?)(?<=\S)\*/g,"<i>$1</i>").replace(/`([^`\n]+)`/g,"<code>$1</code>").split("\n")){const m=ln.match(/^\s*([-•*]|\d+[.)])\s+(.*)/);
+    if(m){const tg=/\d/.test(m[1])?"ol":"ul";if(ls!==tg){if(ls)out.push(`</${ls}>`);out.push(`<${tg}>`);ls=tg}out.push(`<li>${m[2]}</li>`);continue}
+    if(ls){out.push(`</${ls}>`);ls=null}const hd=ln.match(/^#{1,6}\s+(.*)/);if(hd)out.push(`<p><b>${hd[1]}</b></p>`);else if(ln.trim())out.push(`<p>${ln}</p>`)}
+  if(ls)out.push(`</${ls}>`);return out.join("")}
+const ASIS=$("#asis"),aMsgs=$("#aMsgs"),aTxt=$("#aTxt");let charla=[],asisCtl=null;
+try{charla=JSON.parse(sessionStorage.getItem("st-charla")||"[]").filter(m=>m&&m.content)}catch(e){}
+const guardarCharla=()=>{try{sessionStorage.setItem("st-charla",JSON.stringify(charla.filter(m=>!m.pend)))}catch(e){}};
+function ajTxt(){aTxt.style.height="auto";aTxt.style.height=Math.min(aTxt.scrollHeight,120)+"px"}
+function pintarAsis(){const abajo=aMsgs.scrollHeight-aMsgs.scrollTop-aMsgs.clientHeight<48;
+  aMsgs.innerHTML=charla.length?charla.map(m=>m.err?`<div class="am e">${esc(m.content)}</div>`:m.role==="user"?`<div class="am u">${esc(m.content)}</div>`:`<div class="am a">${m.content?md(m.content):`<span class="dots" aria-label="…"><i></i><i></i><i></i></span>`}</div>`).join(""):`<div class="avac">${t("asVacio")}</div>`;
+  $("#aSug").innerHTML=charla.length?"":t("asQ").map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("");$("#aSug").hidden=!!charla.length;
+  $("#aNew").hidden=!charla.length;$("#aSend").disabled=!!asisCtl;aTxt.placeholder=t("asPh");if(abajo)aMsgs.scrollTop=aMsgs.scrollHeight}
+function asisAntes(){return{f:document.activeElement===aTxt,a:aTxt.selectionStart,b:aTxt.selectionEnd,st:aMsgs.scrollTop}}
+function montarAsis(x){const s=$("#asisSlot");if(!s)return;s.replaceWith(ASIS);pintarAsis();aMsgs.scrollTop=x.st;if(x.f){aTxt.focus({preventScroll:true});try{aTxt.setSelectionRange(x.a,x.b)}catch(e){}}}
+function asisReset(){if(asisCtl)asisCtl.abort();asisCtl=null;charla=[];guardarCharla();pintarAsis()}
+async function preguntar(q){q=q.trim();if(!q||asisCtl)return;const E=t("asE"),r={role:"assistant",content:"",pend:true},ctl=new AbortController();
+  charla.push({role:"user",content:q},r);asisCtl=ctl;aTxt.value="";ajTxt();pintarAsis();aMsgs.scrollTop=aMsgs.scrollHeight;
+  try{const C=window.STICKY_CFG||{},ses=sb?(await sb.auth.getSession()).data.session:null;if(!ses)throw"sin_sesion";
+    const res=await fetch(C.url+"/functions/v1/sticky-asistente",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+ses.access_token,apikey:C.key},
+      body:JSON.stringify({idioma:ajustes.idioma,datos:fotoDatos(),mensajes:charla.filter(m=>!m.err&&!m.pend).map(m=>({role:m.role,content:m.content}))})});
+    if(!res.ok){let c="";try{c=(await res.json()).error||""}catch(e){}throw E[c]?c:res.status===404?"noConf":res.status===401?"sin_sesion":"api"}
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf="",fin=null;
+    for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+      while((k=buf.indexOf("\n"))>=0){const ln=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!ln)continue;let ev;try{ev=JSON.parse(ln)}catch(e){continue}
+        if(ev.t){r.content+=ev.t;pintarAsis()}if(ev.error)throw ev.error;if(ev.fin)fin=ev.motivo||"end_turn"}}
+    if(fin==="refusal"){r.content="";throw"refusal"}if(!fin)throw"api";if(fin==="max_tokens")r.content+=" …";delete r.pend}
+  catch(e){if(ctl.signal.aborted)return;const c=typeof e==="string"&&E[e]?e:e instanceof TypeError?"red":"api";
+    if(r.content)delete r.pend;else charla.splice(charla.indexOf(r),1);charla.push({role:"assistant",err:true,content:E[c]})}
+  finally{if(asisCtl===ctl){asisCtl=null;guardarCharla();pintarAsis()}}}
+$("#aForm").addEventListener("submit",e=>{e.preventDefault();preguntar(aTxt.value)});
+aTxt.addEventListener("input",ajTxt);
+aTxt.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();preguntar(aTxt.value)}});
+$("#aSug").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)preguntar(b.dataset.q)});
+$("#aNew").addEventListener("click",asisReset);
 let cargaDias=[],cfgSec="general";
 const VISTAS=["hoy","tablero","columnas","calendario","perfil","config"],HASH={hoy:"actividad",tablero:"areas",columnas:"tablero",calendario:"calendario",perfil:"perfil",config:"configuracion"};
 {const[hv,hc]=decodeURIComponent(location.hash.slice(1)).split("/"),v=Object.keys(HASH).find(k=>HASH[k]===hv);if(v){vista=v;if(hc&&v==="config")cfgSec=hc;VISTAS.forEach(x=>$("#v-"+x).hidden=x!==vista)}}
@@ -481,7 +551,7 @@ function render(){
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
   const prox=I.filter(i=>clase(i)==="prox"&&vence(i)<=addD(h,7)).sort(porVence);
   $("#nAtr").textContent=atr.length;$("#nHoy").textContent=hoy.length;$("#nAv").textContent=av.length;
-  $("#v-hoy").style.setProperty("--n",2+(atr.length?1:0)+(av.length?1:0));$("#v-hoy").innerHTML=cargaMes(ALL)+resumen(ALL)+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));
+  $("#v-hoy").style.setProperty("--n",2+(atr.length?1:0)+(av.length?1:0));const asx=asisAntes();$("#v-hoy").innerHTML=cargaMes(ALL)+`<div class="duo">${resumen(ALL)}<div id="asisSlot"></div></div>`+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));montarAsis(asx);
   const T=T0.filter(x=>!filtro||x.id===filtro);
   $("#tablero").innerHTML=T.length?T.map(x=>{const its=I.filter(i=>i.tituloId===x.id).sort((a,b)=>hecho(a)-hecho(b)||porVence(a,b)),gc=colT(x);
     return`<div class="grp ${cerrados.has(x.id)?"cerrado":""}" style="--gc:${gc}"><div class="gh"><button class="tog" data-tog="${esc(x.id)}" aria-expanded="${!cerrados.has(x.id)}">${cerrados.has(x.id)?"▸":"▾"} ${esc(x.nombre)}</button><small>${its.length} ${t("subs")}</small>${x._virtual?"":`<button class="btn sm" data-edt="${esc(x.id)}">${t("editar")}</button>`}</div>
@@ -651,7 +721,7 @@ async function iniciarDatos(){
   if(canal)sb.removeChannel(canal);
   canal=sb.channel("sticky-"+yo.id);["titulos","items","config"].forEach(tb=>canal.on("postgres_changes",{event:"*",schema:"public",table:tb},()=>programar(tb)));canal.subscribe();
 }
-setInterval(render,60000);
+setInterval(()=>{if(document.activeElement!==aTxt)render()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&yo)["titulos","items"].forEach(programar)});
 
 // ---- login
@@ -707,7 +777,7 @@ render();
     if(ev==="PASSWORD_RECOVERY"){modo="nueva";verLogin(true);return}
     const u=ses?.user||null;
     if(u&&(!yo||yo.id!==u.id)){yo=u;if(modo!=="nueva")verLogin(false);setTimeout(iniciarDatos,0)}
-    else if(!u){yo=null;titulos={};items={};perfil={};if(canal){sb.removeChannel(canal);canal=null}render();modo="entrar";verLogin(true)}
+    else if(!u){yo=null;titulos={};items={};perfil={};asisReset();if(canal){sb.removeChannel(canal);canal=null}render();modo="entrar";verLogin(true)}
   });
   const {data}=await sb.auth.getSession();if(!data.session)verLogin(true);
 })();
