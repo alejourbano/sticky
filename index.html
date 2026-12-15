@@ -40,6 +40,14 @@ h1{font-weight:700;font-size:32px;line-height:1;letter-spacing:-.03em;margin:0}
 .tab .b.r{background:var(--red);color:#fff}
 .tab.mas{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
 .tab.mas:hover{color:var(--ink);background:var(--soft)}
+.tab .nm{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden;transition:max-width .25s ease,opacity .2s ease}
+@media (hover:hover){
+.tabs:not(:hover):not(:focus-within) .tab{gap:0;padding:0 12px}
+.tabs:not(:hover):not(:focus-within) .tab .nm{max-width:0;opacity:0}
+.tabs:not(:hover):not(:focus-within) .tab .b{display:none}
+.tabs:not(:hover):not(:focus-within) .tab .dot{width:12px;height:12px}
+.tabs:not(:hover):not(:focus-within) .tab[aria-selected=true] .dot{display:block;background:var(--tc)}
+}
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 main{padding-top:18px;padding-bottom:60px}
@@ -360,7 +368,7 @@ function render(){
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
   const showTabs=["hoy","tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;
-  $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="">${t("todos")} ${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}"><span class="dot"></span>${esc(x.nombre)} ${badge(x.id)}</button>`}).join("")+`<button class="tab mas" data-nt="1">+ ${t("titulo")}</button>`;
+  $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="dot"></span><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="dot"></span><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
   const prox=I.filter(i=>clase(i)==="prox"&&vence(i)<=addD(h,7)).sort(porVence);
