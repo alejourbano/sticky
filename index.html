@@ -163,7 +163,10 @@ body.dock.mini aside{padding:16px 8px}
 body.dock.mini aside .brand{padding:4px;justify-content:center}
 body.dock.mini aside .brand h1,body.dock.mini aside .it span{display:none}
 body.dock.mini aside .it{justify-content:center;padding:0}
-body.dock.mini aside .foot,body.dock.mini aside .tip{display:none}
+body.dock aside{overflow-x:hidden}body.dock aside .it,body.dock aside .brand{white-space:nowrap}
+body.dock aside .foot{transition:opacity .15s ease .12s,visibility 0s linear 0s}
+body.dock.mini aside .foot{opacity:0;visibility:hidden;pointer-events:none;transition:none}
+body.dock.mini aside .tip{display:none}
 }
 .form{display:grid;gap:14px;max-width:560px}
 .cfgw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
