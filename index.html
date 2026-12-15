@@ -56,6 +56,10 @@ textarea{padding:10px 12px;min-height:80px}
 h2{font-size:13px;font-weight:600;letter-spacing:0;margin:24px 0 8px;display:flex;gap:10px;align-items:baseline}
 h2 small{font-size:12px;font-weight:500;color:var(--mute)}
 section>h2:first-child{margin-top:4px}
+#v-hoy{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:0 20px;align-items:start}
+@media(max-width:1100px){#v-hoy{grid-template-columns:1fr}}
+.hoyrow .pill{min-height:26px;height:26px;border-radius:999px;padding:0 12px;width:auto;font-size:12px}.hoyrow>div:last-child{align-items:center;justify-content:flex-end;padding-right:10px}
+#v-hoy .carga{grid-column:1/-1}#v-hoy .sec h2{margin-top:16px}
 .carga{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:4px 0 6px;position:relative}
 .carga .ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .carga .ct{font-weight:600}.carga .cs{color:var(--mute);font-size:12px}.carga .cs b{color:var(--ink);font-weight:600}
@@ -98,7 +102,7 @@ section>h2:first-child{margin-top:4px}
 .row:hover .x{opacity:1}.x:hover{color:var(--red)}
 .vacio{padding:22px;color:var(--mute);background:var(--soft);border-radius:14px;text-align:center}
 .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.hoyrow{display:grid;grid-template-columns:minmax(0,1fr) 110px;border-top:1px solid var(--line);min-height:42px}
+.hoyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);min-height:42px}
 .hoyrow:first-child{border-top:0}
 .hoyrow>.t{display:flex;flex-direction:column;justify-content:center;padding:6px 14px;border-left:3px solid var(--gc);cursor:pointer;font-weight:400}
 .hoyrow>.t small{color:var(--mute);font-size:12px;font-weight:400}
@@ -140,7 +144,7 @@ body.dock{padding-left:260px}
 body.dock .drawer{inset:0 auto 0 0;width:260px;pointer-events:auto}
 body.dock .drawer .ov{display:none}
 body.dock .drawer aside{transform:none;width:260px;box-shadow:none;background:var(--bg);border-right:1px solid var(--line)}
-body.dock .wrap{max-width:1280px;margin:0;padding:0 32px}
+body.dock .wrap{max-width:none;margin:0;padding:0 28px}
 body.dock header .brand>svg,body.dock header .brand h1{display:none}
 body.dock header .brand .sub{font-size:13px;font-weight:600;color:var(--ink)}
 body.dock .ham{display:none}
@@ -378,7 +382,7 @@ function fila(it){const gc=colT(titulos[it.tituloId]);return`<div class="row" st
 <div class="ce">${pill(it)}</div><div class="c-rep" style="font-size:14px">${esc(repTxt(it))}</div><div class="c-fe" style="font-size:14px">${cuando(it)}</div><div class="c-av" style="font-size:14px;color:var(--mute)">${+it.aviso?esc(it.aviso)+" "+t("dAntes"):"-"}</div>
 ${it._ajeno?"<span></span>":`<button class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}">×</button>`}</div>`}
 function filaHoy(it){return`<div class="hoyrow" style="--gc:${colT(titulos[it.tituloId])}"><div class="t" data-ed="${esc(it.id)}">${esc(it.texto)}${mk(it)}<small><span class="ar" style="--c:${colT(titulos[it.tituloId])}"><i></i>${esc(tit(it.tituloId))}</span> · ${esc(repTxt(it))} · ${cuando(it)}</small></div><div style="display:flex">${pill(it)}</div></div>`}
-const seccion=(ti,arr,vac)=>`<h2>${ti} <small>${arr.length}</small></h2>`+(arr.length?`<div class="box">${arr.map(filaHoy).join("")}</div>`:`<div class="vacio">${vac}</div>`);
+const seccion=(ti,arr,vac)=>`<div class="sec"><h2>${ti} <small>${arr.length}</small></h2>`+(arr.length?`<div class="box">${arr.map(filaHoy).join("")}</div>`:`<div class="vacio">${vac}</div>`)+`</div>`;
 const porVence=(a,b)=>(vence(a)||0)-(vence(b)||0);
 
 function aplicarEstilo(){const e=pal().est;const r=document.documentElement.style;r.setProperty("--s1",e[0]);r.setProperty("--s2",e[1]);r.setProperty("--s3",e[2]);r.setProperty("--s4",e[3]);
@@ -413,7 +417,7 @@ function render(){
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
   const prox=I.filter(i=>clase(i)==="prox"&&vence(i)<=addD(h,7)).sort(porVence);
   $("#nAtr").textContent=atr.length;$("#nHoy").textContent=hoy.length;$("#nAv").textContent=av.length;
-  $("#v-hoy").innerHTML=cargaMes(ALL)+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));
+  $("#v-hoy").style.setProperty("--n",2+(atr.length?1:0)+(av.length?1:0));$("#v-hoy").innerHTML=cargaMes(ALL)+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));
   const T=T0.filter(x=>!filtro||x.id===filtro);
   $("#tablero").innerHTML=T.length?T.map(x=>{const its=I.filter(i=>i.tituloId===x.id).sort((a,b)=>hecho(a)-hecho(b)||porVence(a,b)),gc=colT(x);
     return`<div class="grp ${cerrados.has(x.id)?"cerrado":""}" style="--gc:${gc}"><div class="gh"><button class="tog" data-tog="${esc(x.id)}" aria-expanded="${!cerrados.has(x.id)}">${cerrados.has(x.id)?"▸":"▾"} ${esc(x.nombre)}</button><small>${its.length} ${t("subs")}</small>${x._virtual?"":`<button class="btn sm" data-edt="${esc(x.id)}">${t("editar")}</button>`}</div>
