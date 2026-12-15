@@ -22,11 +22,6 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .ham i{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink)}
 h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0}
 .sub{color:var(--mute);font-size:12.5px}
-.nums{display:flex;gap:8px;flex-wrap:wrap}
-.nums>div{background:var(--soft);border-radius:10px;padding:5px 12px;min-width:76px}
-.nums b{display:block;font-size:14px;line-height:1.2;font-weight:600}
-.nums span{font-size:11px;color:var(--mute)}
-.nums .atr b{color:var(--red)}
 .tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;margin-top:12px;padding:5px 5px 10px;height:44px;border-bottom:2px solid var(--tabc,var(--line));scrollbar-width:none;transition:border-color .2s}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:0;cursor:pointer;font:500 12px var(--font);padding:0 11px;height:26px;min-width:52px;justify-content:center;border-radius:999px;background:var(--c);color:var(--tc);display:flex;align-items:center;gap:8px;opacity:.9;transition:opacity .15s,box-shadow .15s}
@@ -40,8 +35,6 @@ h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0
 .tab .ed{display:grid;place-items:center;width:24px;height:24px;margin-right:-8px;border-radius:50%;background:color-mix(in srgb,currentColor 16%,transparent)}.tab .ed:hover{background:color-mix(in srgb,currentColor 30%,transparent)}
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-body.sinhead #fecha{display:none}
-body.dock.sinhead main{padding-top:28px}
 header:has(.tabs[hidden]){padding-bottom:14px;border-bottom:1px solid var(--line)}
 main{padding-top:18px;padding-bottom:60px}
 .vt{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 12px}
@@ -112,7 +105,7 @@ section>h2:first-child{margin-top:4px}
 .hoyrow:first-child{border-top:0}
 .hoyrow>.t{display:flex;flex-direction:column;justify-content:center;padding:6px 14px;border-left:3px solid var(--gc);cursor:pointer;font-weight:400}
 .hoyrow>.t small{color:var(--mute);font-size:12px;font-weight:400}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 112px 40px}.row .c-rep,.row .c-av,.row .c-fe{display:none}.row.h{display:none}.row .t small.m{display:block}h1{font-size:20px}.nums>div{min-width:0;padding:4px 10px}.nums b{font-size:16px}.hoyrow{grid-template-columns:minmax(0,1fr) 112px}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 112px 40px}.row .c-rep,.row .c-av,.row .c-fe{display:none}.row.h{display:none}.row .t small.m{display:block}h1{font-size:20px}.hoyrow{grid-template-columns:minmax(0,1fr) 112px}}
 .row .t small.m{display:none}
 .kan{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding:2px 2px 12px}
 .col{background:var(--soft);border-radius:16px;padding:0 0 10px;min-height:220px;overflow:hidden}
@@ -223,22 +216,27 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 .bell:hover,.bell[aria-expanded=true]{background:var(--soft)}
 .nb{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
 .notip{position:absolute;right:0;top:calc(100% + 6px);width:360px;max-width:calc(100vw - 24px);max-height:min(70vh,520px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.14);z-index:30;text-align:left}
-.notip .nh{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px 8px;font-weight:600;position:sticky;top:0;background:var(--panel)}
+.notip .nh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;font-weight:600;position:sticky;top:0;background:var(--panel)}
 .notip .nh small{font-weight:500;color:var(--mute);font-size:12px}
 .ni{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);line-height:1.4}
-.ni.nuevo{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.ni.inv{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .ni .nic{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--c,var(--mute))}
 .ni .nx{flex:1}
 .ni .ns{display:block;color:var(--mute);font-size:12px;margin-top:1px}
-button.ni{width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}button.ni:hover{background:var(--soft)}
+.ni .nx{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.ni .nx:hover>b{text-decoration:underline}
+.ni .nbs{display:flex;gap:2px;flex:none;align-self:center}
+.nbt{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1}.nbt:hover{background:var(--soft);color:var(--ink)}
+.ntiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 14px 12px}
+.ntile{border:0;border-radius:10px;background:var(--soft);padding:6px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}.ntile:hover{background:color-mix(in srgb,var(--ink) 7%,var(--soft))}
+.ntile b{display:block;font-size:15px;font-weight:600;line-height:1.25}.ntile span{font-size:11px;color:var(--mute)}.ntile.nt-atr b{color:var(--red)}
+.ntile[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ng{padding:10px 14px 2px;font-size:12px;font-weight:500;color:var(--mute);border-top:1px solid var(--line)}.ng+.ni{border-top:0}
+.nall{border:0;background:none;color:var(--acc);font:500 12px var(--font);cursor:pointer;padding:2px 4px;border-radius:6px}.nall:hover{background:var(--soft)}
 .ni .na{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 .ni .na select{width:auto;flex:1;min-width:120px;min-height:30px;font-size:13px;padding:0 8px}
 .ni .na label{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;flex:1 1 100%}
 .notip .nv{padding:22px 14px 26px;text-align:center;color:var(--mute);border-top:1px solid var(--line)}
 .notip .nv b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-body.dock.sinhead header{position:fixed;top:27px;right:28px;left:auto;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:20}
-body.dock.sinhead header .wrap{padding:0}body.dock.sinhead header .brand,body.dock.sinhead header .tabs{display:none}
-@media(max-width:760px){.noti{order:1}.nums{order:2;flex:1 1 100%}}
 
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px;color:var(--ink)}
 .chip button{border:0;background:none;cursor:pointer;color:var(--mute);font-size:18px;min-width:32px;min-height:32px}
@@ -272,7 +270,6 @@ body.dock.sinhead header .wrap{padding:0}body.dock.sinhead header .brand,body.do
   <path d="M68 92V78a8 8 0 0 1 8-8h14z" fill="#E0B400" transform="translate(-2 2)"/>
   <path d="M44 60l9 9 18-20" fill="none" stroke="#1D1D1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 2)"/>
 </svg><div><h1 class="f">Sticky</h1><div class="sub" id="fecha"></div></div></div>
-<div class="nums"><div class="atr"><b id="nAtr">0</b><span data-i="atrasadas">atrasadas</span></div><div><b id="nHoy">0</b><span data-i="parahoy">para hoy</span></div><div><b id="nAv">0</b><span data-i="avisos">avisos</span></div></div>
 <div class="noti" id="noti"><button type="button" class="bell" id="campana" aria-label="Notificaciones" aria-expanded="false" aria-controls="notiP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="nb" id="notiB" hidden></b></button><div class="notip" id="notiP" role="dialog" aria-label="Notificaciones" hidden></div></div>
 </div>
 <div class="tabs" id="tabs" role="tablist"></div>
@@ -372,14 +369,14 @@ todos:"Todos",nuevoSub:"Nueva tarea",editarSub:"Editar tarea",atrasado:"Atrasado
 unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes",anual:"Cada año",cada:"Cada",el:"El",decada:"de cada mes",ultimo:"Último día del mes",ultimoD:"Último día",de:"de",sinFecha:"Sin fecha",terminada:"Terminada",atrasadaD:"Atrasada",manana:"Mañana",en:"en",dAntes:"d antes",
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
-P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
+P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nResp:"Para responder",nTareas:"Tareas",nComp:"Compartidas",nHecha:"Marcar como hecha",nDesc:"Descartar",nDescTodo:"Descartar todo",nNinguna:"No hay tareas acá.",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
 lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lCfg:"Falta configurar la conexión (config.js)."},
 en:{atrasadas:"overdue",parahoy:"for today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Due today",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your areas and tasks to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
 todos:"All",nuevoSub:"New task",editarSub:"Edit task",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Task",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"tasks",editar:"Edit",agregar:"Add",agregarPh:"+ Add a task and press Enter",primerTit:"Create your first area with the + Area button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
 DIAS:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MESES:["January","February","March","April","May","June","July","August","September","October","November","December"],DC:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That area has tasks: delete or move them first.",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
+P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That area has tasks: delete or move them first.",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nResp:"To answer",nTareas:"Tasks",nComp:"Shared",nHecha:"Mark as done",nDesc:"Dismiss",nDescTodo:"Dismiss all",nNinguna:"No tasks here.",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
 lEntrar:"Sign in",lCrear:"Create account",lSubE:"Sign in with your email and password.",lSubC:"Create your Sticky account.",lSubO:"We'll email you a link to choose a new password.",lSubN:"Choose your new password.",lModoC:"Create an account",lModoE:"I have an account",lOlv:"Forgot my password",lEnviar:"Send email",lGuardar:"Save password",lNom:"Name",lPw:"Password",lMail:"Done: check your email.",lConf:"Account created. Check your email to confirm it, then sign in.",lErr:"Wrong email or password.",lFalta:"Enter your email and a password of at least 6 characters.",lCfg:"The connection is not configured (config.js)."}};
 const PALS={
 apple:{tabs:["#34C759", "#FF3B30", "#AF52DE", "#007AFF", "#FF9500", "#FFCC00", "#5AC8FA", "#FF2D55"],est:["#8E8E93", "#FF9500", "#34C759", "#FF3B30"]},
@@ -468,31 +465,40 @@ let cargaDias=[],cfgSec="general";
 const VISTAS=["hoy","tablero","columnas","calendario","perfil","config"],HASH={hoy:"actividad",tablero:"areas",columnas:"tablero",calendario:"calendario",perfil:"perfil",config:"configuracion"};
 {const[hv,hc]=decodeURIComponent(location.hash.slice(1)).split("/"),v=Object.keys(HASH).find(k=>HASH[k]===hv);if(v){vista=v;if(hc&&v==="config")cfgSec=hc;VISTAS.forEach(x=>$("#v-"+x).hidden=x!==vista)}}
 const grp=its=>{const g={};its.forEach(i=>g[i.tituloId]=(g[i.tituloId]||0)+1);return ordT().map(x=>[x.id,g[x.id]||0]).filter(x=>x[1]).concat(Object.entries(g).filter(([k])=>!titulos[k]))};
-// Notificaciones (campanita): invitaciones por responder, respuestas a mis invitaciones y tareas compartidas que hizo otra persona
-let notiPrev=null,notiHtml="";
-const vistoK=()=>"st-visto-"+(yo?.id||"anon");
-const getVisto=()=>{try{return localStorage.getItem(vistoK())||""}catch(e){return""}};
-const setVisto=()=>{try{localStorage.setItem(vistoK(),new Date().toISOString())}catch(e){}};
+// Notificaciones (campanita): invitaciones, tareas atrasadas / para hoy / con aviso y novedades de las compartidas. Cada una queda hasta que la descartás.
+let notiHtml="",notiFil="",notiOk=new Set();
+const okK=()=>"st-notiok-"+(yo?.id||"anon");
+function cargarOk(){try{notiOk=new Set(JSON.parse(localStorage.getItem(okK())||"[]"))}catch(e){notiOk=new Set()}}
 function haceTxt(ts){const m=(Date.now()-new Date(ts))/6e4;if(m<1)return t("nAhora");if(m<60)return t("nMin").replace("{n}",Math.floor(m));if(m<1440)return t("nH").replace("{n}",Math.floor(m/60));const n=Math.floor(m/1440);return n===1?t("nAyer"):t("nD").replace("{n}",n)}
-function notis(){const L=[],lim=Date.now()-30*864e5,nom=(it,id)=>(it.compartido||[]).find(x=>x.id===id)?.nombre||nombres[id]||"?";
-  Object.entries(compEst).forEach(([iid,M])=>{const it=items[iid];if(!it||it._ajeno)return;Object.entries(M).forEach(([m,x])=>{if(x.respondido&&x.estado!=="pendiente"&&new Date(x.respondido)>lim)L.push({tipo:x.estado==="aceptada"?"ok":"no",ts:x.respondido,it,p:nom(it,m)})})});
-  Object.values(items).forEach(it=>{if((it._ajeno||it.compartido?.length)&&it.hechaTs&&it.hechaPorId&&it.hechaPorId!==yo?.id&&new Date(it.hechaTs)>lim)L.push({tipo:"hizo",ts:it.hechaTs,it,p:it.hechaPor||"?"})});
-  return L.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,30)}
-function pintarNoti(){const P=$("#notiP"),abierto=!P.hidden;if(abierto)setVisto();
-  const I=Object.values(invitaciones),L=notis(),v=getVisto(),c=I.length+L.filter(n=>!v||new Date(n.ts)>new Date(v)).length;
-  $("#notiB").hidden=!c;$("#notiB").textContent=c>9?"9+":c;$("#campana").setAttribute("aria-label",t("notiT")+(c?" ("+c+")":""));$("#campana").title=t("notiT");
-  if(!abierto)return;
-  const ops=id=>[...ordT().filter(x=>!x._virtual).map(x=>[x.id,x.nombre]),["_comp",t("compartidas")]].map(([k,n])=>`<option value="${esc(k)}" ${(invArea[id]||"_comp")===k?"selected":""}>${esc(n)}</option>`).join("");
-  const nuevo=n=>notiPrev!=null&&(!notiPrev||new Date(n.ts)>new Date(notiPrev));
-  const html=`<div class="nh">${t("notiT")}${I.length+L.length?`<small>${I.length+L.length}</small>`:""}</div>`
-    +I.map(d=>`<div class="ni nuevo" style="--c:var(--acc)"><i class="nic"></i><div class="nx">${t("invTxt").replace("{p}",`<b>${esc(d._duenio||"?")}</b>`).replace("{t}",`<b>${esc(d.texto)}</b>`)}<span class="ns">${esc(repTxt(d))} · ${cuando(d)}</span>
-    <div class="na"><label>${t("invArea")} <select data-inva="${esc(d.id)}">${ops(d.id)}</select></label><button type="button" class="btn sm" data-invno="${esc(d.id)}">${t("rechazar")}</button><button type="button" class="btn sm pri" data-invsi="${esc(d.id)}">${t("aceptar")}</button></div></div></div>`).join("")
-    +L.map(n=>`<button type="button" class="ni ${nuevo(n)?"nuevo":""}" data-ed="${esc(n.it.id)}" style="--c:${colT(titulos[n.it.tituloId])}"><i class="nic"></i><span class="nx">${t({ok:"nAcepto",no:"nRechazo",hizo:"nHizo"}[n.tipo]).replace("{p}",`<b>${esc(n.p)}</b>`).replace("{t}",`<b>${esc(n.it.texto)}</b>`)}<span class="ns">${haceTxt(n.ts)}</span></span></button>`).join("")
-    +(I.length+L.length?"":`<div class="nv"><b>${t("notiTodo")}</b>${t("notiVacio")}</div>`);
+function notis(){const tareas=[],comp=[],rk={atr:0,hoy:1,aviso:2},nom=(it,id)=>(it.compartido||[]).find(x=>x.id===id)?.nombre||nombres[id]||"?";
+  Object.values(items).forEach(it=>{const c=clase(it);if(c in rk){const v=vence(it);tareas.push({k:`t:${it.id}:${ymd(v)}:${c}`,c,it,v})}});
+  tareas.sort((a,b)=>rk[a.c]-rk[b.c]||a.v-b.v);
+  Object.entries(compEst).forEach(([iid,M])=>{const it=items[iid];if(!it||it._ajeno)return;Object.entries(M).forEach(([m,x])=>{if(x.respondido&&x.estado!=="pendiente")comp.push({k:`r:${iid}:${m}:${x.respondido}`,tipo:x.estado==="aceptada"?"ok":"no",ts:x.respondido,it,p:nom(it,m)})})});
+  Object.values(items).forEach(it=>{if((it._ajeno||it.compartido?.length)&&it.hechaTs&&it.hechaPorId&&it.hechaPorId!==yo?.id)comp.push({k:`h:${it.id}:${it.hechaTs}`,tipo:"hizo",ts:it.hechaTs,it,p:it.hechaPor||"?"})});
+  comp.sort((a,b)=>new Date(b.ts)-new Date(a.ts));return{tareas,comp}}
+function pintarNoti(){const P=$("#notiP"),I=Object.values(invitaciones),{tareas,comp}=notis(),vivo=x=>!notiOk.has(x.k),T=tareas.filter(vivo),C=comp.filter(vivo),n=I.length+T.length+C.length;
+  $("#notiB").hidden=!n;$("#notiB").textContent=n>9?"9+":n;$("#campana").setAttribute("aria-label",t("notiT")+(n?" ("+n+")":""));$("#campana").title=t("notiT");
+  if(P.hidden)return;
+  const cnt={atr:0,hoy:0,aviso:0};tareas.forEach(x=>cnt[x.c]++);
+  const ops=id=>[...ordT().filter(x=>!x._virtual).map(x=>[x.id,x.nombre]),["_comp",t("compartidas")]].map(([k,m])=>`<option value="${esc(k)}" ${(invArea[id]||"_comp")===k?"selected":""}>${esc(m)}</option>`).join("");
+  const invF=d=>`<div class="ni inv" style="--c:var(--acc)"><i class="nic"></i><div class="nx">${t("invTxt").replace("{p}",`<b>${esc(d._duenio||"?")}</b>`).replace("{t}",`<b>${esc(d.texto)}</b>`)}<span class="ns">${esc(repTxt(d))} · ${cuando(d)}</span>
+    <div class="na"><label>${t("invArea")} <select data-inva="${esc(d.id)}">${ops(d.id)}</select></label><button type="button" class="btn sm" data-invno="${esc(d.id)}">${t("rechazar")}</button><button type="button" class="btn sm pri" data-invsi="${esc(d.id)}">${t("aceptar")}</button></div></div></div>`;
+  const fila=(x,txt,sub,hecha)=>`<div class="ni" style="--c:${colT(titulos[x.it.tituloId])}"><i class="nic"></i><button type="button" class="nx" data-ed="${esc(x.it.id)}">${txt}<span class="ns">${sub}</span></button><span class="nbs">${hecha?`<button type="button" class="nbt" data-nh="${esc(x.it.id)}" title="${t("nHecha")}" aria-label="${t("nHecha")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`:""}${notiOk.has(x.k)?"":`<button type="button" class="nbt" data-nx="${esc(x.k)}" title="${t("nDesc")}" aria-label="${t("nDesc")}">×</button>`}</span></div>`;
+  const tF=x=>fila(x,`<b>${esc(x.it.texto)}</b>`,`${cuando(x.it)} · ${esc(tit(x.it.tituloId))}`,true);
+  const cF=x=>fila(x,t({ok:"nAcepto",no:"nRechazo",hizo:"nHizo"}[x.tipo]).replace("{p}",`<b>${esc(x.p)}</b>`).replace("{t}",`<b>${esc(x.it.texto)}</b>`),haceTxt(x.ts),false);
+  const grupo=(ti,h)=>h?`<div class="ng">${ti}</div>${h}`:"";
+  const body=notiFil?(tareas.filter(x=>x.c===notiFil).map(tF).join("")||`<div class="nv">${t("nNinguna")}</div>`)
+    :(grupo(t("nResp"),I.map(invF).join(""))+grupo(t("nTareas"),T.map(tF).join(""))+grupo(t("nComp"),C.map(cF).join(""))||`<div class="nv"><b>${t("notiTodo")}</b>${t("notiVacio")}</div>`);
+  const html=`<div class="nh"><span>${t("notiT")}</span>${!notiFil&&T.length+C.length?`<button type="button" class="nall" data-nall="1">${t("nDescTodo")}</button>`:""}</div>`
+    +`<div class="ntiles">${[["atr","atrasadas"],["hoy","parahoy"],["aviso","avisos"]].map(([c,k])=>`<button type="button" class="ntile nt-${c}" data-nf="${c}" aria-pressed="${notiFil===c}"><b>${cnt[c]}</b><span>${t(k)}</span></button>`).join("")}</div>`+body;
   if(html!==notiHtml){notiHtml=html;P.innerHTML=html}}
-function abrirNoti(si){const P=$("#notiP");if(si===!P.hidden)return;if(si)notiPrev=getVisto();P.hidden=!si;$("#campana").setAttribute("aria-expanded",si);notiHtml="";pintarNoti();if(!si)notiPrev=null}
+function descartar(keys){const{tareas,comp}=notis(),vivas=new Set([...tareas,...comp].map(x=>x.k));keys.forEach(k=>notiOk.add(k));notiOk=new Set([...notiOk].filter(k=>vivas.has(k)));
+  const ok=[...notiOk];try{localStorage.setItem(okK(),JSON.stringify(ok))}catch(e){}pintarNoti();put("config",{id:"notis",ok})}
+function abrirNoti(si){const P=$("#notiP");if(si===!P.hidden)return;notiFil="";P.hidden=!si;$("#campana").setAttribute("aria-expanded",si);notiHtml="";pintarNoti()}
 $("#campana").addEventListener("click",()=>abrirNoti($("#notiP").hidden));
-$("#notiP").addEventListener("click",e=>{const b=e.target.closest("[data-invsi],[data-invno]");if(b){responderInv(b.dataset.invsi||b.dataset.invno,!!b.dataset.invsi);return}if(e.target.closest("[data-ed]"))abrirNoti(false)});
+$("#notiP").addEventListener("click",e=>{const b=e.target.closest("[data-invsi],[data-invno],[data-nf],[data-nx],[data-nh],[data-nall]");
+  if(b){const d=b.dataset;if(d.nf){notiFil=notiFil===d.nf?"":d.nf;pintarNoti()}else if(d.nx)descartar([d.nx]);else if(d.nh)setEstado(d.nh,"Listo");else if(d.nall){const{tareas,comp}=notis();descartar([...tareas,...comp].map(x=>x.k))}else responderInv(d.invsi||d.invno,!!d.invsi);return}
+  if(e.target.closest("[data-ed]"))abrirNoti(false)});
 $("#notiP").addEventListener("change",e=>{const s=e.target.closest("[data-inva]");if(s)invArea[s.dataset.inva]=s.value});
 document.addEventListener("click",e=>{if(!$("#notiP").hidden&&!e.composedPath().includes($("#noti")))abrirNoti(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#notiP").hidden){abrirNoti(false);$("#campana").focus()}});
@@ -507,13 +513,13 @@ function render(){
   const ALL=Object.values(items),fv=vista==="hoy"?"":filtro,I=ALL.filter(i=>!fv||i.tituloId===fv),T0=ordT();
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
-  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;$(".nums").hidden=!showTabs;document.body.classList.toggle("sinhead",["perfil","config"].includes(vista));
+  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;document.body.classList.toggle("sinhead",["perfil","config"].includes(vista));
   $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}${filtro===x.id&&!x._virtual?`<span class="ed" data-edt="${esc(x.id)}" title="${t("editarA")}" aria-label="${t("editarA")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg></span>`:""}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
   $("#tabs").style.setProperty("--tabc",filtro?colT(titulos[filtro]):"var(--ink)");
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
   const prox=I.filter(i=>clase(i)==="prox"&&vence(i)<=addD(h,7)).sort(porVence);
-  $("#nAtr").textContent=atr.length;$("#nHoy").textContent=hoy.length;$("#nAv").textContent=av.length;pintarNoti();
+  pintarNoti();
   $("#v-hoy").style.setProperty("--n",2+(atr.length?1:0)+(av.length?1:0));$("#v-hoy").innerHTML=cargaMes(ALL)+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));
   const T=T0.filter(x=>!filtro||x.id===filtro);
   $("#tablero").innerHTML=T.length?T.map(x=>{const its=I.filter(i=>i.tituloId===x.id).sort((a,b)=>hecho(a)-hecho(b)||porVence(a,b)),gc=colT(x);
@@ -691,11 +697,11 @@ async function cargar(tabla){if(!sb||!yo)return;const r=await sb.from(tabla).sel
     if(ajenos.length){const p=await sb.from("perfiles").select("id,email,nombre").in("id",ajenos);(p.data||[]).forEach(x=>nombres[x.id]=x.nombre||x.email)}
     const n={},inv={};r.data.forEach(x=>{const d={...x.data,id:x.id};if(x.owner!==yo.id){const m=misInv[x.id];d._ajeno=true;d._tit=d.tituloId;d._areaMia=m?.titulo_id||"";d._duenio=nombres[x.owner]||"";
       if(!sinComp&&m?.estado==="pendiente"){inv[x.id]=d;return}if(!sinComp&&m?.estado==="rechazada")return}n[x.id]=d});items=n;invitaciones=inv;fixComp()}
-  if(tabla==="config")r.data.forEach(x=>{const v=x.data;if(x.id==="ajustes"){Object.assign(ajustes,v);delete ajustes.id;try{localStorage.setItem("st-aj",JSON.stringify(ajustes))}catch(e){}$("#selTz").value=ajustes.tz||"America/Argentina/Buenos_Aires"}if(x.id==="perfil"){perfil=v;if(vista==="perfil")llenarPerfil()}});
+  if(tabla==="config")r.data.forEach(x=>{const v=x.data;if(x.id==="ajustes"){Object.assign(ajustes,v);delete ajustes.id;try{localStorage.setItem("st-aj",JSON.stringify(ajustes))}catch(e){}$("#selTz").value=ajustes.tz||"America/Argentina/Buenos_Aires"}if(x.id==="perfil"){perfil=v;if(vista==="perfil")llenarPerfil()}if(x.id==="notis"){notiOk=new Set(v.ok||[]);try{localStorage.setItem(okK(),JSON.stringify(v.ok||[]))}catch(e){}}});
   render()}
 let canal=null;const pend={};
 function programar(tabla){clearTimeout(pend[tabla]);pend[tabla]=setTimeout(()=>cargar(tabla),250)}
-async function iniciarDatos(){
+async function iniciarDatos(){cargarOk();
   const p=await sb.from("perfiles").select("nombre").eq("id",yo.id).maybeSingle();miNombre=p.data?.nombre||yo.email;
   await cargar("compartidos");await Promise.all(["titulos","items","config"].map(cargar));
   if(!Object.values(titulos).some(x=>!x._virtual)){const ini=await sb.from("titulos").select("id").limit(1);if(!ini.error&&!ini.data.length)for(const [o,n] of ["Ventas","Compras","Impositiva","Seguros","Personal"].entries()){const x={id:n.toLowerCase(),nombre:n,orden:o,colorIdx:o};titulos[x.id]=x;await put("titulos",x)}render()}
