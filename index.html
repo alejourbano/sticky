@@ -63,15 +63,18 @@ section>h2:first-child{margin-top:4px}
 .carga{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:4px 0 6px;position:relative}
 .carga .ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .carga .ct{font-weight:600}.carga .cs{color:var(--mute);font-size:12px}.carga .cs b{color:var(--ink);font-weight:600}
-.carga .prog{height:4px;border-radius:4px;background:var(--soft);margin:10px 0 14px;overflow:hidden}.carga .prog i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.carga .prog{height:4px;border-radius:4px;background:var(--soft);margin:10px 0 14px;overflow:hidden}.carga .prog i{display:block;height:100%;background:var(--ink);opacity:.7;border-radius:4px}
 .cbars{display:flex;align-items:flex-end;gap:2px;height:96px;border-bottom:1px solid var(--line);position:relative}
 .cb{flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer;position:relative}
-.cb i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--acc);min-height:0}
-.cb.pas i{background:color-mix(in srgb,var(--mute) 45%,transparent)}
-.cb.hoy i{background:var(--acc);box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--acc)}
-.cb.hoy::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--acc);opacity:.6;z-index:-1}
-.cb:hover i{filter:brightness(1.15)}
-.cb.vac i{height:2px!important;background:var(--line)}
+.cb .st{display:flex;flex-direction:column-reverse;gap:2px;width:100%;border-radius:4px 4px 0 0;overflow:hidden}
+.cb .st i{display:block;width:100%;min-height:3px}
+.cb.pas .st{opacity:.35}
+.cb.hoy .st{box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--ink)}
+.cb.hoy::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--mute);opacity:.6;z-index:-1}
+.cb:hover .st{filter:brightness(1.15)}
+.cb.vac .st{height:2px!important;background:var(--line)}
+.cleg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin-top:8px}.cleg span{display:inline-flex;align-items:center;gap:5px}.cleg i{width:8px;height:8px;border-radius:50%}
+#ctip .ta{display:flex;align-items:center;gap:6px}#ctip .ta i{width:7px;height:7px;border-radius:50%;flex:none}
 .cdays{display:flex;gap:2px;font-size:10.5px;color:var(--mute);margin-top:4px}.cdays span{flex:1;text-align:center;white-space:nowrap}.cdays .hoy{color:var(--acc);font-weight:600}
 .cmax{position:absolute;right:16px;font-size:10.5px;color:var(--mute)}
 #ctip{position:fixed;z-index:40;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh);border-radius:10px;padding:8px 10px;font-size:12px;max-width:240px}
@@ -395,11 +398,12 @@ function cargaMes(ALL){const h=today(),y=h.getFullYear(),m=h.getMonth(),n=dim(y,
   cargaDias=dias.map((d,i)=>({f:new Date(y,m,i+1),its:d}));
   const mes=M[m][0].toUpperCase()+M[m].slice(1),pc=Math.round(h.getDate()/n*100);
   const marks=new Set([1,5,10,15,20,25,n,h.getDate()]);
-  return`<div class="carga"><div class="ch"><div class="ct">${t("cargaT")} · ${mes}</div><div class="cs">${t("dia")} <b>${h.getDate()}</b> ${t("de")} ${n} · <b>${rest}</b> ${t("cargaRest")} · ${t("cargaPico")} <b>${corto(new Date(y,m,pk+1))}</b> (${dias[pk].length})</div></div>
+  return`<div class="carga"><div class="ch"><div class="ct">${mes} ${y}</div><div class="cs">${t("dia")} <b>${h.getDate()}</b> ${t("de")} ${n} · <b>${rest}</b> ${t("cargaRest")} · ${t("cargaPico")} <b>${corto(new Date(y,m,pk+1))}</b> (${dias[pk].length})</div></div>
   <div class="prog" title="${pc}%"><i style="width:${pc}%"></i></div><div class="cmax">${t("max")} ${mx}</div>
-  <div class="cbars" id="cbars">${dias.map((d,i)=>`<div class="cb ${i+1<h.getDate()?"pas":""} ${i+1===h.getDate()?"hoy":""} ${d.length?"":"vac"}" data-cd="${i}"><i style="height:${d.length/mx*100}%"></i></div>`).join("")}</div>
-  <div class="cdays">${dias.map((d,i)=>`<span class="${i+1===h.getDate()?"hoy":""}">${marks.has(i+1)?(i+1===h.getDate()?t("hoy"):i+1):""}</span>`).join("")}</div></div>`}
+  <div class="cbars" id="cbars">${dias.map((d,i)=>`<div class="cb ${i+1<h.getDate()?"pas":""} ${i+1===h.getDate()?"hoy":""} ${d.length?"":"vac"}" data-cd="${i}"><div class="st" style="height:${d.length/mx*100}%">${grp(d).map(([id,c])=>`<i style="flex:${c};background:${colT(titulos[id])}"></i>`).join("")}</div></div>`).join("")}</div>
+  <div class="cdays">${dias.map((d,i)=>`<span class="${i+1===h.getDate()?"hoy":""}">${marks.has(i+1)?(i+1===h.getDate()?t("hoy"):i+1):""}</span>`).join("")}</div>${(()=>{const L=grp(dias.flat());return L.length>1?`<div class="cleg">${L.map(([id,c])=>`<span><i style="background:${colT(titulos[id])}"></i>${esc(tit(id))} ${c}</span>`).join("")}</div>`:""})()}</div>`}
 let cargaDias=[];
+const grp=its=>{const g={};its.forEach(i=>g[i.tituloId]=(g[i.tituloId]||0)+1);return ordT().map(x=>[x.id,g[x.id]||0]).filter(x=>x[1]).concat(Object.entries(g).filter(([k])=>!titulos[k]))};
 function render(){
   aplicarEstilo();
   const h=today(),D=t("DIAS"),M=t("MESES");
@@ -463,7 +467,7 @@ function abrirMenu(btn){cerrarMenu();const r=btn.getBoundingClientRect();menu=do
 
 const ctip=document.createElement("div");ctip.id="ctip";ctip.hidden=true;document.body.appendChild(ctip);
 document.addEventListener("mousemove",e=>{const c=e.target.closest?.("[data-cd]");if(!c){ctip.hidden=true;return}const d=cargaDias[+c.dataset.cd];if(!d)return;
-  const D=t("DIAS");ctip.innerHTML=`<b>${D[d.f.getDay()][0].toUpperCase()+D[d.f.getDay()].slice(1,3)} ${corto(d.f)} · ${d.its.length} ${d.its.length===1?t("tarea").toLowerCase():t("subs")}</b>`+d.its.slice(0,5).map(i=>`<div>${esc(i.texto)}</div>`).join("")+(d.its.length>5?`<div>+${d.its.length-5} ${t("mas")}</div>`:"");
+  const D=t("DIAS");ctip.innerHTML=`<b>${D[d.f.getDay()][0].toUpperCase()+D[d.f.getDay()].slice(1,3)} ${corto(d.f)} · ${d.its.length} ${d.its.length===1?t("tarea").toLowerCase():t("subs")}</b>`+d.its.slice().sort((x,y)=>(titulos[x.tituloId]?.orden??0)-(titulos[y.tituloId]?.orden??0)).slice(0,6).map(i=>`<div class="ta"><i style="background:${colT(titulos[i.tituloId])}"></i>${esc(i.texto)}</div>`).join("")+(d.its.length>6?`<div>+${d.its.length-6} ${t("mas")}</div>`:"");
   ctip.hidden=false;const r=ctip.getBoundingClientRect();ctip.style.left=Math.min(innerWidth-r.width-8,e.clientX+12)+"px";ctip.style.top=Math.max(8,e.clientY-r.height-12)+"px"});
 // drawer
 const drawer=$("#drawer");
