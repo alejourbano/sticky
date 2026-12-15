@@ -50,6 +50,7 @@ main{padding-top:18px;padding-bottom:60px}
 .btn.sm{min-height:28px;padding:0 12px;font-size:12.5px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
 input,select,textarea{font:16px var(--font);min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
+@media(min-width:900px){input,select,textarea{font-size:13px;min-height:36px}}
 textarea{padding:10px 12px;min-height:80px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .bar .sp{flex:1}
@@ -162,12 +163,19 @@ body.dock.mini aside .it{justify-content:center;padding:0}
 body.dock.mini aside .foot,body.dock.mini aside .tip{display:none}
 }
 .form{display:grid;gap:14px;max-width:560px}
+.cfgw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+.cfgnav{display:flex;flex-direction:column;gap:2px;position:sticky;top:90px}
+.cfgnav button{border:0;background:none;text-align:left;font:400 13px var(--font);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer}
+.cfgnav button:hover{background:var(--soft)}.cfgnav button[aria-current=true]{background:var(--soft);font-weight:600}
+.cfgp h3{font-size:15px;font-weight:600;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cfgd{color:var(--mute);margin:0 0 12px;max-width:560px}
 #v-config .form{max-width:1100px}#v-config .form>label{max-width:560px}
+@media(max-width:760px){.cfgw{grid-template-columns:1fr;gap:16px}.cfgnav{flex-direction:row;overflow-x:auto;position:static}.cfgnav button{white-space:nowrap}}
 .form label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6px}
 .card2{background:var(--soft);border-radius:14px;padding:16px;font-size:14px;color:var(--mute);max-width:560px}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:none;font:500 15px var(--font);min-height:38px;padding:0 16px;border-radius:8px;cursor:pointer;color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.seg button{border:0;background:none;font:500 13px var(--font);min-height:32px;padding:0 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:500}
 .pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .pal{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--panel);text-align:left;color:var(--ink);font:400 12px var(--font)}
 .pal[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
@@ -280,14 +288,22 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <div style="margin-top:32px"><button type="button" class="btn" id="salir" style="color:var(--red)" data-i="salir">Cerrar sesión</button></div>
 </section>
 <section id="v-config" hidden>
-<div class="form">
+<div class="cfgw">
+<nav class="cfgnav" aria-label="Configuración"><button type="button" data-cfg="general" data-i="cfgGen">General</button><button type="button" data-cfg="apariencia" data-i="cfgApa">Apariencia</button><button type="button" data-cfg="datos" data-i="backup">Copia de seguridad</button></nav>
+<div class="cfgc">
+<div class="cfgp" data-cp="general"><h3 data-i="cfgGen">General</h3><div class="form">
 <label><span data-i="idioma">Idioma</span><span class="seg" id="segIdioma"><button type="button" data-lang="es">Español</button><button type="button" data-lang="en">English</button></span></label>
-<label><span data-i="tema">Tema</span><span class="seg" id="segTema"><button type="button" data-tema="auto" data-i="temaA">Automático</button><button type="button" data-tema="light" data-i="temaC">Claro</button><button type="button" data-tema="dark" data-i="temaO">Oscuro</button></span></label>
 <label><span data-i="zona">Uso horario</span><select id="selTz"></select></label>
+</div></div>
+<div class="cfgp" data-cp="apariencia" hidden><h3 data-i="cfgApa">Apariencia</h3><div class="form">
+<label><span data-i="tema">Tema</span><span class="seg" id="segTema"><button type="button" data-tema="auto" data-i="temaA">Automático</button><button type="button" data-tema="light" data-i="temaC">Claro</button><button type="button" data-tema="dark" data-i="temaO">Oscuro</button></span></label>
 <div><div style="font-size:13px;font-weight:500;color:var(--mute);margin-bottom:6px" data-i="paleta">Paleta de colores</div><div class="pals" id="pals"></div></div>
 <div><div style="font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px" data-i="colArea">Color de cada área</div><div class="acols" id="acols"></div></div>
-<div><div class="lbl" data-i="backup">Copia de seguridad</div><div class="bar"><button type="button" class="btn" id="exp" data-i="exportar">Exportar</button><button type="button" class="btn" id="impB" data-i="importar">Importar</button><input type="file" id="imp" accept=".json,application/json" hidden></div><div class="ok" id="okImp" hidden></div></div>
+</div></div>
+<div class="cfgp" data-cp="datos" hidden><h3 data-i="backup">Copia de seguridad</h3><p class="cfgd" data-i="backupD">Descargá todas tus áreas y tareas en un archivo, o cargalas desde uno que hayas guardado.</p>
+<div class="bar"><button type="button" class="btn" id="exp" data-i="exportar">Exportar</button><button type="button" class="btn" id="impB" data-i="importar">Importar</button><input type="file" id="imp" accept=".json,application/json" hidden></div><div class="ok" id="okImp" hidden></div>
 </div>
+</div></div>
 </section>
 </main>
 
@@ -320,14 +336,14 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <script>
 {
 const L={
-es:{atrasadas:"atrasadas",parahoy:"para hoy",avisos:"avisos",hoy:"Hoy",actividad:"Actividad",tablero:"Áreas",columnas:"Tablero",calendario:"Calendario",perfil:"Perfil",config:"Configuración",instalar:"Instalar la app",insttip:"Para instalarla, abrí Sticky desde la aplicación de Claude para escritorio.",kaninfo:"Lo que vence en los próximos 30 días, lo atrasado y lo terminado en la última semana.",nombre:"Nombre",apellido:"Apellido",puesto:"Puesto",empresa:"Empresa",email:"Email",tel:"Teléfono",guardar:"Guardar",guardado:"Guardado",usuario:"Usuario y contraseña",userinfo:"Sticky usa tu cuenta de Claude para entrar: no hace falta otro usuario ni contraseña, y solo vos podés ver y cambiar tus datos.",idioma:"Idioma",zona:"Uso horario",paleta:"Paleta de colores",quehacer:"Qué hay que hacer",titulo:"Área",editarA:"Editar o borrar área",tarea:"Tarea",paraHoyS:"Para hoy",enUso:"En uso",colArea:"Color de cada área",tema:"Tema",temaA:"Automático",temaC:"Claro",temaO:"Oscuro",cargaT:"Carga del mes",cargaRest:"tareas por delante",cargaPico:"día más cargado",max:"máx.",estado:"Estado",serepite:"Se repite",fecha:"Fecha",dia:"Día",diames:"Día del mes",diaymes:"Día y mes",avisar:"Avisarme antes (días)",notas:"Notas",borrar:"Borrar",cancelar:"Cancelar",colorsol:"Color del área",
+es:{atrasadas:"atrasadas",parahoy:"para hoy",avisos:"avisos",hoy:"Hoy",actividad:"Actividad",tablero:"Áreas",columnas:"Tablero",calendario:"Calendario",perfil:"Perfil",config:"Configuración",instalar:"Instalar la app",insttip:"Para instalarla, abrí Sticky desde la aplicación de Claude para escritorio.",kaninfo:"Lo que vence en los próximos 30 días, lo atrasado y lo terminado en la última semana.",nombre:"Nombre",apellido:"Apellido",puesto:"Puesto",empresa:"Empresa",email:"Email",tel:"Teléfono",guardar:"Guardar",guardado:"Guardado",usuario:"Usuario y contraseña",userinfo:"Sticky usa tu cuenta de Claude para entrar: no hace falta otro usuario ni contraseña, y solo vos podés ver y cambiar tus datos.",idioma:"Idioma",zona:"Uso horario",paleta:"Paleta de colores",quehacer:"Qué hay que hacer",titulo:"Área",editarA:"Editar o borrar área",tarea:"Tarea",paraHoyS:"Para hoy",cfgGen:"General",cfgApa:"Apariencia",backupD:"Descargá todas tus áreas y tareas en un archivo, o cargalas desde uno que hayas guardado.",enUso:"En uso",colArea:"Color de cada área",tema:"Tema",temaA:"Automático",temaC:"Claro",temaO:"Oscuro",cargaT:"Carga del mes",cargaRest:"tareas por delante",cargaPico:"día más cargado",max:"máx.",estado:"Estado",serepite:"Se repite",fecha:"Fecha",dia:"Día",diames:"Día del mes",diaymes:"Día y mes",avisar:"Avisarme antes (días)",notas:"Notas",borrar:"Borrar",cancelar:"Cancelar",colorsol:"Color del área",
 todos:"Todos",nuevoSub:"Nueva tarea",editarSub:"Editar tarea",atrasado:"Atrasado",avisosT:"Avisos",prox7:"Próximos 7 días",nadaHoy:"Nada para hoy.",nadaSem:"Nada en la semana.",subtitulo:"Tarea",repeticion:"Repetición",proxfecha:"Próxima fecha",aviso:"Aviso",subs:"tareas",editar:"Editar",agregar:"Agregar",agregarPh:"+ Agregar tarea y Enter",primerTit:"Creá tu primera área con el botón + Área.",vacio:"Vacío",hechoEl:"Hecho el",mas:"más",
 unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes",anual:"Cada año",cada:"Cada",el:"El",decada:"de cada mes",ultimo:"Último día del mes",ultimoD:"Último día",de:"de",sinFecha:"Sin fecha",terminada:"Terminada",atrasadaD:"Atrasada",manana:"Mañana",en:"en",dAntes:"d antes",
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
 P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
 lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lCfg:"Falta configurar la conexión (config.js)."},
-en:{atrasadas:"overdue",parahoy:"for today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Due today",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
+en:{atrasadas:"overdue",parahoy:"for today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Due today",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your areas and tasks to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
 todos:"All",nuevoSub:"New task",editarSub:"Edit task",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Task",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"tasks",editar:"Edit",agregar:"Add",agregarPh:"+ Add a task and press Enter",primerTit:"Create your first area with the + Area button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
@@ -415,7 +431,7 @@ function cargaMes(ALL){const h=today(),y=h.getFullYear(),m=h.getMonth(),n=dim(y,
   <div class="prog" title="${pc}%"><i style="width:${pc}%"></i></div><div class="cmax">${t("max")} ${mx}</div>
   <div class="cbars" id="cbars">${dias.map((d,i)=>`<div class="cb ${i+1<h.getDate()?"pas":""} ${i+1===h.getDate()?"hoy":""} ${d.length?"":"vac"}" data-cd="${i}"><div class="st" style="height:${d.length/mx*100}%">${grp(d).map(([id,c])=>`<i style="flex:${c};background:${colT(titulos[id])}"></i>`).join("")}</div></div>`).join("")}</div>
   <div class="cdays">${dias.map((d,i)=>`<span class="${i+1===h.getDate()?"hoy":""}">${marks.has(i+1)?(i+1===h.getDate()?t("hoy"):i+1):""}</span>`).join("")}</div>${(()=>{const L=grp(dias.flat());return L.length>1?`<div class="cleg">${L.map(([id,c])=>`<span><i style="background:${colT(titulos[id])}"></i>${esc(tit(id))} ${c}</span>`).join("")}</div>`:""})()}</div>`}
-let cargaDias=[];
+let cargaDias=[],cfgSec="general";
 const grp=its=>{const g={};its.forEach(i=>g[i.tituloId]=(g[i.tituloId]||0)+1);return ordT().map(x=>[x.id,g[x.id]||0]).filter(x=>x[1]).concat(Object.entries(g).filter(([k])=>!titulos[k]))};
 function render(){
   aplicarEstilo();
@@ -427,7 +443,7 @@ function render(){
   const ALL=Object.values(items),fv=vista==="hoy"?"":filtro,I=ALL.filter(i=>!fv||i.tituloId===fv),T0=ordT();
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
-  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;$(".nums").hidden=vista==="hoy";
+  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;$(".nums").hidden=!showTabs;
   $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}${filtro===x.id&&!x._virtual?`<span class="ed" data-edt="${esc(x.id)}" title="${t("editarA")}" aria-label="${t("editarA")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg></span>`:""}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
   $("#tabs").style.setProperty("--tabc",filtro?colT(titulos[filtro]):"var(--ink)");
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
@@ -452,6 +468,7 @@ function render(){
   $("#cal").innerHTML=html;
   // config ui
   document.querySelectorAll("#segIdioma button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===ajustes.idioma));
+  document.querySelectorAll(".cfgnav [data-cfg]").forEach(x=>x.setAttribute("aria-current",x.dataset.cfg===cfgSec));document.querySelectorAll(".cfgp").forEach(x=>x.hidden=x.dataset.cp!==cfgSec);
   {const cur=PALS[ajustes.paleta]?ajustes.paleta:({vivo:"apple",sobrio:"terracota"}[ajustes.paleta]||"apple"),T=ordT(),h0=today(),y0=h0.getFullYear(),m0=h0.getMonth(),n0=dim(y0,m0),a0=new Date(y0,m0,1),b0=new Date(y0,m0,n0),ds=Array.from({length:n0},()=>[]);
   Object.values(items).forEach(it=>ocurrencias(it,a0,b0).forEach(o=>ds[o.getDate()-1].push(it)));const mx0=Math.max(1,...ds.map(d=>d.length));
   const ci=x=>(x.colorIdx!=null?x.colorIdx:(x.orden??0))%8;
@@ -556,7 +573,7 @@ $("#selTz").addEventListener("change",e=>{ajustes.tz=e.target.value;guardarAjust
 // eventos
 document.addEventListener("click",e=>{
   const cd=e.target.closest("[data-cd]");if(cd){ctip.hidden=true;mesVista=new Date(today().getFullYear(),today().getMonth(),1);vista="calendario";["hoy","tablero","columnas","calendario","perfil","config"].forEach(v=>$("#v-"+v).hidden=v!==vista);render();scrollTo(0,0);return}
-  const b=e.target.closest("[data-close],[data-nuevo],[data-tab],[data-nt],[data-v],[data-es],[data-set],[data-ed],[data-del],[data-tog],[data-edt],[data-lang],[data-tema],[data-pal],[data-acol]");
+  const b=e.target.closest("[data-close],[data-nuevo],[data-tab],[data-nt],[data-v],[data-es],[data-set],[data-ed],[data-del],[data-tog],[data-edt],[data-lang],[data-tema],[data-pal],[data-acol],[data-cfg]");
   if(menu&&!e.target.closest(".menu")&&!b?.dataset.es)cerrarMenu();
   if(!b)return;
   if(b.dataset.close){abrirDrawer(false);return}
@@ -571,6 +588,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.edt){editarT(b.dataset.edt);return}
   if(b.dataset.tema){ajustes.tema=b.dataset.tema;guardarAjustes();return}
   if(b.dataset.lang){ajustes.idioma=b.dataset.lang;guardarAjustes();return}
+  if(b.dataset.cfg){cfgSec=b.dataset.cfg;render();return}
   if(b.dataset.acol){const x={...titulos[b.dataset.acol]};if(!x.id)return;x.colorIdx=+b.dataset.ci;delete x.color;titulos[x.id]=x;render();put("titulos",x);return}
   if(b.dataset.pal){ajustes.paleta=b.dataset.pal;guardarAjustes();return}
   if(b.dataset.tog){const id=b.dataset.tog;cerrados.has(id)?cerrados.delete(id):cerrados.add(id);try{localStorage.setItem("nma-cerr",JSON.stringify([...cerrados]))}catch(e){}render()}
