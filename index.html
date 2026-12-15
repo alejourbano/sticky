@@ -8,14 +8,12 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--panel:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#e6e6eb,#2c2c2e);--soft:light-dark(#f5f5f7,#2c2c2e);--acc:light-dark(#0071e3,#0a84ff);--red:#e2445c;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.06)}
+:root{color-scheme:light dark;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--bg:light-dark(#fff,#111113);--panel:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#e6e6eb,#2c2c2e);--soft:light-dark(#f5f5f7,#2c2c2e);--acc:light-dark(#0071e3,#0a84ff);--red:#e2445c;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:-.01em}
-.f{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:0}
+.f{font-family:var(--font)}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 0 0}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
@@ -31,7 +29,7 @@ h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0
 .nums .atr b{color:var(--red)}
 .tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;margin-top:12px;padding:5px 5px 10px;height:44px;border-bottom:2px solid var(--tabc,var(--line));scrollbar-width:none;transition:border-color .2s}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:0;cursor:pointer;font:500 12px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;padding:0 11px;height:26px;min-width:52px;justify-content:center;border-radius:999px;background:var(--c);color:var(--tc);display:flex;align-items:center;gap:8px;opacity:.9;transition:opacity .15s,box-shadow .15s}
+.tab{flex:none;border:0;cursor:pointer;font:500 12px var(--font);padding:0 11px;height:26px;min-width:52px;justify-content:center;border-radius:999px;background:var(--c);color:var(--tc);display:flex;align-items:center;gap:8px;opacity:.9;transition:opacity .15s,box-shadow .15s}
 .tab:hover{opacity:1}
 .tab[aria-selected=true]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
 .tab .b{font-size:10.5px;font-weight:600;min-width:16px;height:16px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,currentColor 18%,transparent);display:grid;place-items:center}
@@ -46,11 +44,11 @@ main{padding-top:18px;padding-bottom:60px}
 .vt{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 12px}
 .vtrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.vtrow .btn{flex:none;margin-bottom:10px}
 .ar{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:500}.ar i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-.btn{font:500 13px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--soft);color:var(--acc);cursor:pointer}
+.btn{font:500 13px var(--font);min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--soft);color:var(--acc);cursor:pointer}
 .btn.pri{background:var(--acc);color:#fff}
 .btn.sm{min-height:28px;padding:0 12px;font-size:12.5px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
-input,select,textarea{font:16px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
+input,select,textarea{font:16px var(--font);min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
 textarea{padding:10px 12px;min-height:80px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .bar .sp{flex:1}
@@ -74,7 +72,7 @@ section>h2:first-child{margin-top:4px}
 .grp.cerrado .box{display:none}
 .add{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--line);border-left:5px solid var(--gc,var(--line))}
 .add input{min-height:40px;background:none;border:0;padding:0}
-.pill{font:500 12.5px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;border:0;min-height:100%;width:100%;cursor:pointer;padding:0 8px;color:#fff;border-radius:0}
+.pill{font:500 12.5px var(--font);border:0;min-height:100%;width:100%;cursor:pointer;padding:0 8px;color:#fff;border-radius:0}
 .pill.r{border-radius:999px;min-height:28px}
 .p-Pendiente{background:var(--s1)}.p-En{background:var(--s2)}.p-Listo{background:var(--s3)}.p-Trabado{background:var(--s4)}
 .late{color:var(--red);font-weight:600}
@@ -101,7 +99,7 @@ section>h2:first-child{margin-top:4px}
 .day.fuera{opacity:.4}
 .day .n{font-weight:600;font-size:14px;margin-bottom:4px;width:26px;height:26px;display:grid;place-items:center}
 .day.hoy .n{background:var(--red);color:#fff;border-radius:999px}
-.ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:3px 6px;margin-bottom:3px;font:600 12px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:3px 6px;margin-bottom:3px;font:600 12px var(--font);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .ev.pas{background:none!important;color:var(--mute);text-decoration:line-through}
 @media(max-width:700px){.day{min-height:64px;padding:4px}.ev{font-size:0;height:6px;padding:0;margin-bottom:3px}}
 .menu{position:fixed;z-index:40;background:var(--panel);border-radius:14px;padding:6px;box-shadow:0 10px 40px rgba(0,0,0,.2);display:grid;gap:4px;width:170px}
@@ -111,7 +109,7 @@ section>h2:first-child{margin-top:4px}
 .drawer aside{position:absolute;top:0;bottom:0;left:0;width:min(300px,86vw);background:var(--panel);transform:translateX(-110%);transition:transform .22s ease,box-shadow .22s;display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto}
 .drawer.on{pointer-events:auto}.drawer.on .ov{opacity:1}.drawer.on aside{transform:none;box-shadow:4px 0 30px rgba(0,0,0,.15)}
 aside .brand{padding:4px 8px 16px}
-aside .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:400 13px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;min-height:32px;padding:0 12px;border-radius:10px;cursor:pointer;text-align:left}
+aside .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:400 13px var(--font);min-height:32px;padding:0 12px;border-radius:10px;cursor:pointer;text-align:left}
 aside .it:hover{background:var(--soft)}
 aside .it[aria-current=true]{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:500}
 aside .it svg{width:16px;height:16px;flex:none}
@@ -122,7 +120,7 @@ body{transition:padding-left .22s ease}
 body.dock{padding-left:260px}
 body.dock .drawer{inset:0 auto 0 0;width:260px;pointer-events:auto}
 body.dock .drawer .ov{display:none}
-body.dock .drawer aside{transform:none;width:260px;box-shadow:none;border-right:1px solid var(--line)}
+body.dock .drawer aside{transform:none;width:260px;box-shadow:none;background:var(--bg);border-right:1px solid var(--line)}
 body.dock .wrap{max-width:1280px;margin:0;padding:0 32px}
 body.dock header .brand>svg,body.dock header .brand h1{display:none}
 body.dock header .brand .sub{font-size:13px;font-weight:600;color:var(--ink)}
@@ -131,10 +129,10 @@ body.dock header .brand .sub{font-size:13px;font-weight:600;color:var(--ink)}
 .form label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6px}
 .card2{background:var(--soft);border-radius:14px;padding:16px;font-size:14px;color:var(--mute);max-width:560px}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:none;font:500 15px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;min-height:38px;padding:0 16px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.seg button{border:0;background:none;font:500 15px var(--font);min-height:38px;padding:0 16px;border-radius:8px;cursor:pointer;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
 .pals{display:grid;gap:10px}
-.pal{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--panel);text-align:left;color:var(--ink);font:500 15px -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+.pal{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--panel);text-align:left;color:var(--ink);font:500 15px var(--font)}
 .pal[aria-pressed=true]{border-color:var(--acc)}
 .pal span{display:flex;gap:4px}.pal i{width:22px;height:22px;border-radius:6px;display:block}
 dialog{border:0;border-radius:20px;padding:0;background:var(--panel);color:var(--ink);width:min(540px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -159,7 +157,7 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 #login h1{margin:0;font-size:26px;letter-spacing:-.01em}
 #login label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6px}
 #login .aviso{margin:0}
-.lnk{border:0;background:none;color:var(--acc);font:500 15px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;cursor:pointer;padding:8px 4px;min-height:44px}
+.lnk{border:0;background:none;color:var(--acc);font:500 15px var(--font);cursor:pointer;padding:8px 4px;min-height:44px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px;color:var(--ink)}
 .chip button{border:0;background:none;cursor:pointer;color:var(--mute);font-size:18px;min-width:32px;min-height:32px}
