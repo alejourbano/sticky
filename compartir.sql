@@ -8,9 +8,22 @@ create table if not exists public.compartidos(
   estado text not null default 'pendiente' check (estado in ('pendiente','aceptada','rechazada')),
   titulo_id text,                                  -- área de quien recibe
   creado timestamptz not null default now(),
+  respondido timestamptz,                          -- cuándo aceptó o rechazó (para avisarle al dueño)
   primary key(item_id, miembro)
 );
+alter table public.compartidos add column if not exists respondido timestamptz;
 alter table public.compartidos enable row level security;
+
+-- Cuando quien recibe acepta o rechaza, se anota la hora (la campanita del dueño lo muestra)
+create or replace function public.compartidos_respondido() returns trigger
+language plpgsql as $$
+begin
+  if new.estado is distinct from old.estado then new.respondido := now(); end if;
+  return new;
+end $$;
+drop trigger if exists compartidos_respuesta on public.compartidos;
+create trigger compartidos_respuesta before update on public.compartidos
+  for each row execute function public.compartidos_respondido();
 
 -- Ayudantes para los permisos (consultan sin pasar por los permisos de fila, así las tablas no se llaman entre sí)
 create or replace function public.es_duenio(i text) returns boolean

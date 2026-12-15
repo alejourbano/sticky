@@ -154,7 +154,6 @@ body.dock .wrap{max-width:none;margin:0;padding:0 28px}
 body.dock header .brand>svg,body.dock header .brand h1{display:none}
 body.dock header .brand .sub{font-size:13px;font-weight:600;color:var(--ink)}
 body.dock .ham{display:none}
-body.dock.sinhead header{display:none}
 body.dock aside .brand{cursor:pointer;border-radius:10px;padding:6px 8px;margin-bottom:10px}body.dock aside .brand:hover{background:var(--soft)}
 body.dock aside,body.dock .drawer{transition:width .2s ease}
 body.dock.mini{padding-left:64px}
@@ -218,14 +217,28 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip .ce{font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;margin-left:2px;background:var(--bg);color:var(--mute)}.chip .ce.ok{color:#2e9d5b}.chip .ce.no{color:var(--red)}
 .compinfo{font-size:12px;color:var(--mute);margin-top:6px}
-aside .it{position:relative}.invb{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:600;min-width:16px;height:16px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-body.dock.mini aside .invb{position:absolute;top:3px;right:9px;min-width:8px;width:8px;height:8px;padding:0;font-size:0}
-.invs{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:4px 0 10px}
-.invs .ih{font-weight:600;margin-bottom:4px}.invs .ih small{color:var(--mute);font-weight:500;margin-left:4px}
-.inv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.inv:first-of-type{border-top:0}
-.inv .ix{flex:1;min-width:220px}.inv .ix small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.inv label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.inv select{width:auto;min-height:30px;font-size:13px;padding:0 8px}
-.inv .ib{display:flex;gap:6px}
+.brand{margin-right:auto}
+.noti{position:relative;flex:none}
+.bell{position:relative;width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.bell:hover,.bell[aria-expanded=true]{background:var(--soft)}
+.nb{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.notip{position:absolute;right:0;top:calc(100% + 6px);width:360px;max-width:calc(100vw - 24px);max-height:min(70vh,520px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.14);z-index:30;text-align:left}
+.notip .nh{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px 8px;font-weight:600;position:sticky;top:0;background:var(--panel)}
+.notip .nh small{font-weight:500;color:var(--mute);font-size:12px}
+.ni{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);line-height:1.4}
+.ni.nuevo{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.ni .nic{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--c,var(--mute))}
+.ni .nx{flex:1}
+.ni .ns{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+button.ni{width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}button.ni:hover{background:var(--soft)}
+.ni .na{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ni .na select{width:auto;flex:1;min-width:120px;min-height:30px;font-size:13px;padding:0 8px}
+.ni .na label{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;flex:1 1 100%}
+.notip .nv{padding:22px 14px 26px;text-align:center;color:var(--mute);border-top:1px solid var(--line)}
+.notip .nv b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+body.dock.sinhead header{position:fixed;top:27px;right:28px;left:auto;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:20}
+body.dock.sinhead header .wrap{padding:0}body.dock.sinhead header .brand,body.dock.sinhead header .tabs{display:none}
+@media(max-width:760px){.noti{order:1}.nums{order:2;flex:1 1 100%}}
 
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px;color:var(--ink)}
 .chip button{border:0;background:none;cursor:pointer;color:var(--mute);font-size:18px;min-width:32px;min-height:32px}
@@ -260,6 +273,7 @@ body.dock.mini aside .invb{position:absolute;top:3px;right:9px;min-width:8px;wid
   <path d="M44 60l9 9 18-20" fill="none" stroke="#1D1D1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 2)"/>
 </svg><div><h1 class="f">Sticky</h1><div class="sub" id="fecha"></div></div></div>
 <div class="nums"><div class="atr"><b id="nAtr">0</b><span data-i="atrasadas">atrasadas</span></div><div><b id="nHoy">0</b><span data-i="parahoy">para hoy</span></div><div><b id="nAv">0</b><span data-i="avisos">avisos</span></div></div>
+<div class="noti" id="noti"><button type="button" class="bell" id="campana" aria-label="Notificaciones" aria-expanded="false" aria-controls="notiP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="nb" id="notiB" hidden></b></button><div class="notip" id="notiP" role="dialog" aria-label="Notificaciones" hidden></div></div>
 </div>
 <div class="tabs" id="tabs" role="tablist"></div>
 </div></header>
@@ -272,7 +286,7 @@ body.dock.mini aside .invb{position:absolute;top:3px;right:9px;min-width:8px;wid
   <path d="M68 92V78a8 8 0 0 1 8-8h14z" fill="#E0B400" transform="translate(-2 2)"/>
   <path d="M44 60l9 9 18-20" fill="none" stroke="#1D1D1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 2)"/>
 </svg><h1 class="f" style="font-size:16px">Sticky</h1></div>
-<button class="it" data-v="hoy" title="Actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="actividad">Actividad</span><b class="invb" id="invB" hidden></b></button>
+<button class="it" data-v="hoy" title="Actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="actividad">Actividad</span></button>
 <button class="it" data-v="tablero" title="Áreas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18"/></svg><span data-i="tablero">Áreas</span></button>
 <button class="it" data-v="columnas" title="Tablero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="2"/><rect x="10" y="4" width="5" height="11" rx="2"/><rect x="17" y="4" width="4" height="7" rx="2"/></svg><span data-i="columnas">Tablero</span></button>
 <button class="it" data-v="calendario" title="Calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="calendario">Calendario</span></button>
@@ -358,14 +372,14 @@ todos:"Todos",nuevoSub:"Nueva tarea",editarSub:"Editar tarea",atrasado:"Atrasado
 unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes",anual:"Cada año",cada:"Cada",el:"El",decada:"de cada mes",ultimo:"Último día del mes",ultimoD:"Último día",de:"de",sinFecha:"Sin fecha",terminada:"Terminada",atrasadaD:"Atrasada",manana:"Mañana",en:"en",dAntes:"d antes",
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
-P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
+P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Esa área tiene tareas: borralas o movelas a otra área antes.",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
 lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lCfg:"Falta configurar la conexión (config.js)."},
 en:{atrasadas:"overdue",parahoy:"for today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Areas",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days, overdue, and done in the last week.",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Area",editarA:"Edit or delete area",tarea:"Task",paraHoyS:"Due today",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your areas and tasks to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each area",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"tasks ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Notes",borrar:"Delete",cancelar:"Cancel",colorsol:"Area color",
 todos:"All",nuevoSub:"New task",editarSub:"Edit task",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Task",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"tasks",editar:"Edit",agregar:"Add",agregarPh:"+ Add a task and press Enter",primerTit:"Create your first area with the + Area button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
 DIAS:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MESES:["January","February","March","April","May","June","July","August","September","October","November","December"],DC:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That area has tasks: delete or move them first.",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
+P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That area has tasks: delete or move them first.",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
 lEntrar:"Sign in",lCrear:"Create account",lSubE:"Sign in with your email and password.",lSubC:"Create your Sticky account.",lSubO:"We'll email you a link to choose a new password.",lSubN:"Choose your new password.",lModoC:"Create an account",lModoE:"I have an account",lOlv:"Forgot my password",lEnviar:"Send email",lGuardar:"Save password",lNom:"Name",lPw:"Password",lMail:"Done: check your email.",lConf:"Account created. Check your email to confirm it, then sign in.",lErr:"Wrong email or password.",lFalta:"Enter your email and a password of at least 6 characters.",lCfg:"The connection is not configured (config.js)."}};
 const PALS={
 apple:{tabs:["#34C759", "#FF3B30", "#AF52DE", "#007AFF", "#FF9500", "#FFCC00", "#5AC8FA", "#FF2D55"],est:["#8E8E93", "#FF9500", "#34C759", "#FF3B30"]},
@@ -454,12 +468,34 @@ let cargaDias=[],cfgSec="general";
 const VISTAS=["hoy","tablero","columnas","calendario","perfil","config"],HASH={hoy:"actividad",tablero:"areas",columnas:"tablero",calendario:"calendario",perfil:"perfil",config:"configuracion"};
 {const[hv,hc]=decodeURIComponent(location.hash.slice(1)).split("/"),v=Object.keys(HASH).find(k=>HASH[k]===hv);if(v){vista=v;if(hc&&v==="config")cfgSec=hc;VISTAS.forEach(x=>$("#v-"+x).hidden=x!==vista)}}
 const grp=its=>{const g={};its.forEach(i=>g[i.tituloId]=(g[i.tituloId]||0)+1);return ordT().map(x=>[x.id,g[x.id]||0]).filter(x=>x[1]).concat(Object.entries(g).filter(([k])=>!titulos[k]))};
-function invsHtml(){const L=Object.values(invitaciones);$("#invB").hidden=!L.length;$("#invB").textContent=L.length||"";if(!L.length)return"";
-  const ops=id=>[...ordT().filter(x=>!x._virtual).map(x=>[x.id,x.nombre]),["_comp",t("compartidas")]].map(([v,n])=>`<option value="${esc(v)}" ${(invArea[id]||"_comp")===v?"selected":""}>${esc(n)}</option>`).join("");
-  return`<div class="invs"><div class="ih">${t("invT")}<small>${L.length}</small></div>${L.map(d=>`<div class="inv"><div class="ix">${t("invTxt").replace("{p}",`<b>${esc(d._duenio||"?")}</b>`).replace("{t}",`<b>${esc(d.texto)}</b>`)}<small>${esc(repTxt(d))} · ${cuando(d)}</small></div>
-    <label>${t("invArea")} <select data-inva="${esc(d.id)}">${ops(d.id)}</select></label><div class="ib"><button type="button" class="btn sm" data-invno="${esc(d.id)}">${t("rechazar")}</button><button type="button" class="btn sm pri" data-invsi="${esc(d.id)}">${t("aceptar")}</button></div></div>`).join("")}</div>`}
-$("#v-hoy").addEventListener("click",e=>{const b=e.target.closest("[data-invsi],[data-invno]");if(!b)return;e.stopPropagation();if(b.dataset.invsi)responderInv(b.dataset.invsi,true);else responderInv(b.dataset.invno,false)});
-$("#v-hoy").addEventListener("change",e=>{const s=e.target.closest("[data-inva]");if(s)invArea[s.dataset.inva]=s.value});
+// Notificaciones (campanita): invitaciones por responder, respuestas a mis invitaciones y tareas compartidas que hizo otra persona
+let notiPrev=null,notiHtml="";
+const vistoK=()=>"st-visto-"+(yo?.id||"anon");
+const getVisto=()=>{try{return localStorage.getItem(vistoK())||""}catch(e){return""}};
+const setVisto=()=>{try{localStorage.setItem(vistoK(),new Date().toISOString())}catch(e){}};
+function haceTxt(ts){const m=(Date.now()-new Date(ts))/6e4;if(m<1)return t("nAhora");if(m<60)return t("nMin").replace("{n}",Math.floor(m));if(m<1440)return t("nH").replace("{n}",Math.floor(m/60));const n=Math.floor(m/1440);return n===1?t("nAyer"):t("nD").replace("{n}",n)}
+function notis(){const L=[],lim=Date.now()-30*864e5,nom=(it,id)=>(it.compartido||[]).find(x=>x.id===id)?.nombre||nombres[id]||"?";
+  Object.entries(compEst).forEach(([iid,M])=>{const it=items[iid];if(!it||it._ajeno)return;Object.entries(M).forEach(([m,x])=>{if(x.respondido&&x.estado!=="pendiente"&&new Date(x.respondido)>lim)L.push({tipo:x.estado==="aceptada"?"ok":"no",ts:x.respondido,it,p:nom(it,m)})})});
+  Object.values(items).forEach(it=>{if((it._ajeno||it.compartido?.length)&&it.hechaTs&&it.hechaPorId&&it.hechaPorId!==yo?.id&&new Date(it.hechaTs)>lim)L.push({tipo:"hizo",ts:it.hechaTs,it,p:it.hechaPor||"?"})});
+  return L.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,30)}
+function pintarNoti(){const P=$("#notiP"),abierto=!P.hidden;if(abierto)setVisto();
+  const I=Object.values(invitaciones),L=notis(),v=getVisto(),c=I.length+L.filter(n=>!v||new Date(n.ts)>new Date(v)).length;
+  $("#notiB").hidden=!c;$("#notiB").textContent=c>9?"9+":c;$("#campana").setAttribute("aria-label",t("notiT")+(c?" ("+c+")":""));$("#campana").title=t("notiT");
+  if(!abierto)return;
+  const ops=id=>[...ordT().filter(x=>!x._virtual).map(x=>[x.id,x.nombre]),["_comp",t("compartidas")]].map(([k,n])=>`<option value="${esc(k)}" ${(invArea[id]||"_comp")===k?"selected":""}>${esc(n)}</option>`).join("");
+  const nuevo=n=>notiPrev!=null&&(!notiPrev||new Date(n.ts)>new Date(notiPrev));
+  const html=`<div class="nh">${t("notiT")}${I.length+L.length?`<small>${I.length+L.length}</small>`:""}</div>`
+    +I.map(d=>`<div class="ni nuevo" style="--c:var(--acc)"><i class="nic"></i><div class="nx">${t("invTxt").replace("{p}",`<b>${esc(d._duenio||"?")}</b>`).replace("{t}",`<b>${esc(d.texto)}</b>`)}<span class="ns">${esc(repTxt(d))} · ${cuando(d)}</span>
+    <div class="na"><label>${t("invArea")} <select data-inva="${esc(d.id)}">${ops(d.id)}</select></label><button type="button" class="btn sm" data-invno="${esc(d.id)}">${t("rechazar")}</button><button type="button" class="btn sm pri" data-invsi="${esc(d.id)}">${t("aceptar")}</button></div></div></div>`).join("")
+    +L.map(n=>`<button type="button" class="ni ${nuevo(n)?"nuevo":""}" data-ed="${esc(n.it.id)}" style="--c:${colT(titulos[n.it.tituloId])}"><i class="nic"></i><span class="nx">${t({ok:"nAcepto",no:"nRechazo",hizo:"nHizo"}[n.tipo]).replace("{p}",`<b>${esc(n.p)}</b>`).replace("{t}",`<b>${esc(n.it.texto)}</b>`)}<span class="ns">${haceTxt(n.ts)}</span></span></button>`).join("")
+    +(I.length+L.length?"":`<div class="nv"><b>${t("notiTodo")}</b>${t("notiVacio")}</div>`);
+  if(html!==notiHtml){notiHtml=html;P.innerHTML=html}}
+function abrirNoti(si){const P=$("#notiP");if(si===!P.hidden)return;if(si)notiPrev=getVisto();P.hidden=!si;$("#campana").setAttribute("aria-expanded",si);notiHtml="";pintarNoti();if(!si)notiPrev=null}
+$("#campana").addEventListener("click",()=>abrirNoti($("#notiP").hidden));
+$("#notiP").addEventListener("click",e=>{const b=e.target.closest("[data-invsi],[data-invno]");if(b){responderInv(b.dataset.invsi||b.dataset.invno,!!b.dataset.invsi);return}if(e.target.closest("[data-ed]"))abrirNoti(false)});
+$("#notiP").addEventListener("change",e=>{const s=e.target.closest("[data-inva]");if(s)invArea[s.dataset.inva]=s.value});
+document.addEventListener("click",e=>{if(!$("#notiP").hidden&&!e.composedPath().includes($("#noti")))abrirNoti(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#notiP").hidden){abrirNoti(false);$("#campana").focus()}});
 function render(){
   {const w="#"+HASH[vista]+(vista==="config"&&cfgSec!=="general"?"/"+cfgSec:"");if(location.hash!==w)history.replaceState(null,"",w)}
   aplicarEstilo();
@@ -477,8 +513,8 @@ function render(){
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
   const prox=I.filter(i=>clase(i)==="prox"&&vence(i)<=addD(h,7)).sort(porVence);
-  $("#nAtr").textContent=atr.length;$("#nHoy").textContent=hoy.length;$("#nAv").textContent=av.length;
-  $("#v-hoy").style.setProperty("--n",2+(atr.length?1:0)+(av.length?1:0));$("#v-hoy").innerHTML=invsHtml()+cargaMes(ALL)+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));
+  $("#nAtr").textContent=atr.length;$("#nHoy").textContent=hoy.length;$("#nAv").textContent=av.length;pintarNoti();
+  $("#v-hoy").style.setProperty("--n",2+(atr.length?1:0)+(av.length?1:0));$("#v-hoy").innerHTML=cargaMes(ALL)+(atr.length?seccion(t("atrasado"),atr,""):"")+seccion(t("paraHoyS"),hoy,t("nadaHoy"))+(av.length?seccion(t("avisosT"),av,""):"")+seccion(t("prox7"),prox,t("nadaSem"));
   const T=T0.filter(x=>!filtro||x.id===filtro);
   $("#tablero").innerHTML=T.length?T.map(x=>{const its=I.filter(i=>i.tituloId===x.id).sort((a,b)=>hecho(a)-hecho(b)||porVence(a,b)),gc=colT(x);
     return`<div class="grp ${cerrados.has(x.id)?"cerrado":""}" style="--gc:${gc}"><div class="gh"><button class="tog" data-tog="${esc(x.id)}" aria-expanded="${!cerrados.has(x.id)}">${cerrados.has(x.id)?"▸":"▾"} ${esc(x.nombre)}</button><small>${its.length} ${t("subs")}</small>${x._virtual?"":`<button class="btn sm" data-edt="${esc(x.id)}">${t("editar")}</button>`}</div>
@@ -527,7 +563,7 @@ async function salirComp(id){delete items[id];fixComp();render();const r=await s
 async function del(col,id){if(!sb)return;try{let q=sb.from(col).delete().eq("id",id);if(col!=="items")q=q.eq("owner",yo.id);const r=await q;if(r.error)throw r.error}catch(e){aviso(t("noGuardo"))}}
 function guardarAjustes(){try{localStorage.setItem("st-aj",JSON.stringify(ajustes))}catch(e){}render();put("config",{id:"ajustes",...ajustes})}
 function setEstado(id,e){const it={...items[id]},h=ymd(today());
-  if(e==="Listo"){it.hechaEl=h;it.hechaPor=miNombre;it.hechaPorId=yo?.id||"";if(it.frec==="unica")it.estado="Listo";else{it.previa=it.hechaPara||"";it.hechaPara=ymd(vence(it));it.estado="Pendiente"}}
+  if(e==="Listo"){it.hechaEl=h;it.hechaTs=new Date().toISOString();it.hechaPor=miNombre;it.hechaPorId=yo?.id||"";if(it.frec==="unica")it.estado="Listo";else{it.previa=it.hechaPara||"";it.hechaPara=ymd(vence(it));it.estado="Pendiente"}}
   else{it.estado=e;if(it.frec==="unica")it.hechaEl=""}
   items[id]=it;render();put("items",it)}
 
@@ -573,7 +609,7 @@ function editar(id,tituloId,texto){edId=id;opcionesDlg();const it=id?items[id]:{
   campos();dlg.showModal();F.texto.focus()}
 let compTmp=[];
 function pintarComp(){const E=(edId&&compEst[edId])||{},C={pendiente:["",t("ePend")],aceptada:["ok",t("eAcep")],rechazada:["no",t("eRech")]};
-  $("#dComp").innerHTML=compTmp.map((x,i)=>{const e=sinComp?null:C[E[x.id]];return`<span class="chip">${esc(x.nombre||x.email)}${e?`<span class="ce ${e[0]}">${e[1]}</span>`:""}<button type="button" data-qc="${i}" aria-label="${t("borrar")}">×</button></span>`}).join("");
+  $("#dComp").innerHTML=compTmp.map((x,i)=>{const e=sinComp?null:C[E[x.id]?.estado];return`<span class="chip">${esc(x.nombre||x.email)}${e?`<span class="ce ${e[0]}">${e[1]}</span>`:""}<button type="button" data-qc="${i}" aria-label="${t("borrar")}">×</button></span>`}).join("");
   $("#dCompInfo").hidden=sinComp||!compTmp.length}
 $("#dComp").addEventListener("click",e=>{const b=e.target.closest("[data-qc]");if(!b)return;compTmp.splice(+b.dataset.qc,1);pintarComp()});
 async function agregarComp(){const em=$("#dCompEm").value.trim().toLowerCase(),msg=$("#dCompMsg");msg.textContent="";if(!em||!sb)return;
@@ -648,7 +684,7 @@ function fixComp(){Object.values(items).forEach(i=>{if(i._ajeno)i.tituloId=i._ar
   if(hay)titulos._comp={id:"_comp",nombre:t("compartidas"),orden:9999,colorIdx:6,_virtual:true};else delete titulos._comp}
 let nombres={};
 async function cargar(tabla){if(!sb||!yo)return;const r=await sb.from(tabla).select("*");
-  if(tabla==="compartidos"){sinComp=!!r.error;misInv={};compEst={};(r.data||[]).forEach(x=>{if(x.miembro===yo.id)misInv[x.item_id]=x;else(compEst[x.item_id]||={})[x.miembro]=x.estado});return}
+  if(tabla==="compartidos"){sinComp=!!r.error;misInv={};compEst={};(r.data||[]).forEach(x=>{if(x.miembro===yo.id)misInv[x.item_id]=x;else(compEst[x.item_id]||={})[x.miembro]={estado:x.estado,respondido:x.respondido||""}});return}
   if(r.error){aviso(t("noGuardo"));return}aviso("");
   if(tabla==="titulos"){const n={};r.data.forEach(x=>n[x.id]={...x.data,id:x.id});titulos=n;fixComp()}
   if(tabla==="items"){const ajenos=[...new Set(r.data.filter(x=>x.owner!==yo.id).map(x=>x.owner))].filter(id=>!nombres[id]);
