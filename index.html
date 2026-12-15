@@ -29,24 +29,20 @@ h1{font-weight:700;font-size:32px;line-height:1;letter-spacing:-.03em;margin:0}
 .nums b{display:block;font-size:24px;line-height:1.15;font-weight:700}
 .nums span{font-size:12px;color:var(--mute)}
 .nums .atr b{color:var(--red)}
-.tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;margin-top:16px;padding:2px 2px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;margin-top:16px;padding:6px 6px 12px;height:55px;border-bottom:3px solid var(--tabc,var(--line));scrollbar-width:none;transition:border-color .2s}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:0;cursor:pointer;font:600 14px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;padding:0 14px;height:36px;border-radius:999px;background:var(--soft);color:var(--ink);display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
-.tab .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.tab:hover{background:color-mix(in srgb,var(--c) 22%,var(--soft))}
-.tab[aria-selected=true]{background:var(--c);color:var(--tc)}
-.tab[aria-selected=true] .dot{display:none}
-.tab .b{font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);display:grid;place-items:center}
-.tab .b.r{background:var(--red);color:#fff}
-.tab.mas{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
+.tab{flex:none;border:0;cursor:pointer;font:600 14px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;padding:0 14px;height:34px;min-width:52px;justify-content:center;border-radius:999px;background:var(--c);color:var(--tc);display:flex;align-items:center;gap:8px;opacity:.9;transition:opacity .15s,box-shadow .15s,padding .25s}
+.tab:hover{opacity:1}
+.tab[aria-selected=true]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.tab .b{font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,currentColor 18%,transparent);display:grid;place-items:center}
+.tab .b.r{background:#fff;color:var(--red)}
+.tab.mas{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute);opacity:1}
 .tab.mas:hover{color:var(--ink);background:var(--soft)}
 .tab .nm{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden;transition:max-width .25s ease,opacity .2s ease}
 @media (hover:hover){
-.tabs:not(:hover):not(:focus-within) .tab{gap:0;padding:0 12px}
+.tabs:not(:hover):not(:focus-within) .tab{gap:0;padding:0;height:26px}
 .tabs:not(:hover):not(:focus-within) .tab .nm{max-width:0;opacity:0}
 .tabs:not(:hover):not(:focus-within) .tab .b{display:none}
-.tabs:not(:hover):not(:focus-within) .tab .dot{width:12px;height:12px}
-.tabs:not(:hover):not(:focus-within) .tab[aria-selected=true] .dot{display:block;background:var(--tc)}
 }
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -368,7 +364,8 @@ function render(){
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
   const showTabs=["hoy","tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;
-  $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="dot"></span><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="dot"></span><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
+  $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
+  $("#tabs").style.setProperty("--tabc",filtro?colT(titulos[filtro]):"var(--ink)");
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
   const prox=I.filter(i=>clase(i)==="prox"&&vence(i)<=addD(h,7)).sort(porVence);
