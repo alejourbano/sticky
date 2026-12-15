@@ -37,12 +37,12 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 
 // Clave pública del proyecto (Supabase la carga sola en las funciones), para preguntarle a Auth quién llama.
 function clavePublica(): string {
-  const anon = Deno.env.get("SUPABASE_ANON_KEY");
-  if (anon) return anon;
   try {
-    return JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}").default ?? "";
-  } catch { /* sigue */ }
-  return Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "";
+    const k = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
+    const v = k.default ?? Object.values(k)[0];
+    if (typeof v === "string" && v) return v;
+  } catch { /* sigue con la clave anterior */ }
+  return Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 }
 
 async function quienLlama(req: Request): Promise<string | null> {
