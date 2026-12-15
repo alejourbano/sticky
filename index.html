@@ -40,6 +40,7 @@ h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0
 .tab .ed{display:grid;place-items:center;width:24px;height:24px;margin-right:-8px;border-radius:50%;background:color-mix(in srgb,currentColor 16%,transparent)}.tab .ed:hover{background:color-mix(in srgb,currentColor 30%,transparent)}
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+header:has(.tabs[hidden]){padding-bottom:14px;border-bottom:1px solid var(--line)}
 main{padding-top:18px;padding-bottom:60px}
 .vt{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 12px}
 .vtrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.vtrow .btn{flex:none;margin-bottom:10px}
@@ -364,10 +365,10 @@ function render(){
   $("#vt").textContent=t({hoy:"hoy",tablero:"tablero",columnas:"columnas",calendario:"calendario",perfil:"perfil",config:"config"}[vista]);
   document.querySelectorAll("aside .it[data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===vista));
   if(filtro&&!titulos[filtro])filtro="";
-  const ALL=Object.values(items),I=ALL.filter(i=>!filtro||i.tituloId===filtro),T0=ordT();
+  const ALL=Object.values(items),fv=vista==="hoy"?"":filtro,I=ALL.filter(i=>!fv||i.tituloId===fv),T0=ordT();
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
-  const showTabs=["hoy","tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;
+  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!(showTabs||vista==="hoy");$(".nums").hidden=vista==="hoy";
   $("#tabs").innerHTML=`<button class="tab" role="tab" style="--c:var(--ink);--tc:var(--bg)" aria-selected="${!filtro}" data-tab="" title="${t("todos")}"><span class="nm">${t("todos")}</span>${badge("")}</button>`+T0.map(x=>{const c=colT(x);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${filtro===x.id}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}${filtro===x.id&&!x._virtual?`<span class="ed" data-edt="${esc(x.id)}" title="${t("editarA")}" aria-label="${t("editarA")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg></span>`:""}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
   $("#tabs").style.setProperty("--tabc",filtro?colT(titulos[filtro]):"var(--ink)");
   if(showTabs&&filtro)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(titulos[filtro])}"><i></i>${esc(titulos[filtro].nombre)}</span>`);
@@ -436,7 +437,7 @@ function opcionesDlg(){const D=t("DIAS"),M=t("MESES");
   $("#dMesA").innerHTML=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}
 function campos(){const f=F.frec.value;$("#lFecha").hidden=f!=="unica";$("#lDiaSem").hidden=f!=="semanal";$("#lDiaMes").hidden=f!=="mensual";$("#lAnual").hidden=f!=="anual"}
 $("#dFrec").addEventListener("change",campos);
-function editar(id,tituloId,texto){edId=id;opcionesDlg();const it=id?items[id]:{texto:texto||"",tituloId:tituloId||filtro||ordT()[0]?.id,estado:"Pendiente",frec:"unica",fecha:ymd(today()),diaSem:"1",diaMes:"1",diaA:"1",mesA:"1",aviso:0,notas:""};
+function editar(id,tituloId,texto){edId=id;opcionesDlg();const it=id?items[id]:{texto:texto||"",tituloId:tituloId||(vista!=="hoy"&&filtro)||ordT()[0]?.id,estado:"Pendiente",frec:"unica",fecha:ymd(today()),diaSem:"1",diaMes:"1",diaA:"1",mesA:"1",aviso:0,notas:""};
   $("#dTitulo").innerHTML=ordT().map(x=>`<option value="${esc(x.id)}">${esc(x.nombre)}</option>`).join("");
   $("#dTit").textContent=id?t("editarSub"):t("nuevoSub");
   for(const k of["texto","tituloId","estado","frec","fecha","diaSem","diaMes","diaA","mesA","aviso","notas"])if(F[k])F[k].value=it[k]??"";
