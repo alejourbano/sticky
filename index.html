@@ -628,7 +628,10 @@ $("#buscarB").addEventListener("click",abrirBuscar);
 $("#bQ").addEventListener("input",buscar);
 $("#bQ").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();bMover(bSel+1)}else if(e.key==="ArrowUp"){e.preventDefault();bMover(bSel-1)}else if(e.key==="Enter"){e.preventDefault();bAbrir(bSel)}else if(e.key==="Escape"){e.preventDefault();$("#dlgB").close();$("#buscarB").focus()}});
 $("#bRes").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(b)bAbrir(+b.dataset.bk)});
-$("#dlgB").addEventListener("click",e=>{if(e.target===$("#dlgB"))$("#dlgB").close()});
+// se cierra solo con un clic que empieza y termina afuera del cuadro (si arrastrás para seleccionar texto y soltás afuera, no se cierra)
+{const D=$("#dlgB"),afuera=e=>{const r=D.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};let ab=false;
+  D.addEventListener("pointerdown",e=>{ab=e.target===D&&afuera(e)});
+  D.addEventListener("click",e=>{if(ab&&e.target===D&&afuera(e))D.close();ab=false})}
 document.addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase(),esc=e.target.closest?.("input,textarea,select,[contenteditable]");
   if((k==="k"&&(e.ctrlKey||e.metaKey)&&!e.altKey)||(e.key==="/"&&!esc&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector("dialog[open]"))){if(!yo||document.querySelector("dialog[open]:not(#dlgB)"))return;e.preventDefault();abrirBuscar()}});
 
