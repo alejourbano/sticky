@@ -127,7 +127,7 @@ section>h2:first-child{margin-top:4px}
 .pm{font-size:12px;color:color-mix(in srgb,var(--ink) 62%,transparent);display:flex;flex-direction:column;gap:2px;margin-top:auto}
 .pf{display:flex;align-items:center;gap:6px;min-height:28px}.pf .sp{flex:1}
 .pap .pill{width:auto;min-height:24px;height:24px;border-radius:999px;padding:0 10px;font-size:11.5px}
-.pap .x{width:28px;height:28px;font-size:18px;border-radius:7px;opacity:.7;display:grid;place-items:center}.pap .x:hover{opacity:1;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.pap .x{width:28px;height:28px;font-size:18px;border-radius:7px;opacity:.7;display:grid;place-items:center;color:var(--ink)}.pap .x:hover{opacity:1;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
 @media(hover:hover){.pap .x{opacity:0}.pap:hover .x,.pap:focus-within .x{opacity:.7}}
 .pap.lis{opacity:.55}.pap.lis .pt{text-decoration:line-through}
 .pap.nueva{background:none;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--gc) 60%,var(--line));transform:none;cursor:text;padding:14px}
@@ -569,11 +569,11 @@ const ordT=()=>Object.values(titulos).sort((a,b)=>(a.orden??0)-(b.orden??0)||a.n
 const pill=(it,r)=>`<button class="pill ${r?"r ":""}${pcls(it.estado)}" data-es="${esc(it.id)}">${esc(t("E")[it.estado||"Pendiente"])}</button>`;
 function fila(it,ensub){const gc=colT(titulos[it.tituloId]);return`<div class="row${ensub?" ensub":""}" style="--gc:${gc}"><div class="t" data-ed="${esc(it.id)}">${esc(it.texto)}${mk(it)}<small class="m">${cuando(it)}</small></div>
 <div class="ce">${pill(it)}</div><div class="c-rep" style="font-size:14px">${esc(repTxt(it))}</div><div class="c-fe" style="font-size:14px">${cuando(it)}</div><div class="c-av" style="font-size:14px;color:var(--mute)">${+it.aviso?esc(it.aviso)+" "+t("dAntes"):"-"}</div>
-${it._ajeno?"<span></span>":`<button class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}">×</button>`}</div>`}
+${it._ajeno?"<span></span>":`<button class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}" title="${t("borrar")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`}</div>`}
 let pegada="";
 function papelito(it){const c=colT(titulos[it.tituloId]),h=hecho(it),v=vence(it),rp=it.frec!=="unica"?repTxt(it):"",cu=v||h?cuando(it):"";
   return`<div class="pap${h?" lis":""}${it.id===pegada?" pega":""}" style="--gc:${c}" data-ed="${esc(it.id)}"${!it._ajeno||!sinComp?` draggable="true" data-drag="${esc(it.id)}"`:""} tabindex="0" role="button" aria-label="${esc(it.texto)}"><div class="pt">${esc(it.texto)}</div>`+
-    `<div class="pm">${rp?`<span>${esc(rp)}</span>`:""}${cu?`<span>${cu}</span>`:""}</div><div class="pf">${pill(it)}${mk(it)}<span class="sp"></span>${it._ajeno?"":`<button type="button" class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}" title="${t("borrar")}">×</button>`}</div></div>`}
+    `<div class="pm">${rp?`<span>${esc(rp)}</span>`:""}${cu?`<span>${cu}</span>`:""}</div><div class="pf">${pill(it)}${mk(it)}<span class="sp"></span>${it._ajeno?"":`<button type="button" class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}" title="${t("borrar")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`}</div></div>`}
 function pegarNota(tid,texto){const o={id:uid(),creado:ymd(today()),hechaPara:"",hechaEl:"",texto,tituloId:tid,estado:"Pendiente",frec:"unica",fecha:"",diaSem:"1",diaMes:"1",diaA:"1",mesA:"1",aviso:0,notas:"",subId:"",compartido:[]};
   items[o.id]=o;pegada=o.id;render();$(`form[data-add="${CSS.escape(tid)}"] textarea`)?.focus();put("items",o)}
 // Arrastrar un papelito a otro block (en Blocks): suelta sobre el block o sobre su pestaña de arriba
