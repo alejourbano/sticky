@@ -103,6 +103,10 @@ section>h2:first-child{margin-top:4px}
 .row .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .row .ce{padding:0}
 .grp{margin-top:10px}
+.pap[draggable=true]:active{cursor:grabbing}.pap.arr{opacity:.35}
+.grp.drop .pared{background:color-mix(in srgb,var(--gc) 10%,transparent);outline:2px dashed var(--gc);outline-offset:-2px;border-radius:14px}
+.grp.drop .gbar{box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 35%,transparent)}
+.tab.drop{outline:2px dashed var(--c);outline-offset:3px}
 /* Blocks: el título de cada block es una barra de su color a todo el ancho; un clic despliega o pliega sus notas */
 .gbar{display:flex;align-items:center;gap:10px;width:100%;min-height:28px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;text-align:left;font:600 12.5px var(--font);letter-spacing:.03em}
 .gbar .gcn{font-weight:500;font-size:11.5px;opacity:.85;margin-left:auto}
@@ -564,10 +568,21 @@ function fila(it,ensub){const gc=colT(titulos[it.tituloId]);return`<div class="r
 ${it._ajeno?"<span></span>":`<button class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}">×</button>`}</div>`}
 let pegada="";
 function papelito(it){const c=colT(titulos[it.tituloId]),h=hecho(it),v=vence(it),rp=it.frec!=="unica"?repTxt(it):"",cu=v||h?cuando(it):"";
-  return`<div class="pap${h?" lis":""}${it.id===pegada?" pega":""}" style="--gc:${c}" data-ed="${esc(it.id)}" tabindex="0" role="button" aria-label="${esc(it.texto)}"><div class="pt">${esc(it.texto)}</div>`+
+  return`<div class="pap${h?" lis":""}${it.id===pegada?" pega":""}" style="--gc:${c}" data-ed="${esc(it.id)}"${!it._ajeno||!sinComp?` draggable="true" data-drag="${esc(it.id)}"`:""} tabindex="0" role="button" aria-label="${esc(it.texto)}"><div class="pt">${esc(it.texto)}</div>`+
     `<div class="pm">${rp?`<span>${esc(rp)}</span>`:""}${cu?`<span>${cu}</span>`:""}</div><div class="pf">${pill(it)}${mk(it)}<span class="sp"></span>${it._ajeno?"":`<button type="button" class="x" data-del="${esc(it.id)}" aria-label="${t("borrar")}" title="${t("borrar")}">×</button>`}</div></div>`}
 function pegarNota(tid,texto){const o={id:uid(),creado:ymd(today()),hechaPara:"",hechaEl:"",texto,tituloId:tid,estado:"Pendiente",frec:"unica",fecha:"",diaSem:"1",diaMes:"1",diaA:"1",mesA:"1",aviso:0,notas:"",subId:"",compartido:[]};
   items[o.id]=o;pegada=o.id;render();$(`form[data-add="${CSS.escape(tid)}"] textarea`)?.focus();put("items",o)}
+// Arrastrar un papelito a otro block (en Blocks): suelta sobre el block o sobre su pestaña de arriba
+function moverNota(id,tid){const it=items[id];if(!it||it.tituloId===tid||!titulos[tid])return;
+  if(it._ajeno){if(sinComp)return;const na=tid==="_comp"?"":tid;items[id]={...it,_areaMia:na,tituloId:tid};pegada=id;render();cambiarAreaComp(id,na||null);return}
+  if(titulos[tid]._virtual)return;const n={...it,tituloId:tid,subId:""};items[id]=n;pegada=id;render();put("items",n)}
+{let arr=null;const meta=e=>{const z=e.target.closest?.("[data-grp],.tab[data-tab]");if(!z||!arr)return null;const tid=z.dataset.grp||z.dataset.tab,it=items[arr];
+    if(!it||tid===it.tituloId||!titulos[tid]||(titulos[tid]._virtual&&!it._ajeno))return null;return[z,tid]},
+  limpiar=()=>document.querySelectorAll(".drop,.arr").forEach(x=>x.classList.remove("drop","arr"));
+  document.addEventListener("dragstart",e=>{const p=e.target.closest?.("[data-drag]");if(!p)return;arr=p.dataset.drag;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("application/x-sticky",arr);requestAnimationFrame(()=>p.classList.add("arr"))});
+  document.addEventListener("dragover",e=>{if(!arr)return;const m=meta(e);document.querySelectorAll(".drop").forEach(x=>{if(!m||x!==m[0])x.classList.remove("drop")});if(!m)return;e.preventDefault();e.dataTransfer.dropEffect="move";m[0].classList.add("drop")});
+  document.addEventListener("drop",e=>{if(!arr)return;const m=meta(e),id=arr;arr=null;limpiar();if(!m)return;e.preventDefault();moverNota(id,m[1])});
+  document.addEventListener("dragend",()=>{arr=null;limpiar()})}
 function filaHoy(it){return`<div class="hoyrow" style="--gc:${colT(titulos[it.tituloId])}"><div class="t" data-ed="${esc(it.id)}">${esc(it.texto)}${mk(it)}<small><span class="ar" style="--c:${colT(titulos[it.tituloId])}"><i></i>${titSub(it)}</span> · ${esc(repTxt(it))} · ${cuando(it)}</small></div><div style="display:flex">${pill(it)}</div></div>`}
 const seccion=(ti,arr,vac)=>`<div class="sec"><h2>${ti} <small>${arr.length}</small></h2>`+(arr.length?`<div class="box">${arr.map(filaHoy).join("")}</div>`:`<div class="vacio">${vac}</div>`)+`</div>`;
 function edadSF(it){if(!it.creado)return"";const n=Math.round((today()-parse(it.creado))/864e5);return n<=0?t("sfHoy"):n===1?t("sfAyer"):fmt("sfD",{n})}
@@ -701,7 +716,7 @@ function render(){
   const T=T0.filter(x=>en(x.id));
   const enCurso=document.activeElement?.closest?.("form[data-add]")?[document.activeElement.closest("form[data-add]").dataset.add,document.activeElement.value,document.activeElement.selectionStart]:null;
   $("#tablero").innerHTML=T.length?T.map(x=>{const its=I.filter(i=>i.tituloId===x.id).sort((a,b)=>hecho(a)-hecho(b)||porVence(a,b)),gc=colT(x);
-    return`<div class="grp ${cerrados.has(x.id)?"cerrado":""}" style="--gc:${gc}"><button type="button" class="gbar" data-tog="${esc(x.id)}" aria-expanded="${!cerrados.has(x.id)}" style="background:${gc};color:${txtOn(gc)}"><span class="gn">${esc(x.nombre)}</span><span class="gcn">${its.length} ${its.length===1?t("tarea").toLowerCase():t("subs")}</span></button>
+    return`<div class="grp ${cerrados.has(x.id)?"cerrado":""}" style="--gc:${gc}" data-grp="${esc(x.id)}"><button type="button" class="gbar" data-tog="${esc(x.id)}" aria-expanded="${!cerrados.has(x.id)}" style="background:${gc};color:${txtOn(gc)}"><span class="gn">${esc(x.nombre)}</span><span class="gcn">${its.length} ${its.length===1?t("tarea").toLowerCase():t("subs")}</span></button>
     <div class="pared">${its.map(papelito).join("")}${x._virtual?"":`<form class="pap nueva" data-add="${esc(x.id)}"><textarea name="t" rows="3" placeholder="${t("nuevaPh")}" aria-label="${t("nuevaPh")} (${esc(x.nombre)})" autocomplete="off"></textarea><small>${t("nuevaAyuda")}</small></form>`}</div></div>`}).join(""):`<div class="vacio">${t("primerTit")}</div>`;
   pegada="";
   if(enCurso&&vista==="tablero"){const ta=$(`form[data-add="${CSS.escape(enCurso[0])}"] textarea`);if(ta){ta.value=enCurso[1];ta.focus();try{ta.setSelectionRange(enCurso[2],enCurso[2])}catch(e){}}}
