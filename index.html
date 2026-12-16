@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:0}
 .f{font-family:var(--font)}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 0 0}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 0 0}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .brand{display:flex;align-items:center;gap:12px}
@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .ham i{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink)}
 h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0}
 .sub{color:var(--mute);font-size:12.5px}
-.tabs{display:flex;gap:10px;align-items:center;overflow-x:auto;margin-top:12px;padding:5px 5px 10px;height:44px;border-bottom:2px solid var(--tabc,var(--line));scrollbar-width:none;transition:border-color .2s}
+.tabs{display:flex;gap:10px;align-items:center;overflow-x:auto;margin-top:12px;padding:5px 5px 10px;height:44px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:0;cursor:pointer;font:500 12px var(--font);padding:0 11px;height:26px;min-width:52px;justify-content:center;border-radius:999px;background:var(--c);color:var(--tc);display:flex;align-items:center;gap:8px;opacity:.9;transition:opacity .15s,box-shadow .15s}
 .tab:hover{opacity:1}
@@ -47,6 +47,9 @@ h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0
 .tab .ed{display:grid;place-items:center;width:24px;height:24px;margin-right:-8px;border-radius:50%;background:color-mix(in srgb,currentColor 16%,transparent)}.tab .ed:hover{background:color-mix(in srgb,currentColor 30%,transparent)}
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+/* el título de cada vista queda fijo arriba, y la línea divisoria va debajo del título */
+header .vtrow{margin:4px 0 0;padding-bottom:12px;border-bottom:2px solid var(--tabc,var(--line));transition:border-color .2s}
+header:has(.tabs[hidden]) .vtrow{margin-top:12px;padding-bottom:0;border-bottom:0}
 header:has(.tabs[hidden]){padding-bottom:14px;border-bottom:1px solid var(--line)}
 main{padding-top:18px;padding-bottom:60px}main.wrap,body.dock main.wrap{padding-top:18px;padding-bottom:60px}
 .vt{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 12px}
@@ -107,7 +110,7 @@ section>h2:first-child{margin-top:4px}
 .subh small{color:var(--mute);font-weight:500}.subh .sp{flex:1}
 .subh .nbt{width:28px;height:28px;font-size:18px;color:var(--mute)}
 .row.ensub .t{padding-left:26px}
-.subl{display:grid;gap:6px}.subl .sr{display:flex;gap:6px;align-items:center}.subl .sr input{flex:1}
+.papeles{display:contents}.papeles[hidden]{display:none}.subl{display:grid;gap:6px}.subl .sr{display:flex;gap:6px;align-items:center}.subl .sr input{flex:1}
 .subl .sr button{flex:none;width:36px;min-height:36px;border:0;border-radius:10px;background:var(--soft);color:var(--mute);font-size:18px;cursor:pointer}.subl .sr button:hover{color:var(--red)}
 .subinfo{font-size:12px;color:var(--mute)}
 .ar .subn{font-weight:400;color:var(--mute)}.tag .subn{opacity:.85}
@@ -227,6 +230,18 @@ body.dock.mini aside .tip{display:none}
 .acols{display:grid;gap:6px;margin-top:6px}.acol{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.acol b{font-weight:500;min-width:120px}
 .acol .sws2{display:flex;gap:6px}.acol button{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;padding:0}.acol button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 dialog{border:0;border-radius:20px;padding:0;background:var(--panel);color:var(--ink);width:min(540px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.busc{width:min(600px,94vw);margin:10vh auto auto;max-height:76vh;overflow:hidden}dialog.busc[open]{display:flex;flex-direction:column}
+.bq{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--mute)}
+.bq input{flex:1;border:0;background:none;font-size:15px;min-height:0;padding:8px 0;border-radius:0;outline:none}.bq input::-webkit-search-cancel-button{display:none}
+.bq kbd{font:500 11px var(--font);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mute)}
+.bres{overflow:auto;padding:6px;min-height:60px}
+.bit{position:relative;padding:8px 10px 8px 16px;border-radius:10px;cursor:pointer}.bit::before{content:"";position:absolute;left:6px;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--gc)}
+.bit:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}.bit[aria-selected=true]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.bt{font-size:13px;font-weight:500;color:var(--ink)}.bm,.bd{font-size:12px;color:var(--mute);margin-top:2px}.bd{font-style:italic}.bit.lis .bt{text-decoration:line-through;color:var(--mute)}
+.bit mark{background:#FFE15C;color:#1D1D1F;border-radius:3px;padding:0 1px}
+.bvac{padding:20px 12px;color:var(--mute);font-size:13px;text-align:center}.bvac b{color:var(--ink);font-weight:500}
+.bpie{border-top:1px solid var(--line);padding:8px 16px;font-size:11px;color:var(--mute)}
+@media(max-width:700px){dialog.busc{margin-top:8px;max-height:calc(100dvh - 16px)}.bpie,.bq kbd{display:none}}
 dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
 dialog form{padding:24px;display:grid;gap:14px}
 dialog h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
@@ -253,7 +268,7 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 .chip .ce{font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;margin-left:2px;background:var(--bg);color:var(--mute)}.chip .ce.ok{color:#2e9d5b}.chip .ce.no{color:var(--red)}
 .compinfo{font-size:12px;color:var(--mute);margin-top:6px}
 .brand{margin-right:auto}
-.noti{position:relative;flex:none}
+.topr{display:flex;align-items:center;gap:2px;flex:none}.noti{position:relative;flex:none}
 .bell{position:relative;width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .bell:hover,.bell[aria-expanded=true]{background:var(--soft)}
 .nb{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
@@ -314,9 +329,10 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
   <path d="M68 92V78a8 8 0 0 1 8-8h14z" fill="#E0B400" transform="translate(-2 2)"/>
   <path d="M44 60l9 9 18-20" fill="none" stroke="#1D1D1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 2)"/>
 </svg><div><h1 class="f">Sticky</h1><div class="sub" id="fecha"></div></div></div>
-<div class="noti" id="noti"><button type="button" class="bell" id="campana" aria-label="Notificaciones" aria-expanded="false" aria-controls="notiP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="nb" id="notiB" hidden></b></button><div class="notip" id="notiP" role="dialog" aria-label="Notificaciones" hidden></div></div>
+<div class="topr"><button type="button" class="bell" id="buscarB" aria-label="Buscar" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" title="Buscar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><div class="noti" id="noti"><button type="button" class="bell" id="campana" aria-label="Notificaciones" aria-expanded="false" aria-controls="notiP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="nb" id="notiB" hidden></b></button><div class="notip" id="notiP" role="dialog" aria-label="Notificaciones" hidden></div></div></div>
 </div>
 <div class="tabs" id="tabs" role="tablist"></div><div class="filp" id="filP" role="dialog" hidden></div>
+<div class="vtrow"><div class="vt f" id="vt">Actividad</div><button type="button" class="btn pri sm" id="nuevaT" data-nuevo="1">+ <span data-i="tarea">Nota</span></button></div>
 </div></header>
 
 <div class="drawer" id="drawer"><div class="ov" data-close="1"></div><aside aria-label="Menú">
@@ -337,7 +353,6 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 
 <main class="wrap">
 <div class="aviso" id="aviso" hidden></div>
-<div class="vtrow"><div class="vt f" id="vt">Actividad</div><button type="button" class="btn pri sm" id="nuevaT" data-nuevo="1">+ <span data-i="tarea">Nota</span></button></div>
 <section id="v-hoy"></section>
 <section id="v-tablero" hidden><div id="tablero"></div></section>
 <section id="v-columnas" hidden><p style="margin:0 0 12px;color:var(--mute);font-size:14px" data-i="kaninfo">Lo que vence en los próximos 30 días y lo atrasado. Abajo, lo terminado en la última semana.</p><div class="kan" id="kan"></div><div class="kl" id="kanL"></div></section>
@@ -404,11 +419,12 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <div class="acc"><button type="button" class="btn" id="dBorrar" style="color:var(--red)" data-i="borrar">Borrar</button><button type="button" class="btn" id="dSalir" style="color:var(--red)" data-i="salirComp" hidden>Dejar de compartir</button><span class="sp"></span><button type="button" class="btn" id="dCancel" data-i="cancelar">Cancelar</button><button class="btn pri" type="submit" data-i="guardar">Guardar</button></div>
 </form></dialog>
 
+<dialog id="dlgB" class="busc" aria-label="Buscar"><div class="bq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="bRes" aria-autocomplete="list" aria-label="Buscar notas" placeholder="Buscar notas…"><kbd>Esc</kbd></div><div id="bRes" class="bres" role="listbox" aria-label="Resultados"></div><div class="bpie" id="bPie"></div></dialog>
 <dialog id="dlgT"><form id="fTit" method="dialog">
 <h3 data-i="titulo">Block</h3>
 <label><span data-i="nombre">Nombre</span><input name="nombre" required autocomplete="off"></label>
 <div style="font-size:13px;font-weight:500;color:var(--mute)" data-i="colorsol">Color de la solapa</div><div class="sws" id="sws"></div>
-<div style="font-size:13px;font-weight:500;color:var(--mute)" data-i="subareas">Papeles</div><div class="subl" id="subl"></div><div><button type="button" class="btn sm" id="subAdd" data-i="addSub">+ Agregar papel</button></div><div class="subinfo" id="subInfo" data-i="subInfo" hidden></div>
+<div class="papeles" id="papeles" hidden><div style="font-size:13px;font-weight:500;color:var(--mute)" data-i="subareas">Papeles</div><div class="subl" id="subl"></div><div><button type="button" class="btn sm" id="subAdd" data-i="addSub">+ Agregar papel</button></div><div class="subinfo" id="subInfo" data-i="subInfo" hidden></div></div>
 <div class="acc"><button type="button" class="btn" id="tBorrar" style="color:var(--red)" data-i="borrar">Borrar</button><span class="sp"></span><button type="button" class="btn" id="tCancel" data-i="cancelar">Cancelar</button><button class="btn pri" type="submit" data-i="guardar">Guardar</button></div>
 </form></dialog>
 
@@ -422,14 +438,14 @@ todos:"Todos",nuevoSub:"Nueva nota",editarSub:"Editar nota",atrasado:"Atrasado",
 unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes",anual:"Cada año",cada:"Cada",el:"El",decada:"de cada mes",ultimo:"Último día del mes",ultimoD:"Último día",de:"de",sinFecha:"Sin fecha",terminada:"Terminada",atrasadaD:"Atrasada",manana:"Mañana",en:"en",dAntes:"d antes",
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
-P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Ese block tiene notas: borralas o movelas a otro block antes.",subarea:"Papel",varios:"Varios días",hasta:"Hasta",hastaDia:"Hasta el día",desde:"Desde",desdeDia:"Desde el día",hastaAntes:"La fecha \"hasta\" tiene que ser igual o posterior a la de inicio.",diaN:"día {k} de {n}",venceD:"vence el {f}",delAl:"Del {a} al {b}",deA:"de {a} a {b}",cadaAnio:"cada año",nDias:"{n} días",empiezaEn:"empieza en {n} d",empiezaM:"empieza mañana",filtro:"Filtro",filTit:"Mostrar estos blocks",filTodas:"Todos los blocks",filSolo:"Ver solo este block",areas:"Blocks",areasAyuda:"(podés tildar varios)",areasFalta:"Elegí al menos un block.",subareas:"Papeles",sinSub:"Sin papel",addSub:"+ Agregar papel",subPh:"Nombre del papel",subInfo:"Si borrás un papel, sus notas quedan en el block sin papel.",nuevaEn:"Nueva nota en",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nResp:"Para responder",nTareas:"Notas",nComp:"Compartidas",nHecha:"Marcar como hecha",nDesc:"Descartar",nDescTodo:"Descartar todo",nNinguna:"No hay notas acá.",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
+P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Ese block tiene notas: borralas o movelas a otro block antes.",subarea:"Papel",buscar:"Buscar",buscarPh:"Buscar notas…",buscarAyuda:"Buscá en el texto, los detalles o el block de tus notas.",sinRes:"No hay notas con <b>{q}</b>.",buscarPie:"↑ ↓ para elegir · Enter para abrir · Esc para cerrar",buscarN:"{n} resultados",buscarN1:"1 resultado",resultados:"Resultados",varios:"Varios días",hasta:"Hasta",hastaDia:"Hasta el día",desde:"Desde",desdeDia:"Desde el día",hastaAntes:"La fecha \"hasta\" tiene que ser igual o posterior a la de inicio.",diaN:"día {k} de {n}",venceD:"vence el {f}",delAl:"Del {a} al {b}",deA:"de {a} a {b}",cadaAnio:"cada año",nDias:"{n} días",empiezaEn:"empieza en {n} d",empiezaM:"empieza mañana",filtro:"Filtro",filTit:"Mostrar estos blocks",filTodas:"Todos los blocks",filSolo:"Ver solo este block",areas:"Blocks",areasAyuda:"(podés tildar varios)",areasFalta:"Elegí al menos un block.",subareas:"Papeles",sinSub:"Sin papel",addSub:"+ Agregar papel",subPh:"Nombre del papel",subInfo:"Si borrás un papel, sus notas quedan en el block sin papel.",nuevaEn:"Nueva nota en",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nResp:"Para responder",nTareas:"Notas",nComp:"Compartidas",nHecha:"Marcar como hecha",nDesc:"Descartar",nDescTodo:"Descartar todo",nNinguna:"No hay notas acá.",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
 lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lFaltaC:"Completá nombre, apellido, email, teléfono y una contraseña de al menos 6 caracteres.",opc:"(opcional)",lCfg:"Falta configurar la conexión (config.js)."},
 en:{atrasadas:"overdue",parahoy:"today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Pads",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days and overdue. Below, what was done in the last week.",ultSem:"done in the last 7 days",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Pad",editarA:"Edit or delete pad",tarea:"Note",paraHoyS:"Today",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your pads and notes to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each pad",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"notes ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Details",borrar:"Delete",cancelar:"Cancel",colorsol:"Pad color",
 todos:"All",nuevoSub:"New note",editarSub:"Edit note",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Note",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"notes",editar:"Edit",agregar:"Add",agregarPh:"+ Add a note and press Enter",primerTit:"Create your first pad with the + Pad button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
 DIAS:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MESES:["January","February","March","April","May","June","July","August","September","October","November","December"],DC:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That pad has notes: delete or move them first.",subarea:"Sheet",varios:"Several days",hasta:"Until",hastaDia:"Until day",desde:"From",desdeDia:"From day",hastaAntes:"The \"until\" date must be on or after the start date.",diaN:"day {k} of {n}",venceD:"due {f}",delAl:"From {a} to {b}",deA:"{a} to {b}",cadaAnio:"every year",nDias:"{n} days",empiezaEn:"starts in {n} d",empiezaM:"starts tomorrow",filtro:"Filter",filTit:"Show these pads",filTodas:"All pads",filSolo:"Show only this pad",areas:"Pads",areasAyuda:"(you can pick several)",areasFalta:"Pick at least one pad.",subareas:"Sheets",sinSub:"No sheet",addSub:"+ Add sheet",subPh:"Sheet name",subInfo:"If you delete a sheet, its notes stay in the pad without a sheet.",nuevaEn:"New note in",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nResp:"To answer",nTareas:"Notes",nComp:"Shared",nHecha:"Mark as done",nDesc:"Dismiss",nDescTodo:"Dismiss all",nNinguna:"No notes here.",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
+P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That pad has notes: delete or move them first.",subarea:"Sheet",buscar:"Search",buscarPh:"Search notes…",buscarAyuda:"Search the text, details or pad of your notes.",sinRes:"No notes match <b>{q}</b>.",buscarPie:"↑ ↓ to choose · Enter to open · Esc to close",buscarN:"{n} results",buscarN1:"1 result",resultados:"Results",varios:"Several days",hasta:"Until",hastaDia:"Until day",desde:"From",desdeDia:"From day",hastaAntes:"The \"until\" date must be on or after the start date.",diaN:"day {k} of {n}",venceD:"due {f}",delAl:"From {a} to {b}",deA:"{a} to {b}",cadaAnio:"every year",nDias:"{n} days",empiezaEn:"starts in {n} d",empiezaM:"starts tomorrow",filtro:"Filter",filTit:"Show these pads",filTodas:"All pads",filSolo:"Show only this pad",areas:"Pads",areasAyuda:"(you can pick several)",areasFalta:"Pick at least one pad.",subareas:"Sheets",sinSub:"No sheet",addSub:"+ Add sheet",subPh:"Sheet name",subInfo:"If you delete a sheet, its notes stay in the pad without a sheet.",nuevaEn:"New note in",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nResp:"To answer",nTareas:"Notes",nComp:"Shared",nHecha:"Mark as done",nDesc:"Dismiss",nDescTodo:"Dismiss all",nNinguna:"No notes here.",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
 lEntrar:"Sign in",lCrear:"Create account",lSubE:"Sign in with your email and password.",lSubC:"Create your Sticky account.",lSubO:"We'll email you a link to choose a new password.",lSubN:"Choose your new password.",lModoC:"Create an account",lModoE:"I have an account",lOlv:"Forgot my password",lEnviar:"Send email",lGuardar:"Save password",lNom:"Name",lPw:"Password",lMail:"Done: check your email.",lConf:"Account created. Check your email to confirm it, then sign in.",lErr:"Wrong email or password.",lFalta:"Enter your email and a password of at least 6 characters.",lFaltaC:"Enter your first and last name, email, phone and a password of at least 6 characters.",opc:"(optional)",lCfg:"The connection is not configured (config.js)."}};
 const PALS={
 apple:{tabs:["#34C759", "#FF3B30", "#AF52DE", "#007AFF", "#FF9500", "#FFCC00", "#5AC8FA", "#FF2D55"],est:["#8E8E93", "#FF9500", "#34C759", "#FF3B30"]},
@@ -507,7 +523,9 @@ function cuando(it){const v=vence(it);if(!v)return t("sinFecha");const h=today()
   return`<span class="${clase(it)==="aviso"?"warn":""}">${corto(v)} · ${t("en")} ${dd} d</span>`}
 
 const tit=id=>titulos[id]?.nombre||"—";
-const subDe=it=>it.subId&&!it._ajeno?(titulos[it.tituloId]?.subs||[]).find(s=>s.id===it.subId):null;
+// Papeles (subáreas): ocultos por ahora a pedido de Alejo; los datos guardados (subs, subId) no se tocan.
+const PAPELES=false;
+const subDe=it=>PAPELES&&it.subId&&!it._ajeno?(titulos[it.tituloId]?.subs||[]).find(s=>s.id===it.subId):null;
 const titSub=it=>{const s=subDe(it);return esc(tit(it.tituloId))+(s?` <span class="subn">› ${esc(s.nombre)}</span>`:"")};
 const mk=it=>it._ajeno?`<span class="comp">👥 ${esc(it._duenio||"")}</span>`:(it.compartido?.length?`<span class="comp">👥 ${it.compartido.length}</span>`:"");
 const ordT=()=>Object.values(titulos).sort((a,b)=>(a.orden??0)-(b.orden??0)||a.nombre.localeCompare(b.nombre));
@@ -583,10 +601,42 @@ $("#filP").addEventListener("change",e=>{const x=e.target;if(x.dataset.fall!==un
   guardaFil();const v=x.value,fa=x.dataset.fall!==undefined;render();(fa?$("#filP [data-fall]"):[...$("#filP").querySelectorAll("input[value]")].find(i=>i.value===v))?.focus()});
 document.addEventListener("click",e=>{if(filAb&&!e.composedPath().some(n=>n.id==="filP"||n.dataset?.fil)){filAb=false;render()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&filAb){filAb=false;render();$("#tabs [data-fil]")?.focus()}});
+// ---- buscador ----
+const nrm=s=>String(s||"").split("").map(c=>c.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()[0]||c).join("");
+function marca(txt,ws){txt=String(txt||"");const n=nrm(txt),R=[];ws.forEach(w=>{let i=0,j;while((j=n.indexOf(w,i))>=0){R.push([j,j+w.length]);i=j+w.length}});
+  R.sort((a,b)=>a[0]-b[0]);let o="",p=0;R.forEach(([a,b])=>{if(b<=p)return;a=Math.max(a,p);o+=esc(txt.slice(p,a))+"<mark>"+esc(txt.slice(a,b))+"</mark>";p=b});return o+esc(txt.slice(p))}
+function recorte(txt,ws){txt=String(txt||"").replace(/\s+/g," ").trim();const n=nrm(txt);let j=Math.min(...ws.map(w=>{const k=n.indexOf(w);return k<0?Infinity:k}));if(!isFinite(j))return"";
+  const a=Math.max(0,j-40),b=Math.min(txt.length,j+80);return(a?"…":"")+marca(txt.slice(a,b),ws)+(b<txt.length?"…":"")}
+let bLista=[],bSel=0;
+function buscar(){const raw=$("#bQ").value.trim(),ws=[...new Set(nrm(raw).split(/\s+/).filter(Boolean))],B=$("#bRes");
+  if(!ws.length){bLista=[];B.innerHTML=`<div class="bvac">${t("buscarAyuda")}</div>`;$("#bQ").removeAttribute("aria-activedescendant");return}
+  const r=[];Object.values(items).forEach(it=>{const s=subDe(it),c=[it.texto,it.notas,tit(it.tituloId),s?.nombre].map(nrm),todo=c.join("\n");
+    if(!ws.every(w=>todo.includes(w)))return;const enT=ws.every(w=>c[0].includes(w));r.push([enT?(c[0].startsWith(ws[0])?0:1):2,hecho(it)?1:0,it,enT])});
+  r.sort((a,b)=>a[1]-b[1]||a[0]-b[0]||porVence(a[2],b[2])||String(a[2].texto).localeCompare(String(b[2].texto)));
+  bLista=r.slice(0,50);bSel=0;
+  B.innerHTML=bLista.length?bLista.map(([,,it,enT],k)=>{const s=subDe(it),c=colT(titulos[it.tituloId]),det=!enT&&nrm(it.notas)&&ws.some(w=>nrm(it.notas).includes(w))?recorte(it.notas,ws):"";
+      return`<div class="bit${hecho(it)?" lis":""}" role="option" id="bo${k}" aria-selected="${k===0}" data-bk="${k}" style="--gc:${c}"><div class="bt">${marca(it.texto,ws)}</div><div class="bm">${marca(tit(it.tituloId),ws)}${s?" › "+marca(s.nombre,ws):""} · ${esc(t("E")[it.estado||"Pendiente"]||it.estado||"")} · ${cuando(it)}</div>${det?`<div class="bd">${det}</div>`:""}</div>`}).join("")
+    :`<div class="bvac">${fmt("sinRes",{q:esc(raw)})}</div>`;
+  if(bLista.length)$("#bQ").setAttribute("aria-activedescendant","bo0");else $("#bQ").removeAttribute("aria-activedescendant")}
+function bMover(k){if(!bLista.length)return;bSel=(k+bLista.length)%bLista.length;$("#bRes").querySelectorAll(".bit").forEach((e,i)=>e.setAttribute("aria-selected",i===bSel));
+  const el=$("#bo"+bSel);$("#bQ").setAttribute("aria-activedescendant","bo"+bSel);el?.scrollIntoView({block:"nearest"})}
+function bAbrir(k){const x=bLista[k];if(!x)return;$("#dlgB").close();editar(x[2].id)}
+function abrirBuscar(){const d=$("#dlgB");if(d.open||!yo)return;$("#bQ").placeholder=t("buscarPh");$("#bQ").setAttribute("aria-label",t("buscarPh"));$("#bPie").textContent=t("buscarPie");
+  d.setAttribute("aria-label",t("buscar"));$("#bRes").setAttribute("aria-label",t("resultados"));abrirNoti(false);if(filAb){filAb=false;render()}
+  buscar();d.showModal();$("#bQ").focus();$("#bQ").select()}
+$("#buscarB").addEventListener("click",abrirBuscar);
+$("#bQ").addEventListener("input",buscar);
+$("#bQ").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();bMover(bSel+1)}else if(e.key==="ArrowUp"){e.preventDefault();bMover(bSel-1)}else if(e.key==="Enter"){e.preventDefault();bAbrir(bSel)}else if(e.key==="Escape"){e.preventDefault();$("#dlgB").close();$("#buscarB").focus()}});
+$("#bRes").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(b)bAbrir(+b.dataset.bk)});
+$("#dlgB").addEventListener("click",e=>{if(e.target===$("#dlgB"))$("#dlgB").close()});
+document.addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase(),esc=e.target.closest?.("input,textarea,select,[contenteditable]");
+  if((k==="k"&&(e.ctrlKey||e.metaKey)&&!e.altKey)||(e.key==="/"&&!esc&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector("dialog[open]"))){if(!yo||document.querySelector("dialog[open]:not(#dlgB)"))return;e.preventDefault();abrirBuscar()}});
+
 addEventListener("resize",()=>{if(filAb)pintarFil()});addEventListener("scroll",()=>{if(filAb)pintarFil()},{passive:true});$("#tabs").addEventListener("scroll",()=>{if(filAb)pintarFil()});
 function render(){
   {const w="#"+HASH[vista]+(vista==="config"&&cfgSec!=="general"?"/"+cfgSec:"");if(location.hash!==w)history.replaceState(null,"",w)}
   aplicarEstilo();
+  $("#buscarB").setAttribute("aria-label",t("buscar")+" (Ctrl+K)");$("#buscarB").title=t("buscar")+" (Ctrl+K)";
   const h=today(),D=t("DIAS"),M=t("MESES");
   $("#fecha").textContent=ajustes.idioma==="en"?`${D[h.getDay()]}, ${M[h.getMonth()]} ${h.getDate()}, ${h.getFullYear()}`:`${D[h.getDay()][0].toUpperCase()+D[h.getDay()].slice(1)} ${h.getDate()} de ${M[h.getMonth()]} de ${h.getFullYear()}`;
   $("#vt").textContent=t({hoy:"actividad",tablero:"tablero",columnas:"columnas",calendario:"calendario",perfil:"perfil",config:"config"}[vista]);
@@ -598,7 +648,7 @@ function render(){
   const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#nuevaT").hidden=!showTabs;document.body.classList.toggle("sinhead",["perfil","config"].includes(vista));
   $("#tabs").classList.toggle("filt",fs.size>0);
   $("#tabs").innerHTML=`<button type="button" class="tab fil ${fs.size?"on":""}" data-fil="1" aria-haspopup="dialog" aria-expanded="${filAb}" aria-controls="filP" title="${t("filTit")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 1.5v-7z"/></svg><span class="nm">${t("filtro")}</span>${fs.size?`<span class="b">${fs.size}</span>`:""}</button>`+T0.map(x=>{const c=colT(x),sel=fs.has(x.id);return`<button class="tab" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${sel}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}${sel&&F1&&!x._virtual?`<span class="ed" data-edt="${esc(x.id)}" title="${t("editarA")}" aria-label="${t("editarA")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg></span>`:""}</button>`}).join("")+`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`;
-  $("#tabs").style.setProperty("--tabc",F1?colT(F1):"var(--ink)");
+  document.querySelector("header").style.setProperty("--tabc",F1?colT(F1):"var(--ink)");
   if(showTabs&&F1)$("#vt").insertAdjacentHTML("beforeend",`<span class="vtf" style="--c:${colT(F1)}"><i></i>${esc(F1.nombre)}</span>`);
   if(!showTabs)filAb=false;pintarFil();
   const atr=I.filter(i=>clase(i)==="atr").sort(porVence),hoy=I.filter(i=>clase(i)==="hoy"),av=I.filter(i=>clase(i)==="aviso").sort(porVence);
@@ -609,7 +659,7 @@ function render(){
   $("#tablero").innerHTML=T.length?T.map(x=>{const its=I.filter(i=>i.tituloId===x.id).sort((a,b)=>hecho(a)-hecho(b)||porVence(a,b)),gc=colT(x);
     return`<div class="grp ${cerrados.has(x.id)?"cerrado":""}" style="--gc:${gc}"><div class="gh"><button class="tog" data-tog="${esc(x.id)}" aria-expanded="${!cerrados.has(x.id)}">${cerrados.has(x.id)?"▸":"▾"} ${esc(x.nombre)}</button><small>${its.length} ${its.length===1?t("tarea").toLowerCase():t("subs")}</small>${x._virtual?"":`<button class="btn sm" data-edt="${esc(x.id)}">${t("editar")}</button>`}</div>
     <div class="box"><div class="row h"><div>${t("subtitulo")}</div><div>${t("estado")}</div><div class="c-rep">${t("repeticion")}</div><div class="c-fe">${t("proxfecha")}</div><div class="c-av">${t("aviso")}</div><div></div></div>
-    ${(()=>{const S=x.subs||[],ok=new Set(S.map(z=>z.id)),sin=its.filter(i=>!i.subId||!ok.has(i.subId)||i._ajeno);
+    ${(()=>{const S=PAPELES?x.subs||[]:[],ok=new Set(S.map(z=>z.id)),sin=its.filter(i=>!i.subId||!ok.has(i.subId)||i._ajeno);
       return sin.map(fila).join("")+S.map(z=>{const L=its.filter(i=>i.subId===z.id&&!i._ajeno);return`<div class="subh"><span>${esc(z.nombre)}</span><small>${L.length}</small><span class="sp"></span><button type="button" class="nbt" data-nsub="${esc(x.id)}" data-sub="${esc(z.id)}" title="${t("nuevaEn")} ${esc(z.nombre)}" aria-label="${t("nuevaEn")} ${esc(z.nombre)}">+</button></div>`+L.map(i=>fila(i,true)).join("")}).join("")})()}${x._virtual?"":`<form class="add" data-add="${esc(x.id)}"><input name="t" placeholder="${t("agregarPh")}" autocomplete="off" aria-label="${t("agregarPh")}"><button class="btn sm">${t("agregar")}</button></form>`}</div></div>`}).join(""):`<div class="vacio">${t("primerTit")}</div>`;
   const lim=addD(h,30),sem=ymd(addD(h,-7));
   const kits=e=>I.filter(i=>{const est=i.estado||"Pendiente";if(e==="Listo")return i.hechaEl&&i.hechaEl>=sem;if(est!==e||hecho(i))return false;const v=vence(i);return!v||v<=lim});
@@ -703,7 +753,7 @@ function opcionesDlg(){const D=t("DIAS"),M=t("MESES");
   $("#dMesA").innerHTML=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
   [["#dDiaSem","#dDiaSemH"],["#dDiaMes","#dDiaMesH"],["#dDiaA","#dDiaAH"],["#dMesA","#dMesAH"]].forEach(([a,b])=>$(b).innerHTML=$(a).innerHTML)}
 const areasMarcadas=()=>[...$("#dAreas").querySelectorAll("input:checked")].map(x=>x.value);
-function subsDlg(sel,ajeno){const A=edId?[F.tituloId.value]:areasMarcadas(),S=ajeno||A.length!==1?[]:(titulos[A[0]]?.subs||[]);$("#lSubA").hidden=!S.length;
+function subsDlg(sel,ajeno){const A=edId?[F.tituloId.value]:areasMarcadas(),S=!PAPELES||ajeno||A.length!==1?[]:(titulos[A[0]]?.subs||[]);$("#lSubA").hidden=!S.length;
   $("#dSub").innerHTML=`<option value="">${esc(t("sinSub"))}</option>`+S.map(z=>`<option value="${esc(z.id)}">${esc(z.nombre)}</option>`).join("");$("#dSub").value=S.some(z=>z.id===sel)?sel:""}
 $("#dTitulo").addEventListener("change",()=>subsDlg("",edId&&items[edId]?._ajeno));
 $("#dAreas").addEventListener("change",()=>{$("#dAreasErr").hidden=true;subsDlg($("#dSub").value,false)});
@@ -759,7 +809,7 @@ async function agregarComp(){const em=$("#dCompEm").value.trim().toLowerCase(),m
 $("#dCompAdd").onclick=agregarComp;
 $("#dCompEm").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();agregarComp()}});
 F.addEventListener("submit",e=>{e.preventDefault();const base=edId?{...items[edId]}:{id:uid(),creado:ymd(today()),hechaPara:"",hechaEl:""};
-  for(const k of["texto","tituloId","estado","frec","fecha","diaSem","diaMes","diaA","mesA","notas"])base[k]=F[k].value;if(!base._ajeno)base.subId=$("#lSubA").hidden?"":F.subId.value;if(base._ajeno){const na=F.tituloId.value==="_comp"?"":F.tituloId.value;if(na!==(items[edId]._areaMia||"")&&!sinComp)cambiarAreaComp(edId,na||null);base._areaMia=na}else base.compartido=compTmp;base.aviso=+F.aviso.value||0;base.texto=base.texto.trim();
+  for(const k of["texto","tituloId","estado","frec","fecha","diaSem","diaMes","diaA","mesA","notas"])base[k]=F[k].value;if(!base._ajeno)base.subId=PAPELES?($("#lSubA").hidden?"":F.subId.value):(edId&&items[edId]?.subId||"");if(base._ajeno){const na=F.tituloId.value==="_comp"?"":F.tituloId.value;if(na!==(items[edId]._areaMia||"")&&!sinComp)cambiarAreaComp(edId,na||null);base._areaMia=na}else base.compartido=compTmp;base.aviso=+F.aviso.value||0;base.texto=base.texto.trim();
   {const e=rangoDeForm(base);if(e){(e==="orden"||e==="falta"?F.fechaH:F.fecha).focus();pintaRango();return}}
   if(base.frec==="unica"&&!base.fecha){F.fecha.focus();return}
   if(edId&&items[edId].frec!==base.frec){base.hechaPara="";base.creado=ymd(today())}
@@ -775,7 +825,7 @@ $("#dBorrar").onclick=()=>{if(!edId)return;const id=edId;delete items[id];dlg.cl
 const dlgT=$("#dlgT"),FT=$("#fTit");let edT=null;
 function editarT(id){if(id&&titulos[id]?._virtual)return;edT=id;FT.nombre.value=id?titulos[id].nombre:"";const cur=id?(titulos[id].colorIdx??titulos[id].orden??0)%8:Object.keys(titulos).length%8;
   $("#sws").innerHTML=pal().tabs.map((c,i)=>`<label><input type="radio" name="color" value="${i}" ${i===cur?"checked":""} aria-label="${i+1}"><span style="background:${c}"></span></label>`).join("");
-  $("#subl").innerHTML="";(id?titulos[id].subs||[]:[]).forEach(z=>filaSub(z));$("#subInfo").hidden=true;
+  $("#papeles").hidden=!PAPELES;$("#subl").innerHTML="";(id?titulos[id].subs||[]:[]).forEach(z=>filaSub(z));$("#subInfo").hidden=true;
   $("#tBorrar").hidden=!id;dlgT.showModal();FT.nombre.focus()}
 function filaSub(z){const d=document.createElement("div");d.className="sr";d.dataset.id=z?.id||uid();d.innerHTML=`<input value="${esc(z?.nombre||"")}" placeholder="${esc(t("subPh"))}" autocomplete="off" aria-label="${esc(t("subarea"))}"><button type="button" aria-label="${esc(t("borrar"))}" title="${esc(t("borrar"))}">×</button>`;
   d.querySelector("input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();filaSub(null)}});$("#subl").appendChild(d);if(!z)d.querySelector("input").focus();return d}
@@ -894,7 +944,7 @@ $("#fPw").addEventListener("submit",async e=>{e.preventDefault();const pw=e.targ
   if(r.error){aviso(r.error.message);return}e.target.pw.value="";const ok=$("#okPw");ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)});
 $("#salir").onclick=async()=>{if(sb)await sb.auth.signOut()};
 // Al cambiar de usuario no queda nada del anterior (perfil, tareas, invitaciones, notificaciones)
-function limpiarSesion(){titulos={};items={};perfil={};misInv={};compEst={};invitaciones={};invArea={};notiOk=new Set();nombres={};miNombre="";FP.reset();llenarPerfil();
+function limpiarSesion(){if($("#dlgB").open)$("#dlgB").close();$("#bQ").value="";bLista=[];titulos={};items={};perfil={};misInv={};compEst={};invitaciones={};invArea={};notiOk=new Set();nombres={};miNombre="";FP.reset();llenarPerfil();
   vista="hoy";VISTAS.forEach(x=>$("#v-"+x).hidden=x!==vista)}
 
 // ---- copia de seguridad
