@@ -1,2 +1,2 @@
-{"name":"Sticky","short_name":"Sticky","description":"Tareas y rutinas de todos los días","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","lang":"es",
+{"name":"Sticky","short_name":"Sticky","description":"Notas y rutinas de todos los días","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","lang":"es",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
