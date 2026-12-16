@@ -16,17 +16,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);-w
 .f{font-family:var(--font)}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 0 0}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .brand{display:flex;align-items:center;gap:12px}
 .ham{width:34px;height:34px;border:0;border-radius:9px;background:var(--soft);cursor:pointer;display:grid;place-content:center;gap:4px;flex:none}
 .ham i{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink)}
 h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0}
 .sub{color:var(--mute);font-size:12.5px}
-.tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;margin-top:12px;padding:5px 5px 10px;height:44px;border-bottom:2px solid var(--tabc,var(--line));scrollbar-width:none;transition:border-color .2s}
+.tabs{display:flex;gap:10px;align-items:center;overflow-x:auto;margin-top:12px;padding:5px 5px 10px;height:44px;border-bottom:2px solid var(--tabc,var(--line));scrollbar-width:none;transition:border-color .2s}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:0;cursor:pointer;font:500 12px var(--font);padding:0 11px;height:26px;min-width:52px;justify-content:center;border-radius:999px;background:var(--c);color:var(--tc);display:flex;align-items:center;gap:8px;opacity:.9;transition:opacity .15s,box-shadow .15s}
 .tab:hover{opacity:1}
 .tab[aria-selected=true]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.tab:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .tab .b{font-size:10.5px;font-weight:600;min-width:16px;height:16px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,currentColor 18%,transparent);display:grid;place-items:center}
 .tab .b.r{background:#fff;color:var(--red)}
 .tab.mas{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute);opacity:1}
@@ -36,7 +37,7 @@ h1{font-weight:600;font-size:17px;line-height:1.1;letter-spacing:-.01em;margin:0
 .vt .vtf{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;vertical-align:middle;margin-left:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);letter-spacing:0}
 .vt .vtf i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 header:has(.tabs[hidden]){padding-bottom:14px;border-bottom:1px solid var(--line)}
-main{padding-top:18px;padding-bottom:60px}
+main{padding-top:18px;padding-bottom:60px}main.wrap,body.dock main.wrap{padding-top:18px;padding-bottom:60px}
 .vt{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 12px}
 .vtrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.vtrow .vt{margin:0}.vtrow .btn{flex:none;margin:0}#nuevaT{background:var(--soft);color:var(--red);font-weight:600}#nuevaT:hover{background:color-mix(in srgb,var(--ink) 8%,var(--soft))}
 .ar{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:500}.ar i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
