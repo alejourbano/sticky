@@ -120,6 +120,8 @@ section>h2:first-child{margin-top:4px}
 .ach input:checked+span::after{content:"✓";font-weight:700;color:var(--c)}
 .ach input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
 .aerr{color:var(--red);font-size:12.5px}
+dialog label.chk{display:flex;align-items:center;gap:8px;align-self:end;min-height:40px;color:var(--ink);cursor:pointer}.chk input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--acc);flex:none}
+#dRango.err{color:var(--red)}
 .fila-a{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
 @media(max-width:560px){.fila-a{grid-auto-flow:row}}
 .add input{min-height:40px;background:none;border:0;padding:0}
@@ -160,7 +162,8 @@ section>h2:first-child{margin-top:4px}
 .day.hoy .n{background:var(--red);color:#fff;border-radius:999px}
 .ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:3px 6px;margin-bottom:3px;font:600 12px var(--font);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .ev.pas{background:none!important;color:var(--mute);text-decoration:line-through}
-@media(max-width:700px){.day{min-height:64px;padding:4px}.ev{font-size:0;height:6px;padding:0;margin-bottom:3px}}
+.ev.rng{border-radius:0;margin-left:-6px;margin-right:-6px;width:calc(100% + 12px);padding-left:12px}.ev.rng.ri{border-radius:6px 0 0 6px;margin-left:0;width:calc(100% + 6px);padding-left:6px}.ev.rng.rf{border-top-right-radius:6px;border-bottom-right-radius:6px;margin-right:0;width:calc(100% + 6px)}.ev.rng.ri.rf{border-radius:6px;width:100%}.ev.rng.cont{color:transparent!important}.ev.esp{visibility:hidden;cursor:default}.ev.rng.pas{background:color-mix(in srgb,var(--mute) 18%,transparent)!important;text-decoration:none}
+@media(max-width:700px){.day{min-height:64px;padding:4px}.ev.rng{margin-left:-4px;margin-right:-4px;width:calc(100% + 8px);padding-left:0}.ev.rng.ri,.ev.rng.rf{width:calc(100% + 4px)}.ev{font-size:0;height:6px;padding:0;margin-bottom:3px}}
 .menu{position:fixed;z-index:40;background:var(--panel);border-radius:14px;padding:6px;box-shadow:0 10px 40px rgba(0,0,0,.2);display:grid;gap:4px;width:170px}
 .menu .pill{border-radius:10px;min-height:38px}
 .drawer{position:fixed;inset:0;z-index:30;pointer-events:none}
@@ -384,10 +387,16 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 <label id="lSubA" hidden><span data-i="subarea">Papel</span><select name="subId" id="dSub"></select></label>
 <label><span data-i="estado">Estado</span><select name="estado" id="dEstado"></select></label></div>
 <div class="dos"><label><span data-i="serepite">Se repite</span><select name="frec" id="dFrec"></select></label>
-<label id="lFecha"><span data-i="fecha">Fecha</span><input type="date" name="fecha"></label>
-<label id="lDiaSem"><span data-i="dia">Día</span><select name="diaSem" id="dDiaSem"></select></label>
-<label id="lDiaMes"><span data-i="diames">Día del mes</span><select name="diaMes" id="dDiaMes"></select></label>
-<label id="lAnual"><span data-i="diaymes">Día y mes</span><span class="dos"><select name="diaA" id="dDiaA"></select><select name="mesA" id="dMesA"></select></span></label></div>
+<label id="lFecha"><span data-i="fecha" id="tFecha">Fecha</span><input type="date" name="fecha"></label>
+<label id="lDiaSem"><span data-i="dia" id="tDiaSem">Día</span><select name="diaSem" id="dDiaSem"></select></label>
+<label id="lDiaMes"><span data-i="diames" id="tDiaMes">Día del mes</span><select name="diaMes" id="dDiaMes"></select></label>
+<label id="lAnual"><span data-i="diaymes" id="tAnual">Día y mes</span><span class="dos"><select name="diaA" id="dDiaA"></select><select name="mesA" id="dMesA"></select></span></label></div>
+<div class="dos" id="rVarios"><label class="chk" id="lVarios"><input type="checkbox" id="dVarios"><span data-i="varios">Varios días</span></label>
+<label id="hFecha" hidden><span data-i="hasta">Hasta</span><input type="date" name="fechaH"></label>
+<label id="hDiaSem" hidden><span data-i="hasta">Hasta</span><select name="diaSemH" id="dDiaSemH"></select></label>
+<label id="hDiaMes" hidden><span data-i="hastaDia">Hasta el día</span><select name="diaMesH" id="dDiaMesH"></select></label>
+<label id="hAnual" hidden><span data-i="hasta">Hasta</span><span class="dos"><select name="diaAH" id="dDiaAH"></select><select name="mesAH" id="dMesAH"></select></span></label></div>
+<div class="subinfo" id="dRango" hidden></div>
 <label><span data-i="avisar">Avisarme antes (días)</span><input type="number" name="aviso" min="0" max="365" value="0"></label>
 <div id="dCompBox"><div class="lbl" data-i="compartir">Compartir con</div><div class="chips" id="dComp"></div><div class="compinfo" id="dCompInfo" data-i="compInfo" hidden>Cada persona recibe una invitación y elige si la acepta.</div><div class="fila2" style="margin-top:8px"><input id="dCompEm" type="email" autocomplete="off" aria-label="Email" placeholder="email@ejemplo.com"><button type="button" class="btn" id="dCompAdd" data-i="agregar">Agregar</button></div><div id="dCompMsg" style="font-size:13px;color:var(--red);margin-top:4px"></div></div>
 <div id="dDe" style="font-size:14px;color:var(--mute)" hidden></div>
@@ -413,14 +422,14 @@ todos:"Todos",nuevoSub:"Nueva nota",editarSub:"Editar nota",atrasado:"Atrasado",
 unica:"Una vez",diaria:"Todos los días",semanal:"Cada semana",mensual:"Cada mes",anual:"Cada año",cada:"Cada",el:"El",decada:"de cada mes",ultimo:"Último día del mes",ultimoD:"Último día",de:"de",sinFecha:"Sin fecha",terminada:"Terminada",atrasadaD:"Atrasada",manana:"Mañana",en:"en",dAntes:"d antes",
 E:{Pendiente:"Pendiente","En curso":"En curso",Listo:"Listo",Trabado:"Trabado"},
 DIAS:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESES:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC:["lun","mar","mié","jue","vie","sáb","dom"],
-P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Ese block tiene notas: borralas o movelas a otro block antes.",subarea:"Papel",filtro:"Filtro",filTit:"Mostrar estos blocks",filTodas:"Todos los blocks",filSolo:"Ver solo este block",areas:"Blocks",areasAyuda:"(podés tildar varios)",areasFalta:"Elegí al menos un block.",subareas:"Papeles",sinSub:"Sin papel",addSub:"+ Agregar papel",subPh:"Nombre del papel",subInfo:"Si borrás un papel, sus notas quedan en el block sin papel.",nuevaEn:"Nueva nota en",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nResp:"Para responder",nTareas:"Notas",nComp:"Compartidas",nHecha:"Marcar como hecha",nDesc:"Descartar",nDescTodo:"Descartar todo",nNinguna:"No hay notas acá.",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
+P:{apple:"Ceibo",terracota:"Algarrobo",nordica:"Abedul",oceano:"Eucalipto",atardecer:"Lapacho",pastel:"Jacarandá"},sinCon:"Sin conexión: este cambio no se guarda.",noGuardo:"No se pudo guardar. Probá de nuevo.",cargando:"Cargando tus datos… si tarda, recargá la página.",noCon:"No se pudo conectar: lo que cargues no se va a guardar.",titConSubs:"Ese block tiene notas: borralas o movelas a otro block antes.",subarea:"Papel",varios:"Varios días",hasta:"Hasta",hastaDia:"Hasta el día",desde:"Desde",desdeDia:"Desde el día",hastaAntes:"La fecha \"hasta\" tiene que ser igual o posterior a la de inicio.",diaN:"día {k} de {n}",venceD:"vence el {f}",delAl:"Del {a} al {b}",deA:"de {a} a {b}",cadaAnio:"cada año",nDias:"{n} días",empiezaEn:"empieza en {n} d",empiezaM:"empieza mañana",filtro:"Filtro",filTit:"Mostrar estos blocks",filTodas:"Todos los blocks",filSolo:"Ver solo este block",areas:"Blocks",areasAyuda:"(podés tildar varios)",areasFalta:"Elegí al menos un block.",subareas:"Papeles",sinSub:"Sin papel",addSub:"+ Agregar papel",subPh:"Nombre del papel",subInfo:"Si borrás un papel, sus notas quedan en el block sin papel.",nuevaEn:"Nueva nota en",insttip:"En Edge o Chrome: menú ⋯ → Aplicaciones → Instalar Sticky.",compartidas:"Compartidas conmigo",compartir:"Compartir con",compartidaPor:"Compartida por",invT:"Invitaciones",notiT:"Notificaciones",notiVacio:"No tenés notificaciones.",notiTodo:"Estás al día",nAcepto:"{p} aceptó {t}",nRechazo:"{p} rechazó {t}",nHizo:"{p} marcó {t} como hecha",nAhora:"recién",nResp:"Para responder",nTareas:"Notas",nComp:"Compartidas",nHecha:"Marcar como hecha",nDesc:"Descartar",nDescTodo:"Descartar todo",nNinguna:"No hay notas acá.",nMin:"hace {n} min",nH:"hace {n} h",nAyer:"ayer",nD:"hace {n} días",invTxt:"{p} quiere compartir {t} con vos",invArea:"Guardarla en",aceptar:"Aceptar",rechazar:"Rechazar",ePend:"Pendiente",eAcep:"Aceptó",eRech:"Rechazó",salirComp:"Dejar de compartir",compInfo:"Cada persona recibe una invitación y elige si la acepta.",hechoPor:"Última vez hecha por",noUser:"No hay ningún usuario de Sticky con ese email.",yaEsta:"Ya está en la lista.",esVos:"Ese sos vos.",cambiarPw:"Cambiar contraseña",pwNueva:"Contraseña nueva (mínimo 6 caracteres)",salir:"Cerrar sesión",backup:"Copia de seguridad",exportar:"Exportar",importar:"Importar",importado:"Importado",noImp:"El archivo no es una copia de Sticky.",
 lEntrar:"Entrar",lCrear:"Crear cuenta",lSubE:"Entrá con tu email y contraseña.",lSubC:"Creá tu cuenta en Sticky.",lSubO:"Te mandamos un email para elegir una contraseña nueva.",lSubN:"Elegí tu contraseña nueva.",lModoC:"Crear una cuenta",lModoE:"Ya tengo cuenta",lOlv:"Olvidé mi contraseña",lEnviar:"Enviar email",lGuardar:"Guardar contraseña",lNom:"Nombre",lPw:"Contraseña",lMail:"Listo: revisá tu email.",lConf:"Cuenta creada. Revisá tu email para confirmarla y después entrá.",lErr:"Email o contraseña incorrectos.",lFalta:"Completá email y una contraseña de al menos 6 caracteres.",lFaltaC:"Completá nombre, apellido, email, teléfono y una contraseña de al menos 6 caracteres.",opc:"(opcional)",lCfg:"Falta configurar la conexión (config.js)."},
 en:{atrasadas:"overdue",parahoy:"today",avisos:"heads-up",hoy:"Today",actividad:"Activity",tablero:"Pads",columnas:"Board",calendario:"Calendar",perfil:"Profile",config:"Settings",instalar:"Install the app",insttip:"To install it, open Sticky from the Claude desktop app.",kaninfo:"Due in the next 30 days and overdue. Below, what was done in the last week.",ultSem:"done in the last 7 days",nombre:"First name",apellido:"Last name",puesto:"Role",empresa:"Company",email:"Email",tel:"Phone",guardar:"Save",guardado:"Saved",usuario:"Username and password",userinfo:"Sticky signs you in with your Claude account: no separate username or password, and only you can see and change your data.",idioma:"Language",zona:"Time zone",paleta:"Color palette",quehacer:"What needs doing",titulo:"Pad",editarA:"Edit or delete pad",tarea:"Note",paraHoyS:"Today",cfgGen:"General",cfgApa:"Appearance",backupD:"Download all your pads and notes to a file, or load them from one you saved.",enUso:"In use",colArea:"Color of each pad",tema:"Theme",temaA:"Automatic",temaC:"Light",temaO:"Dark",cargaT:"Monthly workload",cargaRest:"notes ahead",cargaPico:"busiest day",max:"max",estado:"Status",serepite:"Repeats",fecha:"Date",dia:"Day",diames:"Day of month",diaymes:"Day and month",avisar:"Heads-up (days before)",notas:"Details",borrar:"Delete",cancelar:"Cancel",colorsol:"Pad color",
 todos:"All",nuevoSub:"New note",editarSub:"Edit note",atrasado:"Overdue",avisosT:"Heads-up",prox7:"Next 7 days",nadaHoy:"Nothing for today.",nadaSem:"Nothing this week.",subtitulo:"Note",repeticion:"Repeats",proxfecha:"Next date",aviso:"Heads-up",subs:"notes",editar:"Edit",agregar:"Add",agregarPh:"+ Add a note and press Enter",primerTit:"Create your first pad with the + Pad button.",vacio:"Empty",hechoEl:"Done on",mas:"more",
 unica:"Once",diaria:"Every day",semanal:"Every week",mensual:"Every month",anual:"Every year",cada:"Every",el:"On the",decada:"of each month",ultimo:"Last day of the month",ultimoD:"Last day",de:"of",sinFecha:"No date",terminada:"Done",atrasadaD:"Overdue",manana:"Tomorrow",en:"in",dAntes:"d before",
 E:{Pendiente:"To do","En curso":"Working on it",Listo:"Done",Trabado:"Stuck"},
 DIAS:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MESES:["January","February","March","April","May","June","July","August","September","October","November","December"],DC:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That pad has notes: delete or move them first.",subarea:"Sheet",filtro:"Filter",filTit:"Show these pads",filTodas:"All pads",filSolo:"Show only this pad",areas:"Pads",areasAyuda:"(you can pick several)",areasFalta:"Pick at least one pad.",subareas:"Sheets",sinSub:"No sheet",addSub:"+ Add sheet",subPh:"Sheet name",subInfo:"If you delete a sheet, its notes stay in the pad without a sheet.",nuevaEn:"New note in",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nResp:"To answer",nTareas:"Notes",nComp:"Shared",nHecha:"Mark as done",nDesc:"Dismiss",nDescTodo:"Dismiss all",nNinguna:"No notes here.",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
+P:{apple:"Ceibo",terracota:"Carob",nordica:"Birch",oceano:"Eucalyptus",atardecer:"Lapacho",pastel:"Jacaranda"},sinCon:"Offline: this change is not saved.",noGuardo:"Could not save. Try again.",cargando:"Loading your data… reload if it takes too long.",noCon:"Could not connect: changes will not be saved.",titConSubs:"That pad has notes: delete or move them first.",subarea:"Sheet",varios:"Several days",hasta:"Until",hastaDia:"Until day",desde:"From",desdeDia:"From day",hastaAntes:"The \"until\" date must be on or after the start date.",diaN:"day {k} of {n}",venceD:"due {f}",delAl:"From {a} to {b}",deA:"{a} to {b}",cadaAnio:"every year",nDias:"{n} days",empiezaEn:"starts in {n} d",empiezaM:"starts tomorrow",filtro:"Filter",filTit:"Show these pads",filTodas:"All pads",filSolo:"Show only this pad",areas:"Pads",areasAyuda:"(you can pick several)",areasFalta:"Pick at least one pad.",subareas:"Sheets",sinSub:"No sheet",addSub:"+ Add sheet",subPh:"Sheet name",subInfo:"If you delete a sheet, its notes stay in the pad without a sheet.",nuevaEn:"New note in",insttip:"In Edge or Chrome: menu ⋯ → Apps → Install Sticky.",compartidas:"Shared with me",compartir:"Share with",compartidaPor:"Shared by",invT:"Invitations",notiT:"Notifications",notiVacio:"You have no notifications.",notiTodo:"You're all caught up",nAcepto:"{p} accepted {t}",nRechazo:"{p} declined {t}",nHizo:"{p} marked {t} as done",nAhora:"just now",nResp:"To answer",nTareas:"Notes",nComp:"Shared",nHecha:"Mark as done",nDesc:"Dismiss",nDescTodo:"Dismiss all",nNinguna:"No notes here.",nMin:"{n} min ago",nH:"{n} h ago",nAyer:"yesterday",nD:"{n} days ago",invTxt:"{p} wants to share {t} with you",invArea:"Save it in",aceptar:"Accept",rechazar:"Decline",ePend:"Pending",eAcep:"Accepted",eRech:"Declined",salirComp:"Stop sharing",compInfo:"Each person gets an invitation and chooses whether to accept it.",hechoPor:"Last done by",noUser:"No Sticky user has that email.",yaEsta:"Already on the list.",esVos:"That's you.",cambiarPw:"Change password",pwNueva:"New password (at least 6 characters)",salir:"Sign out",backup:"Backup",exportar:"Export",importar:"Import",importado:"Imported",noImp:"That file is not a Sticky backup.",
 lEntrar:"Sign in",lCrear:"Create account",lSubE:"Sign in with your email and password.",lSubC:"Create your Sticky account.",lSubO:"We'll email you a link to choose a new password.",lSubN:"Choose your new password.",lModoC:"Create an account",lModoE:"I have an account",lOlv:"Forgot my password",lEnviar:"Send email",lGuardar:"Save password",lNom:"Name",lPw:"Password",lMail:"Done: check your email.",lConf:"Account created. Check your email to confirm it, then sign in.",lErr:"Wrong email or password.",lFalta:"Enter your email and a password of at least 6 characters.",lFaltaC:"Enter your first and last name, email, phone and a password of at least 6 characters.",opc:"(optional)",lCfg:"The connection is not configured (config.js)."}};
 const PALS={
 apple:{tabs:["#34C759", "#FF3B30", "#AF52DE", "#007AFF", "#FF9500", "#FFCC00", "#5AC8FA", "#FF2D55"],est:["#8E8E93", "#FF9500", "#34C759", "#FF3B30"]},
@@ -473,14 +482,28 @@ function despues(it,o){switch(it.frec){case"unica":return null;case"diaria":retu
 function vence(it){if(it.frec==="unica")return it.fecha?parse(it.fecha):null;const u=antesO(it,today());
   if((it.hechaPara&&it.hechaPara>=ymd(u))||(it.creado&&ymd(u)<it.creado))return despues(it,u);return u}
 const hecho=it=>it.frec==="unica"&&it.estado==="Listo";
-function repTxt(it){const D=t("DIAS"),M=t("MESES");return({unica:t("unica"),diaria:t("diaria"),semanal:t("cada")+" "+D[+it.diaSem],mensual:+it.diaMes===0?t("ultimo"):t("el")+" "+it.diaMes+" "+t("decada"),anual:t("cada")+" "+it.diaA+" "+t("de")+" "+M[+it.mesA-1]})[it.frec]||""}
+// Notas de varios días: "dura" = cantidad de días que ocupa, terminando en la fecha de vencimiento.
+const dur=it=>it.frec==="diaria"?1:Math.max(1,Math.min(366,Math.round(+it.dura)||1));
+const desde=(it,v)=>addD(v,-(dur(it)-1));
+const fmt=(k,o)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
+const rango=(a,b)=>a.getMonth()===b.getMonth()?`${a.getDate()}–${corto(b)}`:`${corto(a)} – ${corto(b)}`;
+function ocupa(it,a,b){const n=dur(it),r=[];ocurrencias(it,a,addD(b,n-1)).forEach(o=>{const s0=addD(o,-(n-1));for(let i=0;i<n;i++){const d=addD(s0,i);if(d>=a&&d<=b)r.push({d,o,i,n})}});return r}
+function repTxt(it){const D=t("DIAS"),M=t("MESES"),n=dur(it);
+  if(n>1){const cap=x=>x[0].toUpperCase()+x.slice(1);
+    if(it.frec==="semanal"&&n<=7)return cap(fmt("deA",{a:D[((+it.diaSem-n+1)%7+7)%7],b:D[+it.diaSem]}));
+    if(it.frec==="mensual"&&+it.diaMes>0&&n<=+it.diaMes)return fmt("delAl",{a:+it.diaMes-n+1,b:+it.diaMes})+" "+t("decada");
+    if(it.frec==="anual"){const f=new Date(2025,+it.mesA-1,+it.diaA),s0=addD(f,-(n-1));return fmt("delAl",{a:corto(s0),b:corto(f)})+", "+t("cadaAnio")}}
+  return({unica:t("unica"),diaria:t("diaria"),semanal:t("cada")+" "+D[+it.diaSem],mensual:+it.diaMes===0?t("ultimo"):t("el")+" "+it.diaMes+" "+t("decada"),anual:t("cada")+" "+it.diaA+" "+t("de")+" "+M[+it.mesA-1]})[it.frec]||""}
 function ocurrencias(it,a,b){if(it.frec==="unica"){const f=it.fecha&&parse(it.fecha);return f&&f>=a&&f<=b?[f]:[]}
   const r=[];let o=antesO(it,addD(a,-1));o=o<a?despues(it,o):o;let g=0;const c0=it.creado?parse(it.creado):null;
   while(o<=b&&g++<400){if(!c0||o>=c0)r.push(o);o=despues(it,o)}return r}
 function clase(it){if(hecho(it))return"listo";const v=vence(it);if(!v)return"sin";const h=today();
-  if(v<h)return"atr";if(+v===+h)return"hoy";const dd=Math.round((v-h)/864e5);if(dd<=(+it.aviso||0))return"aviso";return"prox"}
+  if(v<h)return"atr";if(+v===+h)return"hoy";const s0=desde(it,v);if(s0<=h)return"hoy";const dd=Math.round((s0-h)/864e5);if(dd<=(+it.aviso||0))return"aviso";return"prox"}
 function cuando(it){const v=vence(it);if(!v)return t("sinFecha");const h=today(),dd=Math.round((v-h)/864e5);
-  if(hecho(it))return t("terminada");if(dd<0)return`<span class="late">${t("atrasadaD")} ${-dd} d · ${corto(v)}</span>`;if(dd===0)return`<b>${t("hoy")}</b>`;if(dd===1)return t("manana");
+  if(hecho(it))return t("terminada");if(dd<0)return`<span class="late">${t("atrasadaD")} ${-dd} d · ${corto(v)}</span>`;if(dd===0)return`<b>${t("hoy")}</b>`;
+  const n=dur(it),s0=desde(it,v);if(n>1&&s0<=h)return`<b>${fmt("diaN",{k:Math.round((h-s0)/864e5)+1,n})}</b> · ${fmt("venceD",{f:corto(v)})}`;
+  if(n>1){const ds=Math.round((s0-h)/864e5);return`<span class="${clase(it)==="aviso"?"warn":""}">${rango(s0,v)} · ${ds===1?t("empiezaM"):fmt("empiezaEn",{n:ds})}</span>`}
+  if(dd===1)return t("manana");
   return`<span class="${clase(it)==="aviso"?"warn":""}">${corto(v)} · ${t("en")} ${dd} d</span>`}
 
 const tit=id=>titulos[id]?.nombre||"—";
@@ -500,7 +523,7 @@ function aplicarEstilo(){const tm=ajustes.tema||"auto";if(tm==="auto")delete doc
   document.documentElement.lang=ajustes.idioma;document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(typeof v==="string")el.textContent=v})}
 
 function cargaMes(ALL){const h=today(),y=h.getFullYear(),m=h.getMonth(),n=dim(y,m),a=new Date(y,m,1),b=new Date(y,m,n),M=t("MESES"),D=t("DIAS");
-  const dias=Array.from({length:n},()=>[]);ALL.forEach(it=>ocurrencias(it,a,b).forEach(o=>dias[o.getDate()-1].push(it)));
+  const dias=Array.from({length:n},()=>[]);ALL.forEach(it=>ocupa(it,a,b).forEach(x=>dias[x.d.getDate()-1].push(it)));
   const tot=dias.reduce((x,d)=>x+d.length,0),rest=dias.slice(h.getDate()-1).reduce((x,d)=>x+d.length,0),mx=Math.max(1,...dias.map(d=>d.length));
   let pk=0;dias.forEach((d,i)=>{if(i>=h.getDate()-1&&d.length>dias[pk].length)pk=i});if(pk<h.getDate()-1)pk=h.getDate()-1;
   cargaDias=dias.map((d,i)=>({f:new Date(y,m,i+1),its:d}));
@@ -597,16 +620,26 @@ function render(){
     $("#kanL").innerHTML=`<button type="button" class="klh" style="--c:${pal().est[ESTADOS.indexOf("Listo")]}" data-klt="1" aria-expanded="${ab}">${esc(t("E").Listo)} <small>${its.length}</small><span class="klx">· ${t("ultSem")}</span><span class="sp"></span><span aria-hidden="true">${ab?"▾":"▸"}</span></button>${ab?`<div class="klg">${its.map(i=>kcard(i,"Listo")).join("")||`<div class="klv">${t("vacio")}</div>`}</div>`:""}`}
   const y=mesVista.getFullYear(),m=mesVista.getMonth();$("#mTit").textContent=M[m][0].toUpperCase()+M[m].slice(1)+" "+y;
   const ini=addD(mesVista,-((mesVista.getDay()+6)%7)),fin=addD(ini,41),map={};
-  I.forEach(it=>{const v=vence(it);ocurrencias(it,ini,fin).forEach(o=>{const k=ymd(o);(map[k]=map[k]||[]).push([it,o<(v||o)||hecho(it)])})});
+  I.forEach(it=>{const v=vence(it);ocupa(it,ini,fin).forEach(x=>{const k=ymd(x.d);(map[k]=map[k]||[]).push([it,x.o<(v||x.o)||hecho(it),x])})});
+  // cada semana: las notas de varios días ocupan siempre el mismo renglón; las de un día llenan los huecos
+  const slots={};
+  for(let w=0;w<6;w++){const seg={};
+    for(let j=0;j<7;j++){const k=ymd(addD(ini,w*7+j));(map[k]||[]).forEach(e=>{if(e[2].n<2)return;const id=e[0].id+"|"+ymd(e[2].o);(seg[id]=seg[id]||{a:j,b:j}).b=j})}
+    const S=Object.entries(seg).sort((p,q)=>p[1].a-q[1].a||(q[1].b-q[1].a)-(p[1].b-p[1].a)||p[0].localeCompare(q[0])),usa=[];
+    S.forEach(([id,g])=>{let l=0;while((usa[l]||[]).slice(g.a,g.b+1).some(Boolean))l++;usa[l]=usa[l]||[];for(let j=g.a;j<=g.b;j++)usa[l][j]=1;g.l=l});
+    for(let j=0;j<7;j++){const k=ymd(addD(ini,w*7+j)),L=map[k]||[],r=[];
+      L.filter(e=>e[2].n>1).forEach(e=>{r[seg[e[0].id+"|"+ymd(e[2].o)].l]=e});
+      let q=0;L.filter(e=>e[2].n<2).sort((p,q)=>p[0].id.localeCompare(q[0].id)).forEach(e=>{while(r[q])q++;r[q]=e});
+      slots[k]=Array.from(r,x=>x||null)}}
   let html=t("DC").map(d=>`<div class="dn">${d}</div>`).join("");
-  for(let i=0;i<42;i++){const d=addD(ini,i),evs=map[ymd(d)]||[];
-    html+=`<div class="day ${d.getMonth()!==m?"fuera":""} ${+d===+h?"hoy":""}"><div class="n">${d.getDate()}</div>${evs.slice(0,4).map(([it,pas])=>{const c=colT(titulos[it.tituloId]);return`<button class="ev ${pas?"pas":""}" style="background:${c};color:${txtOn(c)}" data-ed="${esc(it.id)}" title="${esc(it.texto)}">${esc(it.texto)}</button>`}).join("")}${evs.length>4?`<div style="color:var(--mute)">+${evs.length-4} ${t("mas")}</div>`:""}</div>`}
+  for(let i=0;i<42;i++){const d=addD(ini,i),evs=slots[ymd(d)]||[],ver=evs.slice(0,4),ocultas=evs.slice(4).filter(Boolean).length;
+    html+=`<div class="day ${d.getMonth()!==m?"fuera":""} ${+d===+h?"hoy":""}"><div class="n">${d.getDate()}</div>${ver.map(e=>{if(!e)return`<div class="ev esp" aria-hidden="true">&nbsp;</div>`;const[it,pas,x]=e,c=colT(titulos[it.tituloId]),rg=x.n>1?` rng${x.i===0?" ri":""}${x.i===x.n-1?" rf":""}${x.i>0&&i%7!==0?" cont":""}`:"";return`<button class="ev ${pas?"pas":""}${rg}" style="background:${c};color:${txtOn(c)}" data-ed="${esc(it.id)}" title="${esc(it.texto)}${x.n>1?" · "+esc(rango(addD(x.o,-(x.n-1)),x.o)):""}">${esc(it.texto)}</button>`}).join("")}${ocultas?`<div style="color:var(--mute)">+${ocultas} ${t("mas")}</div>`:""}</div>`}
   $("#cal").innerHTML=html;
   // config ui
   document.querySelectorAll("#segIdioma button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===ajustes.idioma));
   document.querySelectorAll(".cfgnav [data-cfg]").forEach(x=>x.setAttribute("aria-current",x.dataset.cfg===cfgSec));document.querySelectorAll(".cfgp").forEach(x=>x.hidden=x.dataset.cp!==cfgSec);
   {const cur=PALS[ajustes.paleta]?ajustes.paleta:({vivo:"apple",sobrio:"terracota"}[ajustes.paleta]||"apple"),T=ordT(),h0=today(),y0=h0.getFullYear(),m0=h0.getMonth(),n0=dim(y0,m0),a0=new Date(y0,m0,1),b0=new Date(y0,m0,n0),ds=Array.from({length:n0},()=>[]);
-  Object.values(items).forEach(it=>ocurrencias(it,a0,b0).forEach(o=>ds[o.getDate()-1].push(it)));const mx0=Math.max(1,...ds.map(d=>d.length));
+  Object.values(items).forEach(it=>ocupa(it,a0,b0).forEach(x=>ds[x.d.getDate()-1].push(it)));const mx0=Math.max(1,...ds.map(d=>d.length));
   const ci=x=>(x.colorIdx!=null?x.colorIdx:(x.orden??0))%8;
   $("#pals").innerHTML=Object.entries(PALS).map(([k,p])=>`<button type="button" class="pal" data-pal="${k}" aria-pressed="${cur===k}"><div class="pn">${t("P")[k]}${cur===k?`<small>${t("enUso")}</small>`:""}</div><div class="sw">${p.tabs.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="pp">${T.map(x=>{const c=p.tabs[ci(x)];return`<span style="background:${c};color:${txtOn(c)}">${esc(x.nombre)}</span>`}).join("")||`<span style="color:var(--mute)">${t("primerTit")}</span>`}</div><div class="mb">${ds.map(d=>`<div style="height:${d.length/mx0*100}%">${grp(d).map(([id,c])=>`<i style="flex:${c};background:${titulos[id]?p.tabs[ci(titulos[id])]:"#9AA0A6"}"></i>`).join("")}</div>`).join("")}</div><div class="pp">${ESTADOS.map((e,j)=>`<span style="background:${p.est[j]};color:${txtOn(p.est[j])}">${esc(t("E")[e])}</span>`).join("")}</div></button>`).join("");
   $("#acols").innerHTML=T.map(x=>`<div class="acol"><b>${esc(x.nombre)}</b><span class="sws2">${pal().tabs.map((c,j)=>`<button type="button" data-acol="${esc(x.id)}" data-ci="${j}" style="background:${c}" aria-pressed="${ci(x)===j}" aria-label="${j+1}"></button>`).join("")}</span></div>`).join("")||`<div style="color:var(--mute)">${t("primerTit")}</div>`;}
@@ -667,15 +700,40 @@ function opcionesDlg(){const D=t("DIAS"),M=t("MESES");
   $("#dDiaSem").innerHTML=[1,2,3,4,5,6,0].map(i=>`<option value="${i}">${D[i]}</option>`).join("");
   $("#dDiaMes").innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")+`<option value="0">${t("ultimoD")}</option>`;
   $("#dDiaA").innerHTML=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("");
-  $("#dMesA").innerHTML=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}
+  $("#dMesA").innerHTML=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+  [["#dDiaSem","#dDiaSemH"],["#dDiaMes","#dDiaMesH"],["#dDiaA","#dDiaAH"],["#dMesA","#dMesAH"]].forEach(([a,b])=>$(b).innerHTML=$(a).innerHTML)}
 const areasMarcadas=()=>[...$("#dAreas").querySelectorAll("input:checked")].map(x=>x.value);
 function subsDlg(sel,ajeno){const A=edId?[F.tituloId.value]:areasMarcadas(),S=ajeno||A.length!==1?[]:(titulos[A[0]]?.subs||[]);$("#lSubA").hidden=!S.length;
   $("#dSub").innerHTML=`<option value="">${esc(t("sinSub"))}</option>`+S.map(z=>`<option value="${esc(z.id)}">${esc(z.nombre)}</option>`).join("");$("#dSub").value=S.some(z=>z.id===sel)?sel:""}
 $("#dTitulo").addEventListener("change",()=>subsDlg("",edId&&items[edId]?._ajeno));
 $("#dAreas").addEventListener("change",()=>{$("#dAreasErr").hidden=true;subsDlg($("#dSub").value,false)});
-function campos(){const f=F.frec.value;$("#lFecha").hidden=f!=="unica";$("#lDiaSem").hidden=f!=="semanal";$("#lDiaMes").hidden=f!=="mensual";$("#lAnual").hidden=f!=="anual"}
+function campos(){const f=F.frec.value,v=$("#dVarios").checked&&f!=="diaria";$("#lFecha").hidden=f!=="unica";$("#lDiaSem").hidden=f!=="semanal";$("#lDiaMes").hidden=f!=="mensual";$("#lAnual").hidden=f!=="anual";
+  $("#lVarios").hidden=f==="diaria";$("#hFecha").hidden=!v||f!=="unica";$("#hDiaSem").hidden=!v||f!=="semanal";$("#hDiaMes").hidden=!v||f!=="mensual";$("#hAnual").hidden=!v||f!=="anual";
+  [["#tFecha","fecha"],["#tDiaSem","dia"],["#tDiaMes","diames"],["#tAnual","diaymes"]].forEach(([id,k])=>{const el=$(id),kk=v?(k==="diames"?"desdeDia":"desde"):k;el.dataset.i=kk;el.textContent=t(kk)});pintaRango()}
+// Rango "Desde / Hasta" <-> datos guardados (vencimiento = último día, dura = cantidad de días)
+function rangoAForm(it){const n=dur(it);$("#dVarios").checked=n>1;F.fechaH.value=it.fecha||"";F.diaSemH.value=it.diaSem??"1";F.diaMesH.value=it.diaMes??"1";F.diaAH.value=it.diaA??"1";F.mesAH.value=it.mesA??"1";if(n<2)return;
+  if(it.frec==="unica"&&it.fecha)F.fecha.value=ymd(addD(parse(it.fecha),-(n-1)));
+  if(it.frec==="semanal")F.diaSem.value=String((((+it.diaSem-(n-1))%7)+7)%7);
+  if(it.frec==="mensual"){let a=(+it.diaMes||30)-(n-1);if(a<1)a+=30;F.diaMes.value=String(a)}
+  if(it.frec==="anual"){const a=addD(new Date(2025,+it.mesA-1,+it.diaA),-(n-1));F.diaA.value=String(a.getDate());F.mesA.value=String(a.getMonth()+1)}}
+function rangoDeForm(o){delete o.dura;if(!$("#dVarios").checked||o.frec==="diaria")return"";let n=1;
+  if(o.frec==="unica"){if(!o.fecha||!F.fechaH.value)return"falta";const a=parse(o.fecha),b=parse(F.fechaH.value);if(b<a)return"orden";n=Math.round((b-a)/864e5)+1;o.fecha=F.fechaH.value}
+  if(o.frec==="semanal"){n=((+F.diaSemH.value-+o.diaSem+7)%7)+1;o.diaSem=F.diaSemH.value}
+  if(o.frec==="mensual"){n=(+F.diaMesH.value||30)-(+o.diaMes||30)+1;if(n<1)n+=30;o.diaMes=F.diaMesH.value}
+  if(o.frec==="anual"){const a=new Date(2025,+o.mesA-1,+o.diaA);let b=new Date(2025,+F.mesAH.value-1,+F.diaAH.value);if(b<a)b=new Date(2026,+F.mesAH.value-1,+F.diaAH.value);n=Math.round((b-a)/864e5)+1;o.diaA=F.diaAH.value;o.mesA=F.mesAH.value}
+  if(n>1)o.dura=Math.min(366,n);return""}
+function pintaRango(){const o={frec:F.frec.value,fecha:F.fecha.value,diaSem:F.diaSem.value,diaMes:F.diaMes.value,diaA:F.diaA.value,mesA:F.mesA.value},e=rangoDeForm(o),el=$("#dRango");el.classList.toggle("err",e==="orden");
+  if(e==="orden"){el.textContent=t("hastaAntes");el.hidden=false;return}const n=dur(o);if(e||n<2){el.hidden=true;return}
+  el.textContent=(o.frec==="unica"?(()=>{const b=parse(o.fecha),a=desde(o,b);return fmt("delAl",{a:a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?a.getDate():corto(a),b:corto(b)})})():repTxt(o))+" · "+fmt("nDias",{n});el.hidden=false}
+["fecha","diaSem","diaMes","diaA","mesA","fechaH","diaSemH","diaMesH","diaAH","mesAH"].forEach(k=>{F[k]?.addEventListener("input",pintaRango);F[k]?.addEventListener("change",pintaRango)});
+$("#dVarios").addEventListener("change",()=>{if($("#dVarios").checked){const f=F.frec.value;
+    if(f==="unica"&&F.fecha.value&&(!F.fechaH.value||F.fechaH.value<=F.fecha.value))F.fechaH.value=ymd(addD(parse(F.fecha.value),1));
+    if(f==="semanal"&&F.diaSemH.value===F.diaSem.value)F.diaSemH.value=String((+F.diaSem.value+1)%7);
+    if(f==="mensual"&&F.diaMesH.value===F.diaMes.value)F.diaMesH.value=String(Math.min(31,(+F.diaMes.value||30)+1));
+    if(f==="anual"&&F.diaAH.value===F.diaA.value&&F.mesAH.value===F.mesA.value){const b=addD(new Date(2025,+F.mesA.value-1,+F.diaA.value),1);F.diaAH.value=String(b.getDate());F.mesAH.value=String(b.getMonth()+1)}}
+  campos();if($("#dVarios").checked)(F.frec.value==="unica"?F.fechaH:F.frec.value==="semanal"?F.diaSemH:F.frec.value==="mensual"?F.diaMesH:F.diaAH)?.focus()});
 $("#dFrec").addEventListener("change",campos);
-function editar(id,tituloId,texto,subId){edId=id;opcionesDlg();const it=id?items[id]:{texto:texto||"",subId:subId||"",tituloId:tituloId||(vista!=="hoy"&&ordT().find(x=>filEf().has(x.id)&&!x._virtual)?.id)||ordT()[0]?.id,estado:"Pendiente",frec:"unica",fecha:ymd(today()),diaSem:"1",diaMes:"1",diaA:"1",mesA:"1",aviso:0,notas:""};
+function editar(id,tituloId,texto,subId){edId=id;opcionesDlg();const it=id?items[id]:{texto:texto||"",subId:subId||"",tituloId:tituloId||(vista!=="hoy"&&ordT().find(x=>filEf().has(x.id)&&!x._virtual)?.id)||ordT()[0]?.id,estado:"Pendiente",frec:"unica",fecha:ymd(today()),diaSem:"1",diaMes:"1",diaA:"1",mesA:"1",aviso:0,dura:1,notas:""};
   $("#dTitulo").innerHTML=ordT().filter(x=>!x._virtual).map(x=>`<option value="${esc(x.id)}">${esc(x.nombre)}</option>`).join("")+(it._ajeno?`<option value="_comp">${esc(t("compartidas"))}</option>`:"");
   $("#dTit").textContent=id?t("editarSub"):t("nuevoSub");
   for(const k of["texto","tituloId","estado","frec","fecha","diaSem","diaMes","diaA","mesA","aviso","notas"])if(F[k])F[k].value=it[k]??"";
@@ -686,7 +744,7 @@ function editar(id,tituloId,texto,subId){edId=id;opcionesDlg();const it=id?items
   compTmp=[...(it.compartido||[])];$("#dCompMsg").textContent="";$("#dCompEm").value="";$("#dCompBox").hidden=!!it._ajeno;pintarComp();
   const de=[];if(it._ajeno)de.push(t("compartidaPor")+" "+esc(it._duenio||""));if(it.hechaPor&&it.hechaEl)de.push(t("hechoPor")+" "+esc(it.hechaPor)+" · "+esc(corto(parse(it.hechaEl))));
   $("#dDe").innerHTML=de.join("<br>");$("#dDe").hidden=!de.length;
-  campos();dlg.showModal();F.texto.focus()}
+  rangoAForm(it);campos();dlg.showModal();F.texto.focus()}
 let compTmp=[];
 function pintarComp(){const E=(edId&&compEst[edId])||{},C={pendiente:["",t("ePend")],aceptada:["ok",t("eAcep")],rechazada:["no",t("eRech")]};
   $("#dComp").innerHTML=compTmp.map((x,i)=>{const e=sinComp?null:C[E[x.id]?.estado];return`<span class="chip">${esc(x.nombre||x.email)}${e?`<span class="ce ${e[0]}">${e[1]}</span>`:""}<button type="button" data-qc="${i}" aria-label="${t("borrar")}">×</button></span>`}).join("");
@@ -702,6 +760,7 @@ $("#dCompAdd").onclick=agregarComp;
 $("#dCompEm").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();agregarComp()}});
 F.addEventListener("submit",e=>{e.preventDefault();const base=edId?{...items[edId]}:{id:uid(),creado:ymd(today()),hechaPara:"",hechaEl:""};
   for(const k of["texto","tituloId","estado","frec","fecha","diaSem","diaMes","diaA","mesA","notas"])base[k]=F[k].value;if(!base._ajeno)base.subId=$("#lSubA").hidden?"":F.subId.value;if(base._ajeno){const na=F.tituloId.value==="_comp"?"":F.tituloId.value;if(na!==(items[edId]._areaMia||"")&&!sinComp)cambiarAreaComp(edId,na||null);base._areaMia=na}else base.compartido=compTmp;base.aviso=+F.aviso.value||0;base.texto=base.texto.trim();
+  {const e=rangoDeForm(base);if(e){(e==="orden"||e==="falta"?F.fechaH:F.fecha).focus();pintaRango();return}}
   if(base.frec==="unica"&&!base.fecha){F.fecha.focus();return}
   if(edId&&items[edId].frec!==base.frec){base.hechaPara="";base.creado=ymd(today())}
   if(base.estado==="Listo"&&base.frec!=="unica"){items[base.id]=base;dlg.close();setEstado(base.id,"Listo");return}
