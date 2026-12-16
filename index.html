@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:0}
 .f{font-family:var(--font)}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 0 0}
+header{position:sticky;top:0;z-index:10;background:var(--bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 0 0}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .brand{display:flex;align-items:center;gap:12px}
@@ -191,7 +191,7 @@ dialog label.chk{display:flex;align-items:center;gap:8px;align-self:end;min-heig
 .klv{color:var(--mute);font-size:13px;padding:4px 4px}
 .card .m{font-size:13px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.vtl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0}.bar.calbar{margin:0;flex-wrap:nowrap;gap:4px}.calbar h2{font-size:12.5px;font-weight:500;color:var(--mute);min-width:104px;text-align:center}.calbar .btn.sm{min-height:22px;height:22px;font-size:11.5px;padding:0 9px}.calbar #mPrev,.calbar #mNext{width:22px;padding:0}.calbar #mHoy{margin-left:6px}
+.vtl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0}.bar.calbar{margin:0;flex-wrap:nowrap;gap:4px}.calbar h2{font-size:12.5px;font-weight:500;color:var(--mute);min-width:116px;text-align:center}.caldn{margin-top:-4px;padding-bottom:4px}.calbar .btn.sm{min-height:22px;height:22px;font-size:11.5px;padding:0 9px}.calbar #mPrev,.calbar #mNext{width:22px;padding:0}.calbar #mHoy{margin-left:6px}
 .cal .dn{font-size:12px;color:var(--mute);font-weight:600;text-align:center;padding:4px 0;text-transform:capitalize}
 .day{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:110px;padding:6px;font-size:12px;overflow:hidden}
 .day.fuera{opacity:.4}
@@ -367,6 +367,7 @@ dialog label{font-size:13px;font-weight:500;color:var(--mute);display:grid;gap:6
 </div>
 <div class="tabs" id="tabs" role="tablist"></div><div class="filp" id="filP" role="dialog" hidden></div>
 <div class="vtrow"><div class="vtl"><div class="vt f" id="vt">Actividad</div><div id="calFijo" hidden><div class="bar calbar"><button class="btn sm" id="mPrev" aria-label="‹">‹</button><h2 id="mTit" style="margin:0"></h2><button class="btn sm" id="mNext" aria-label="›">›</button><button class="btn sm" id="mHoy" data-i="hoy">Hoy</button></div></div></div><button type="button" class="btn pri sm" id="nuevaT" data-nuevo="1">+ <span data-i="tarea">Nota</span></button></div>
+<div id="calDnW" hidden><div class="cal caldn" id="calDn"></div></div>
 </div></header>
 
 <div class="drawer" id="drawer"><div class="ov" data-close="1"></div><aside aria-label="Menú">
@@ -703,7 +704,7 @@ function render(){
   const ALL=Object.values(items),I=vista==="hoy"?ALL:ALL.filter(i=>en(i.tituloId));
   const urg=id=>ALL.filter(i=>(!id||i.tituloId===id)&&["atr","hoy"].includes(clase(i))).length,atrN=id=>ALL.filter(i=>(!id||i.tituloId===id)&&clase(i)==="atr").length;
   const badge=id=>{const n=urg(id);return n?`<span class="b ${atrN(id)?"r":""}">${n}</span>`:""};
-  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#calFijo").hidden=vista!=="calendario";$("#nuevaT").hidden=!showTabs||vista==="tablero";document.body.classList.toggle("sinhead",["perfil","config"].includes(vista));
+  const showTabs=["tablero","columnas","calendario"].includes(vista);$("#tabs").hidden=!showTabs;$("#calFijo").hidden=$("#calDnW").hidden=vista!=="calendario";$("#nuevaT").hidden=!showTabs||vista==="tablero";document.body.classList.toggle("sinhead",["perfil","config"].includes(vista));
   $("#tabs").classList.toggle("filt",fs.size>0);
   $("#tabs").innerHTML=`<button type="button" class="tab fil ${fs.size?"on":""}" data-fil="1" aria-haspopup="dialog" aria-expanded="${filAb}" aria-controls="filP" aria-label="${t("filtro")}" title="${t("filtro")}: ${t("filTit").toLowerCase()}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 1.5v-7z"/></svg>${fs.size?`<span class="b">${fs.size}</span>`:""}</button>`+T0.map(x=>{const c=colT(x),sel=fs.has(x.id);return`<button class="tab${sel&&F1?" uno":""}" role="tab" style="--c:${c};--tc:${txtOn(c)}" aria-selected="${sel}" data-tab="${esc(x.id)}" title="${esc(x.nombre)}"><span class="nm">${esc(x.nombre)}</span>${badge(x.id)}${!x._virtual?`<span class="ed" data-edt="${esc(x.id)}" title="${t("editarA")}" aria-label="${t("editarA")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg></span>`:""}</button>`}).join("")+(vista==="tablero"?`<button class="tab mas" data-nt="1" title="${t("titulo")}">+<span class="nm">&nbsp;${t("titulo")}</span></button>`:"");
   document.querySelector("header").style.setProperty("--tabc",F1?colT(F1):"var(--ink)");
@@ -741,7 +742,7 @@ function render(){
       L.filter(e=>e[2].n>1).forEach(e=>{r[seg[e[0].id+"|"+ymd(e[2].o)].l]=e});
       let q=0;L.filter(e=>e[2].n<2).sort((p,q)=>p[0].id.localeCompare(q[0].id)).forEach(e=>{while(r[q])q++;r[q]=e});
       slots[k]=Array.from(r,x=>x||null)}}
-  let html=t("DC").map(d=>`<div class="dn">${d}</div>`).join("");
+  $("#calDn").innerHTML=t("DC").map(d=>`<div class="dn">${d}</div>`).join("");let html="";
   for(let i=0;i<42;i++){const d=addD(ini,i),evs=slots[ymd(d)]||[],ver=evs.slice(0,4),ocultas=evs.slice(4).filter(Boolean).length;
     html+=`<div class="day ${d.getMonth()!==m?"fuera":""} ${+d===+h?"hoy":""}"><div class="n">${d.getDate()}</div>${ver.map(e=>{if(!e)return`<div class="ev esp" aria-hidden="true">&nbsp;</div>`;const[it,pas,x]=e,c=colT(titulos[it.tituloId]),rg=x.n>1?` rng${x.i===0?" ri":""}${x.i===x.n-1?" rf":""}${x.i>0&&i%7!==0?" cont":""}`:"";return`<button class="ev ${pas?"pas":""}${rg}" style="background:${c};color:${txtOn(c)}" data-ed="${esc(it.id)}" title="${esc(it.texto)}${x.n>1?" · "+esc(rango(addD(x.o,-(x.n-1)),x.o)):""}">${esc(it.texto)}</button>`}).join("")}${ocultas?`<div style="color:var(--mute)">+${ocultas} ${t("mas")}</div>`:""}</div>`}
   $("#cal").innerHTML=html;
